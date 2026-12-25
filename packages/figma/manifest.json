@@ -1,0 +1,13 @@
+{
+  "name": "Terzicon",
+  "id": "terzicon",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "ui": "dist/ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "reasoning": "Your set is read on your computer and stays there."
+  }
+}

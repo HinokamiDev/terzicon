@@ -1,0 +1,11 @@
+---
+import { languageOf, texts, translatedAddress } from '../i18n.js';
+
+const { pathname } = Astro.url;
+const language = languageOf(pathname);
+const other = language === 'tr' ? 'en' : 'tr';
+---
+
+<a class="top-link" href={translatedAddress(pathname)} hreflang={other} lang={other} data-typeset="no"
+  >{texts[language].otherLanguage}</a
+>

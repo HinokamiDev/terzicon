@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'dev.terzicon.shop'
+    compileSdk 37
+    defaultConfig {
+        applicationId 'dev.terzicon.shop'
+        minSdk 30
+        targetSdk 37
+        versionCode 1
+        versionName '1.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    // `terzicon get … --format android --out app/src/main` puts the files next to your own.
+    // The example keeps them apart, so that Git can ignore them.
+    sourceSets.main {
+        java.srcDirs += 'generated/java'
+        res.srcDirs += 'generated/res'
+        assets.srcDirs += 'generated/assets'
+    }
+}

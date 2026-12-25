@@ -1,0 +1,24 @@
+{
+  "name": "shop",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "platforms": "node platforms.js",
+    "ios": "react-native run-ios",
+    "android": "react-native run-android",
+    "start": "react-native start",
+    "check": "tsc"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-native": "0.89.1",
+    "react-native-svg": "15.16.2"
+  },
+  "devDependencies": {
+    "@react-native-community/cli": "21.1.2",
+    "@react-native-community/template": "0.89.1",
+    "@react-native/babel-preset": "0.89.1",
+    "@react-native/community-cli-plugin": "0.89.1",
+    "@react-native/metro-config": "0.89.1"
+  }
+}

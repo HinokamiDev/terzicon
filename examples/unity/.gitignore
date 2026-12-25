@@ -1,0 +1,13 @@
+/Library/
+/Logs/
+/Temp/
+/UserSettings/
+/obj/
+/*.csproj
+/*.sln*
+/shots/
+/Assets/Generated/
+/Assets/Generated.meta
+/ProjectSettings/*
+!/ProjectSettings/ProjectVersion.txt
+/Packages/packages-lock.json

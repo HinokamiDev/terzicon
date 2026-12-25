@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application
+        android:label="Shop"
+        android:supportsRtl="true"
+        android:theme="@style/Shop">
+        <activity
+            android:name=".ShopActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- Shows the icons that examples/native/compare.js checks. -->
+        <activity
+            android:name=".SheetActivity"
+            android:exported="true" />
+    </application>
+</manifest>

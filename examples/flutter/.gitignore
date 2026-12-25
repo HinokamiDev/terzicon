@@ -1,0 +1,11 @@
+/lib/generated/
+/build/
+/.dart_tool/
+/.flutter-plugins*
+/pubspec.lock
+/ios/
+/android/
+/.metadata
+/.idea/
+/*.iml
+/analysis_options.yaml

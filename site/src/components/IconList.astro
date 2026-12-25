@@ -1,0 +1,105 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { iconCount, iconsByTopic, logoCount } from '../data/icons.js';
+import { address, sectorName, texts } from '../i18n.js';
+import { presets } from '../preset-names.js';
+import Icon from './Icon.astro';
+
+const { language } = Astro.props;
+const text = texts[language];
+const frontmatter = {
+  title: text.icons,
+  description: text.listDescription(iconCount.toLocaleString(language)),
+  tableOfContents: false as const,
+  prev: false,
+  next: false,
+};
+---
+
+<StarlightPage frontmatter={frontmatter}>
+  <label class="say" for="q">{text.sayWhatYouNeed}</label>
+  <div class="find">
+    <input
+      id="q"
+      type="search"
+      form="filter"
+      placeholder={text.searchExample}
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      enterkeyhint="search"
+    />
+    <button type="button" id="select" aria-expanded="false" aria-controls="selection">
+      <Icon name="checkbox" width={20} /> <span data-label>{text.selectIcons}</span>
+    </button>
+  </div>
+  <div id="selection" role="group" aria-label={text.selectIcons} hidden data-typeset="no">
+    <p id="selected">{text.selected(0)}</p>
+    <button type="button" id="download-selection" disabled>
+      <Icon name="download" width={20} /> {text.downloadAll}
+    </button>
+    <button type="button" id="copy-selection" class="quiet" data-copied={text.linkCopied} disabled>
+      <Icon name="link" width={20} /> <span data-label>{text.copySelection}</span>
+    </button>
+    <button type="button" id="show-selection" class="quiet" disabled>{text.showSelected}</button>
+    <button type="button" id="select-shown" class="quiet">{text.selectShown}</button>
+    <button type="button" id="clear-selection" class="quiet" disabled>{text.clear}</button>
+  </div>
+  <form id="filter" role="search" onsubmit="return false">
+    <div class="chips" role="group" aria-label={text.sector}>
+      <button type="button" data-sector="" aria-pressed="true">{text.all}</button>
+      {
+        presets.map((key) => (
+          <button type="button" data-sector={key} aria-pressed="false">
+            {sectorName(key, language)}
+          </button>
+        ))
+      }
+      <button type="button" data-sector="logos" aria-pressed="false">{text.logos}</button>
+    </div>
+    <div class="list-head">
+      <p id="result">{text.everything(iconCount.toLocaleString(language), logoCount)}</p>
+      <button type="button" id="in-all" hidden>{text.lookInAll}</button>
+    </div>
+    <p id="announce" class="sr-only" role="status"></p>
+  </form>
+  <section id="answer" class="answer" aria-labelledby="answer-title" hidden>
+    <a id="answer-stage" class="answer-stage" tabindex="-1" aria-hidden="true"><i id="answer-picture"></i></a>
+    <div class="answer-words">
+      <p id="answer-kicker"></p>
+      <h2 id="answer-title"></h2>
+      <p id="answer-hint"></p>
+      <div id="answer-kinds" class="answer-kinds" role="group" aria-label={text.whatItShows}></div>
+      <div class="answer-buttons">
+        <button type="button" id="answer-copy">
+          <Icon name="copy" width={20} /> <span data-label>{text.copyFormat.svg}</span>
+        </button>
+        <a id="answer-open">{text.adjustIcon}</a>
+      </div>
+    </div>
+  </section>
+  <h2 id="others" hidden>{text.otherAnswers}</h2>
+  <ul id="found" class="tiles" hidden></ul>
+  <div id="all">
+    {
+      iconsByTopic.map(({ topic, icons: members }) => (
+        <section>
+          <h2>{topic[language]}</h2>
+          <ul class="tiles">
+            {members.map((icon) => (
+              <li data-name={icon.name}>
+                <a href={address(`/icons/${icon.name}/`, language)}>
+                  <Icon name={icon.name} width={40} />
+                  <span data-narrow>{(icon.logo ? icon.label : icon.title)[language]}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</StarlightPage>
+<script>
+  import '../icon-list.js';
+</script>

@@ -1,0 +1,97 @@
+/* The icons have no color here: they take the color of the text around them. */
+#shop {
+    flex-grow: 1;
+    background-color: #ffffff;
+    --text: #14161a;
+    color: var(--text);
+    font-size: 18px;
+}
+
+#shop.dark {
+    background-color: #14161a;
+    --text: #ffffff;
+}
+
+/* The tint fills the body of an icon. It was measured on a light page, so a dark one needs its own. */
+#shop.dark .terzicon,
+#shop .add .terzicon {
+    --terzicon-tint: #3a3f49;
+}
+
+#shop Label,
+#shop Button {
+    color: var(--text);
+    padding: 0;
+    margin: 0;
+}
+
+.page {
+    flex-grow: 1;
+    padding: 72px 24px 24px;
+}
+
+.row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.title {
+    flex-grow: 1;
+    font-size: 28px;
+    -unity-font-style: bold;
+}
+
+.grow {
+    flex-grow: 1;
+}
+
+.bold {
+    -unity-font-style: bold;
+}
+
+.samples {
+    margin: 12px 0 24px;
+    justify-content: space-between;
+}
+
+#shop .plain {
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+#shop .add {
+    height: 52px;
+    margin-bottom: 20px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background-color: #1b1d21;
+    border-radius: 12px;
+    border-width: 0;
+    --text: #ffffff;
+}
+
+.tabs {
+    flex-direction: row;
+    padding-bottom: 28px;
+    font-size: 12px;
+}
+
+#shop .tab {
+    flex-grow: 1;
+    flex-basis: 0;
+    height: 56px;
+}
+
+#shop .tab > Label {
+    margin-top: 4px;
+}
+
+#shop .beside {
+    margin-left: 6px;
+}

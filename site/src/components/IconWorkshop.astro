@@ -1,0 +1,192 @@
+---
+// Everything a visitor sets for one icon: what it shows, its size, its look, and the code to take.
+import { findIcon, hasTwoTones } from '../data/icons.js';
+import { formats } from '../icon-code.js';
+import { address, texts } from '../i18n.js';
+import { FIRST_SECTOR, TEXT_WEIGHTS, presetBrand } from '../look.js';
+import AiButton from './AiButton.astro';
+import Icon from './Icon.astro';
+
+const { icon, svg, prompt, language } = Astro.props;
+const text = texts[language];
+const { name, states } = icon;
+const label = icon.label[language];
+const brand = presetBrand(FIRST_SECTOR);
+const { logo } = icon;
+/** Other drawings of the same thing. The brand has a favorite, but anybody may take another one. */
+const drawings = (icon.variants || []).map((key) => findIcon(`${name}-${key}`));
+const canSplit = hasTwoTones(name);
+const kinds = ['default', ...(logo ? ['own'] : []), ...(canSplit ? ['two-tone'] : []), ...states, 'text'];
+/** The second color, for icons that have a place for it. */
+const usesAccent = canSplit || states.length > 0;
+// A logo keeps its shape.
+const sliders = logo ? [] : [
+  { key: 'corner', label: text.corner, min: 0, max: 3.6, step: 0.1, value: brand.radius },
+  { key: 'weight', label: text.weight, min: 1.2, max: 2.9, step: 0.05, value: brand.weight },
+];
+const colors = [
+  { key: 'ink', label: logo ? text.color : text.line, value: brand.ink },
+  ...(usesAccent ? [{ key: 'accent', label: text.accent, value: brand.accent }] : []),
+];
+---
+
+<div
+  class="workshop"
+  id="workshop"
+  data-name={name}
+  data-component={icon.component}
+  data-label={label}
+  data-own-color={logo?.color}
+  data-typeset="no"
+>
+  <div class="bench">
+    <div id="stage" class="stage">
+      <i id="large" aria-hidden="true"><Icon name={name} width={300} /></i>
+      <p id="real" class="real"></p>
+    </div>
+    <fieldset class="kinds">
+      <legend class="visually-hidden">{text.whatItShows}</legend>
+      {
+        kinds.map((kind) => (
+          <label data-kind={kind}>
+            <input type="radio" name="kind" value={kind} checked={kind === 'default'} />
+            <span class="sample" data-kind={kind}>
+              {kind === 'text' ? (
+                <>
+                  <Icon name={name} textWeight={600} width={23} /> <span class="word">{label}</span>
+                </>
+              ) : (
+                <Icon name={name} state={kind === 'own' ? 'default' : kind} width={40} />
+              )}
+            </span>
+            <span>{text.states[logo && kind === 'default' ? 'plain' : kind]}</span>
+          </label>
+        ))
+      }
+    </fieldset>
+    {
+      drawings.length > 0 && (
+        <fieldset class="drawings">
+          <legend>{text.whichDrawing}</legend>
+          {drawings.map((other) => (
+            <label title={other.title[language]}>
+              <input
+                type="radio"
+                name="drawing"
+                value={other.name}
+                data-component={other.component}
+                aria-label={other.title[language]}
+              />
+              <span data-drawing={other.name}>
+                <Icon name={other.name} width={32} />
+              </span>
+            </label>
+          ))}
+        </fieldset>
+      )
+    }
+  </div>
+
+  <div class="panel">
+    <p class="source">
+      <span>
+        <span id="source-name">{text.sourceOwn}</span>{' '}<a class="change" href={address('/', language)}>{text.changeSource}</a>
+      </span>
+      <button id="suggested" type="button" disabled>
+        <Icon name="undo" width={20} /> {text.backToSuggested}
+      </button>
+    </p>
+    {
+      sliders.map(({ key, label: title, ...range }) => (
+        <label class="slider" id={`slider-${key}`} for={`set-${key}`}>
+          <span>{title}</span>
+          <output id={`set-${key}-value`} for={`set-${key}`} />
+          <span class="track">
+            <input id={`set-${key}`} type="range" autocomplete="off" {...range} />
+            <i class="mark" id={`set-${key}-mark`} aria-hidden="true" />
+          </span>
+        </label>
+      ))
+    }
+    <fieldset class="choice" id="text-weights" hidden>
+      <legend>{text.textWeight}</legend>
+      <div>
+        {
+          TEXT_WEIGHTS.map((weight) => (
+            <label style={`font-weight:${weight}`}>
+              <input type="radio" name="text-weight" value={weight} checked={weight === 600} />
+              <span>{weight}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+    <div class="colors">
+      {
+        colors.map(({ key, label: title, value }) => (
+          <label id={`color-${key}`}>
+            <span>{title}</span>
+            <span class="swatch">
+              <input id={`set-${key}`} type="color" autocomplete="off" value={value} />
+              <Icon name="plus" width={20} />
+            </span>
+            <output id={`set-${key}-value`} for={`set-${key}`}>
+              {value}
+            </output>
+          </label>
+        ))
+      }
+    </div>
+    <fieldset class="choice" id="sizes">
+      <legend>{text.size}</legend>
+      <div>
+        {
+          [16, 20, 24, 48].map((size) => (
+            <label>
+              <input type="radio" name="size" value={size} checked={size === 24} />
+              <span>{size}</span>
+            </label>
+          ))
+        }
+      </div>
+      <p id="size-note" class="note" role="status"></p>
+    </fieldset>
+    <p class="only-here" id="only-here" hidden>
+      <span></span>
+      <button id="whole-set" type="button">
+        <Icon name="layers" width={20} /> <span data-label>{text.forWholeSet}</span>
+      </button>
+    </p>
+  </div>
+
+  <div class="take">
+    <fieldset class="choice">
+      <legend class="visually-hidden">{text.format}</legend>
+      <div>
+        {
+          Object.entries(formats).map(([key, { label: title }]) => (
+            <label>
+              <input type="radio" name="format" value={key} checked={key === 'svg'} />
+              <span><Icon name={`logo-${key}`} width={20} /> {title}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+    <p id="format-hint" class="format-hint">{text.formatHints.svg}</p>
+    <pre id="preview" tabindex="0" aria-label={text.code}>{svg}</pre>
+    <div class="take-buttons">
+      <button id="take-copy" type="button">
+        <Icon name="copy" width={22} /> <span data-label>{text.copyFormat.svg}</span>
+      </button>
+      <button id="take-file" type="button" class="quiet">
+        <Icon name="download" width={22} /> <span>{text.download} <small id="file-name">{name}.svg</small></span>
+      </button>
+      <AiButton language={language} prompt={prompt} note={text.aiNote} />
+    </div>
+  </div>
+  <p id="announce" class="visually-hidden" role="status"></p>
+</div>
+<script>
+  import '../icon-page.js';
+</script>

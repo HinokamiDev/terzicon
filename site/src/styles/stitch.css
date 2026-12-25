@@ -1,0 +1,425 @@
+/* The shop page and the thread. stitch.js moves it. */
+.stitch {
+  background: var(--surface);
+  padding: 72px 34px 40px;
+}
+.stitch > * {
+  max-width: 1852px;
+  margin-inline: auto;
+}
+.stitch h2 {
+  font-size: min(6.4vw, 92px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: var(--heading-weight);
+  font-stretch: 104%;
+}
+.stitch-lead {
+  margin-top: 14px;
+  font-size: 1.1875rem;
+  text-wrap: pretty;
+}
+.stitch-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 20px 40px;
+  margin-top: 28px;
+}
+.stitch-choice > * {
+  margin: 0;
+  padding: 0;
+}
+/* "Or" only where the address stands before the brands */
+:root:not([data-measure]) .or-brand,
+:root[data-measure] .just-brand {
+  display: none;
+}
+.stitch-choice form {
+  flex: 1 1 24rem;
+}
+.stitch-choice fieldset {
+  flex: 2 1 36rem;
+}
+.stitch #address,
+.stitch #measure {
+  min-height: 56px;
+}
+.stitch #address {
+  font-size: 1.125rem;
+}
+.stitch #brands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.stitch #brands label {
+  flex: 1 1 auto;
+  justify-content: center;
+  padding-inline: 14px;
+}
+/* The name in its own letters is enough here: the icons are in the shop below. */
+.stitch #brands i {
+  display: none;
+}
+.stitch #reset:disabled {
+  display: none;
+}
+.stitch-stage {
+  position: relative;
+  margin-top: 76px;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.shop {
+  display: flex;
+  flex-direction: column;
+  min-height: min(600px, 74svh);
+  overflow: hidden;
+  color: var(--shop-ink);
+  background: var(--shop-paper);
+  font: var(--shop-text);
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  border-radius: calc(var(--shop-round) * 1.2);
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+.shop img {
+  display: block;
+  pointer-events: none;
+}
+.shop i {
+  display: inline-block;
+  font-style: normal;
+  line-height: 0;
+}
+.shop-shot {
+  width: 100%;
+  height: auto;
+}
+.shop-header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 20px 32px;
+}
+.shop-name {
+  margin-left: 8px;
+  line-height: 1 !important;
+}
+.shop-menu,
+.shop-tools {
+  display: flex;
+  gap: 26px;
+}
+.shop-tools {
+  margin-left: auto;
+}
+.shop-product {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.02fr 1fr;
+  gap: min(5vw, 64px);
+  padding: 6px 32px 32px;
+}
+.shop-shot + .shop-product {
+  padding-top: 28px;
+}
+.shop-product > img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: 560px;
+  aspect-ratio: 996 / 800;
+  object-fit: cover;
+  object-position: 50% 45%;
+  border-radius: var(--shop-round);
+}
+.shop-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+.shop-title {
+  font: var(--shop-title);
+  font-size: min(3.7vw, 52px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  max-width: 6.4em;
+}
+.shop-price {
+  font-size: 1.375rem;
+}
+.shop-info ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(min-content, auto));
+  justify-content: space-between;
+  gap: 12px;
+  margin: 10px 0;
+  padding: 0;
+  list-style: none;
+}
+.shop-info li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 10px;
+  font-size: 0.9375rem;
+  text-align: center;
+}
+.shop-buttons {
+  display: flex;
+  gap: 10px;
+}
+.shop-buy {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* the thread rests in the middle */
+  padding-inline: 24px;
+  gap: 0.5em;
+  min-height: 58px;
+  color: var(--shop-on-accent);
+  background: var(--shop-accent);
+  border-radius: var(--shop-corner);
+  font-family: Archivo, system-ui, sans-serif;
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+.shop-save {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  border: 1.5px solid color-mix(in srgb, var(--shop-ink) 28%, transparent);
+  border-radius: var(--shop-corner);
+}
+.thread {
+  position: absolute;
+  top: -20px;
+  bottom: 0;
+  left: 0;
+  width: 0;
+}
+.thread[hidden] {
+  display: none;
+}
+.thread:focus-visible {
+  outline: none;
+}
+.thread::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -1.5px;
+  width: 3px;
+  background: repeating-linear-gradient(var(--thread) 0 13px, transparent 13px 21px);
+}
+.thread b {
+  position: absolute;
+  top: -19px;
+  translate: var(--shift, 0) 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    opacity 0.2s,
+    visibility 0.2s;
+}
+.thread-yours {
+  right: 50px;
+}
+.thread-theirs {
+  left: 50px;
+}
+
+.thread[data-no-yours] .thread-yours,
+.thread[data-no-theirs] .thread-theirs {
+  visibility: hidden;
+  opacity: 0;
+}
+.thread-handle {
+  position: absolute;
+  top: -31px;
+  left: var(--shift, 0);
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 76px;
+  height: 46px;
+  color: var(--on-thread);
+  background: var(--thread);
+  border-radius: 99px;
+  box-shadow:
+    0 0 0 3px var(--paper),
+    0 6px 24px rgb(0 0 0 / 0.25);
+  transition: scale 0.2s;
+}
+.thread-handle .icon {
+  --icon-ink: currentColor;
+  --icon-accent: currentColor;
+  display: block;
+}
+.thread[data-held] .thread-handle {
+  scale: 0.92;
+}
+.thread:focus-visible .thread-handle {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 5px;
+}
+
+/* The four settings, in one row under what they change */
+.settings {
+  margin-top: 26px;
+}
+.stitch .fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(12rem, 20%)), 1fr));
+  gap: 14px 32px;
+}
+.stitch .fields label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 0;
+}
+.stitch .fields :is(input, .swatch, small) {
+  grid-column: 1/-1;
+}
+.stitch .fields .swatch input {
+  grid-column: auto;
+}
+.stitch .settings-actions {
+  align-items: center;
+  margin: 14px -12px 0;
+}
+.stitch .settings-actions small {
+  flex: 0 1 auto;
+  padding: 0 12px;
+}
+@media (max-width: 1070px) {
+  .stitch {
+    padding-inline: 16px;
+  }
+  .stitch .fields {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(12rem, 34%)), 1fr));
+  }
+}
+@media (max-width: 760px) {
+  /* The thread comes right after the sentence about it, and the address after everything to look at. */
+  .stitch {
+    display: flex;
+    flex-direction: column;
+    padding: 48px 16px 28px;
+  }
+  .stitch > * {
+    width: 100%;
+  }
+  .stitch-choice {
+    display: contents;
+  }
+  .stitch-choice form {
+    flex: none;
+    order: 2;
+    margin-top: 28px;
+  }
+  .stitch-choice fieldset {
+    flex: none;
+    margin-top: 22px;
+  }
+  .or-brand {
+    display: none;
+  }
+  .stitch .just-brand {
+    display: inline;
+  }
+  .stitch .fields {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    gap: 14px 20px;
+  }
+  .stitch h2 {
+    font-size: min(11.6vw, 4rem);
+  }
+  .stitch #brands {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(6.6rem, 1fr));
+  }
+  .stitch .stitch-stage {
+    width: auto;
+    margin-inline: -16px;
+  }
+  .stitch #brands label {
+    padding-inline: 4px;
+    font-size: 0.8125rem;
+  }
+  .shop {
+    min-height: 0;
+    border-radius: 0;
+  }
+  .shop-header {
+    gap: 14px;
+    padding: 14px 18px;
+  }
+  .shop-menu {
+    display: none;
+  }
+  .shop-tools {
+    gap: 18px;
+  }
+  .shop-product {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 0 18px 20px;
+  }
+  .shop-product > img {
+    height: 230px;
+    aspect-ratio: auto;
+  }
+  .shop-info {
+    gap: 10px;
+  }
+  .shop-title {
+    max-width: none;
+    font-size: 1.3125rem;
+  }
+  .shop-name {
+    margin-left: 0;
+    font-size: 1.1875rem !important;
+  }
+  .shop-price {
+    font-size: 1.125rem;
+  }
+  /* The row of icons stands right above the settings that change it. */
+  .shop-info ul {
+    order: 1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .shop-info li {
+    overflow-wrap: anywhere;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+  }
+  .shop-info li svg {
+    width: 40px;
+    height: 40px;
+  }
+  .shop-buy {
+    min-height: 50px;
+  }
+  .shop-save {
+    width: 50px;
+  }
+}
+@media (forced-colors: active) {
+  .shop,
+  .thread {
+    forced-color-adjust: none;
+  }
+}

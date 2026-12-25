@@ -1,0 +1,106 @@
+{
+  "name": "terzicon",
+  "version": "0.1.0",
+  "description": "Icons tailored to your brand: measures your site, matches your typeface, corners and colors, and writes SVG, React, Vue and Svelte.",
+  "keywords": [
+    "icons",
+    "icon-set",
+    "svg",
+    "react",
+    "design-system",
+    "brand",
+    "unity",
+    "cli",
+    "ai"
+  ],
+  "license": "MIT",
+  "author": "Burak Reis",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HinokamiDev/terzicon.git",
+    "directory": "packages/terzicon"
+  },
+  "bugs": "https://github.com/HinokamiDev/terzicon/issues",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "terzicon": "bin/terzicon.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/react/index.d.ts",
+      "default": "./dist/react/index.js"
+    },
+    "./text": {
+      "types": "./dist/react/text.d.ts",
+      "default": "./dist/react/text.js"
+    },
+    "./drawings": {
+      "types": "./dist/drawings/icons.d.ts",
+      "default": "./dist/drawings/icons.js"
+    },
+    "./drawings/text": {
+      "types": "./dist/drawings/text.d.ts",
+      "default": "./dist/drawings/text.js"
+    },
+    "./element": {
+      "types": "./dist/element/index.d.ts",
+      "default": "./dist/element/index.js"
+    },
+    "./vue": {
+      "types": "./dist/vue/index.d.ts",
+      "default": "./dist/vue/index.js"
+    },
+    "./vue/text": {
+      "types": "./dist/vue/text.d.ts",
+      "default": "./dist/vue/text.js"
+    },
+    "./svelte": {
+      "types": "./dist/svelte/index.d.ts",
+      "svelte": "./dist/svelte/index.js",
+      "default": "./dist/svelte/index.js"
+    },
+    "./svelte/text": {
+      "types": "./dist/svelte/text.d.ts",
+      "svelte": "./dist/svelte/text.js",
+      "default": "./dist/svelte/text.js"
+    },
+    "./terzicon.css": "./dist/terzicon.css",
+    "./svg/*": "./dist/svg/*",
+    "./sprite.svg": "./dist/sprite.svg",
+    "./iconify.json": "./dist/iconify.json",
+    "./icons.json": "./dist/icons.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "dist",
+    "skill",
+    "NOTICE"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "dependencies": {
+    "pathkit-wasm": "1.0.0"
+  },
+  "peerDependencies": {
+    "react": ">=17",
+    "svelte": ">=5",
+    "vue": ">=3.3"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "svelte": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  }
+}

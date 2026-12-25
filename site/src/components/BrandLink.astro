@@ -1,0 +1,25 @@
+---
+// The dark view, and whose brand the pages wear. The link leads to the home page, where the brand
+// can be changed.
+import { address, languageOf, texts } from '../i18n.js';
+import ThemeButton from './ThemeButton.astro';
+
+const language = languageOf(Astro.url.pathname);
+---
+
+<ThemeButton language={language} />
+<a class="top-link brand-name" href={address('/', language)} data-typeset="no"
+  >{texts[language].enterBrand}</a
+>
+<script>
+  import { exampleBrands } from '../example-brands.js';
+  import { texts } from '../i18n.js';
+  import { currentBrand } from '../share.js';
+
+  const saved = currentBrand();
+  const name = saved?.site || exampleBrands[saved?.example]?.name;
+  if (name) {
+    const text = texts[document.documentElement.lang].yourBrand(name);
+    for (const link of document.querySelectorAll('.brand-name')) link.textContent = text;
+  }
+</script>

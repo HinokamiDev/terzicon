@@ -1,0 +1,61 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:t="Terzicon">
+    <ui:Style src="Shop.uss" />
+    <ui:VisualElement name="shop">
+        <ui:VisualElement class="page">
+            <ui:VisualElement class="row">
+                <ui:Label text="Canvas bag" class="title" />
+                <ui:Button name="favorite" class="plain">
+                    <t:TerziconIcon icon="favorite" selected="true" />
+                </ui:Button>
+                <ui:Button class="plain">
+                    <t:TerziconIcon icon="notification" badge="true" />
+                </ui:Button>
+            </ui:VisualElement>
+            <ui:VisualElement class="row">
+                <t:TerziconIcon icon="delivery" weight="400" />
+                <ui:Label text="Free delivery" class="beside" />
+            </ui:VisualElement>
+            <ui:VisualElement class="row bold">
+                <t:TerziconIcon icon="price" weight="700" />
+                <ui:Label text="Today only" class="beside" />
+            </ui:VisualElement>
+            <ui:VisualElement class="row samples">
+                <t:TerziconIcon icon="cart" />
+                <t:TerziconIcon icon="cart" badge="true" />
+                <t:TerziconIcon icon="cart" selected="true" badge="true" />
+                <t:TerziconIcon icon="cart" size="20" />
+                <t:TerziconIcon icon="cart" size="20" badge="true" />
+                <t:TerziconIcon icon="cart" size="20" selected="true" badge="true" />
+                <t:TerziconIcon icon="cart" size="16" />
+                <t:TerziconIcon icon="cart" size="16" badge="true" />
+                <t:TerziconIcon icon="cart" size="16" selected="true" badge="true" />
+            </ui:VisualElement>
+            <ui:Button class="add bold">
+                <t:TerziconIcon icon="cart" weight="700" />
+                <ui:Label text="Add to cart" class="beside" />
+            </ui:Button>
+            <ui:VisualElement class="row">
+                <ui:Label text="All bags" class="grow" />
+                <t:TerziconIcon icon="chevron-right" size="20" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="tabs">
+            <ui:Button class="plain tab">
+                <t:TerziconIcon icon="home" selected="true" />
+                <ui:Label text="Home" />
+            </ui:Button>
+            <ui:Button class="plain tab">
+                <t:TerziconIcon icon="favorite" />
+                <ui:Label text="Favorites" />
+            </ui:Button>
+            <ui:Button class="plain tab">
+                <t:TerziconIcon icon="cart" badge="true" />
+                <ui:Label text="Cart" />
+            </ui:Button>
+            <ui:Button class="plain tab">
+                <t:TerziconIcon icon="account" />
+                <ui:Label text="Account" />
+            </ui:Button>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

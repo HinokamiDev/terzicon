@@ -1,0 +1,17 @@
+---
+import { FIRST_SECTOR, drawOnPage, forServer, presetBrand } from '../look.js';
+
+const { name, state = 'default', size = 24, textWeight, width = size, class: more } = Astro.props;
+const svg = drawOnPage(presetBrand(FIRST_SECTOR), name, { state, size, textWeight, width });
+---
+
+<i
+  class:list={['icon', more]}
+  aria-hidden="true"
+  data-icon={name}
+  data-state={state}
+  data-size={size}
+  data-text-weight={textWeight}
+  data-width={width}
+  set:html={forServer(svg)}
+/>

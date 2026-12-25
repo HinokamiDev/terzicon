@@ -1,0 +1,14 @@
+{
+  "name": "terzicon-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build --force"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.43.4",
+    "astro": "7.5.3",
+    "starlight-llms-txt": "0.12.0"
+  }
+}

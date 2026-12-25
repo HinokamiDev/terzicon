@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Terzicon</title>
+    <style>
+      /* style */
+    </style>
+  </head>
+  <body>
+    <header>
+      <input id="search" type="search" autocomplete="off" spellcheck="false" />
+      <div class="row">
+        <select id="state"></select>
+        <select id="size"></select>
+        <button id="language" type="button" class="quiet"></button>
+      </div>
+    </header>
+    <main id="results" tabindex="-1"></main>
+    <footer>
+      <p id="message" role="status"></p>
+      <div class="row" id="saving" hidden>
+        <progress id="progress"></progress>
+        <button id="stop" type="button" class="quiet"></button>
+      </div>
+      <div class="row" id="actions">
+        <button id="save" type="button" class="primary"></button>
+        <button id="clear" type="button" class="quiet" hidden></button>
+      </div>
+      <div class="row" id="set">
+        <span id="colors" aria-hidden="true"></span>
+        <strong id="set-name"></strong>
+        <span id="set-count"></span>
+        <button id="plain" type="button" class="quiet" hidden></button>
+        <button id="open" type="button" class="quiet"></button>
+        <input id="folder" type="file" webkitdirectory multiple hidden />
+      </div>
+    </footer>
+    <script id="plain-set" type="text/plain">
+      <!-- plain set -->
+    </script>
+    <script>
+      /* script */
+    </script>
+  </body>
+</html>

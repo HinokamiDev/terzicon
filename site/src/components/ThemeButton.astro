@@ -1,0 +1,14 @@
+---
+import { drawOnPage, forServer, FIRST_SECTOR, presetBrand } from '../look.js';
+import { texts } from '../i18n.js';
+
+const { language } = Astro.props;
+const draw = (name) => forServer(drawOnPage(presetBrand(FIRST_SECTOR), name, { width: 24 }));
+---
+
+<button type="button" class="theme-button" aria-label={texts[language].darkView} aria-pressed="false">
+  <i class="when-light" set:html={draw('moon')} /><i class="when-dark" set:html={draw('sun')} />
+</button>
+<script>
+  import '../theme.js';
+</script>

@@ -1,0 +1,65 @@
+---
+// Most static hosts have one page for every missing address, so it speaks both languages and keeps
+// the one that the address asks for.
+import '../styles/shared.css';
+import '../styles/home.css';
+import BrandStyle from '../components/BrandStyle.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import ThemeButton from '../components/ThemeButton.astro';
+import { address, languages, texts } from '../i18n.js';
+import { FIRST_SECTOR, favicon, presetBrand } from '../look.js';
+import { project } from '../project.js';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{texts.en.notFound}</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={favicon(presetBrand(FIRST_SECTOR))} />
+    <BrandStyle />
+  </head>
+  <body>
+    {
+      languages.map((language) => {
+        const text = texts[language];
+        return (
+          <div class="missing" lang={language}>
+            <header class="top">
+              <a class="name" href={address('/', language)}>
+                {project.name}
+              </a>
+              <div class="tools">
+                <ThemeButton language={language} />
+              </div>
+            </header>
+            <main>
+              <h1>{text.notFound}</h1>
+              <p>{text.goOn}</p>
+              <p class="ways">
+                <a href={address('/icons/', language)}>{text.icons}</a>
+                <a href={address('/docs/install/', language)}>{text.docs}</a>
+                <a href={address('/', language)}>{text.home}</a>
+              </p>
+            </main>
+            <SiteFooter language={language} />
+          </div>
+        );
+      })
+    }
+    <script is:inline>
+      {
+        const language = location.pathname.startsWith('/tr/') ? 'tr' : 'en';
+        document.documentElement.lang = language;
+        for (const part of document.querySelectorAll('.missing')) {
+          if (part.lang !== language) part.remove();
+        }
+        document.title = document.querySelector('h1').textContent;
+      }
+    </script>
+  </body>
+</html>

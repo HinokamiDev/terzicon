@@ -1,0 +1,68 @@
+---
+// Pictures for the page about the drawings. They are drawn like every other icon here, so they
+// follow the brand of the visitor.
+import { exampleBrands } from '../example-brands.js';
+import { texts, languageOf } from '../i18n.js';
+import { drawIcon, forServer } from '../look.js';
+import Icon from './Icon.astro';
+
+const { kind, icons = [] } = Astro.props;
+const text = texts[languageOf(Astro.url.pathname)];
+const every = (step, size) => Array.from({ length: size / step + 1 }, (_, i) => i * step);
+const gridOf = (size) =>
+  every(1, size)
+    .map((at) => `M${at} 0V${size}M0 ${at}H${size}`)
+    .join('');
+---
+
+<div class={`figure of-${kind}`} role="img" aria-label={text.figures[kind]}>
+  {
+    kind === 'grid' &&
+      icons.map((name) => (
+        <div>
+          <div class="sheet">
+            <Icon name={name} width={192} />
+            <svg viewBox="0 0 24 24" class="lines">
+              <path d={gridOf(24)} />
+              <path class="edge" d="M2 2H22V22H2z" />
+            </svg>
+          </div>
+        </div>
+      ))
+  }
+  {
+    kind === 'brands' &&
+      Object.values(exampleBrands).map(({ name, look }) => (
+        <div style={`background:${look.background || '#ffffff'};color:${look.ink}`}>
+          {icons.map((icon) => (
+            <i set:html={forServer(drawIcon(look, icon, { width: 32 }))} />
+          ))}
+          <span>{name}</span>
+        </div>
+      ))
+  }
+  {
+    kind === 'sizes' &&
+      [24, 20, 16].map((size) => (
+        <div>
+          <div class="sheet">
+            <Icon name={icons[0]} size={size} width={160} />
+            <svg viewBox={`0 0 ${size} ${size}`} class="lines">
+              <path d={gridOf(size)} />
+            </svg>
+          </div>
+          <Icon name={icons[0]} size={size} />
+          <span>{size}</span>
+        </div>
+      ))
+  }
+  {
+    kind === 'states' &&
+      ['default', 'selected', 'badge', 'selected-badge'].map((state) => (
+        <div>
+          <Icon name={icons[0]} state={state} width={96} />
+          <span>{text.states[state]}</span>
+        </div>
+      ))
+  }
+</div>

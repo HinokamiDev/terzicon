@@ -1,0 +1,8 @@
+---
+import Footer from '@astrojs/starlight/components/Footer.astro';
+import { languageOf } from '../i18n.js';
+import SiteFooter from './SiteFooter.astro';
+---
+
+<Footer />
+<SiteFooter language={languageOf(Astro.url.pathname)} />

@@ -1,0 +1,57 @@
+---
+// Dresses the page before anything is painted: in the brand that the visitor chose, or in the look of
+// this site, light or dark. theme.js and home.js use the two functions later.
+import { FIRST_SECTOR, presetBrand, styleText } from '../look.js';
+
+const brand = presetBrand(FIRST_SECTOR);
+const dark = styleText(brand, 'dark');
+const css = `:root{color-scheme:light;${styleText(brand, 'light')}}
+:root[data-theme=dark]{color-scheme:dark;${dark}}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;${dark}}}`;
+---
+
+<style is:inline set:html={css}></style>
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const system = matchMedia('(prefers-color-scheme:dark)');
+    const read = (key) => {
+      try {
+        return localStorage.getItem(key);
+      } catch {
+        return null; // Without storage the page still works, it just forgets.
+      }
+    };
+    let chosen = read('terzicon-theme');
+    let brand = null;
+    try {
+      brand = JSON.parse(read('terzicon'));
+    } catch {
+      // Not ours.
+    }
+
+    /** A brand with a paper of its own brings its view, light or dark, unless the visitor chose one. */
+    function dress(next = brand) {
+      brand = next;
+      const own = brand?.hasPaper && (brand.isDark ? 'dark' : 'light');
+      const theme = chosen || own || (system.matches ? 'dark' : 'light');
+      root.dataset.theme = theme;
+      for (const [name, value] of Object.entries(brand?.styles?.[theme] || {})) {
+        if (/^--[a-z-]+$/.test(name)) root.style.setProperty(name, value);
+      }
+      dispatchEvent(new Event('dressed'));
+    }
+    function chooseTheme(theme) {
+      chosen = theme;
+      try {
+        localStorage.setItem('terzicon-theme', theme);
+      } catch {
+        // See above.
+      }
+      dress();
+    }
+    dress();
+    system.addEventListener('change', () => dress());
+    window.terzicon = { dress, chooseTheme };
+  })();
+</script>

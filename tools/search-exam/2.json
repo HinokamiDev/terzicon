@@ -1,0 +1,1035 @@
+[
+  {
+    "icon": "cart",
+    "questions": [
+      "aldıklarımı koyduğum torba",
+      "alisveris arabasi",
+      "sepete git düğmesi",
+      "my shopping basket"
+    ]
+  },
+  {
+    "icon": "warning",
+    "questions": [
+      "aman göz at diyen ünlem",
+      "uyarı ucgeni",
+      "aman dikkat kutusu işareti",
+      "be careful sign"
+    ]
+  },
+  {
+    "icon": "snowflake",
+    "questions": [
+      "kışın gökten yağan beyaz",
+      "kar tanesi",
+      "klima soğutma modu düğmesi",
+      "frozen winter flake"
+    ],
+    "accept": {
+      "1": ["snowflake", "snowfall"]
+    }
+  },
+  {
+    "icon": "height",
+    "questions": [
+      "boyu ne kadar yüksek",
+      "yukseklk olcusu",
+      "ürünün dikey ölçüsü kutusu",
+      "how tall it is"
+    ]
+  },
+  {
+    "icon": "baby-bottle",
+    "questions": [
+      "bebeğe süt içirilen şişe",
+      "bebe sutu sisesi",
+      "bebek beslenme ürünleri menüsü",
+      "milk bottle for infants"
+    ]
+  },
+  {
+    "icon": "check",
+    "questions": [
+      "tamam oldu çentiği",
+      "tik isareti",
+      "seçildi diye işaretleme kutusu",
+      "yes it is accepted"
+    ],
+    "accept": {
+      "1": ["check", "success"],
+      "2": ["check", "success"],
+      "3": ["check", "checkbox"],
+      "4": ["check", "success"]
+    }
+  },
+  {
+    "icon": "battery-range",
+    "questions": [
+      "bir dolumla kaç kilometre",
+      "full sarjla kac km",
+      "elektrikli araç gidiş mesafesi",
+      "how far one charge goes"
+    ]
+  },
+  {
+    "icon": "hybrid",
+    "questions": [
+      "hem benzinli hem elektrikli araba",
+      "sarj istemeyen elektrikli arac",
+      "kendi kendini şarj eden model",
+      "gas-electric car, no plug"
+    ],
+    "accept": {
+      "1": ["hybrid", "plug-in-hybrid"]
+    }
+  },
+  {
+    "icon": "engine",
+    "questions": [
+      "arabanın kaputun altındaki makine",
+      "araba motoru",
+      "motor arıza servis bölümü",
+      "the machine that powers cars"
+    ]
+  },
+  {
+    "icon": "appointment",
+    "questions": [
+      "takvimden gün ayırtmak",
+      "randevu al",
+      "rezervasyon için tarih seçme düğmesi",
+      "book a day to visit"
+    ],
+    "accept": {
+      "1": ["appointment", "add-to-calendar"],
+      "2": ["appointment", "add-to-calendar"],
+      "4": ["appointment", "add-to-calendar"]
+    }
+  },
+  {
+    "icon": "spare-parts",
+    "questions": [
+      "bozulan yerin yenisi takılacak malzeme",
+      "ydk parca",
+      "oto tamir malzemesi satış menüsü",
+      "replacement parts for repairs"
+    ]
+  },
+  {
+    "icon": "map",
+    "questions": [
+      "yolları gösteren büyük kağıt",
+      "harıta ac",
+      "bütün şubelerimizi kroki üstünde gösteren",
+      "open the street map"
+    ],
+    "accept": {
+      "3": ["map", "find-a-store"]
+    }
+  },
+  {
+    "icon": "invoice-paid",
+    "questions": [
+      "borcu yatırdım makbuzu tamam",
+      "fatura odendi",
+      "ödemesi alınmış hesap dökümü işareti",
+      "bill has been paid"
+    ]
+  },
+  {
+    "icon": "savings",
+    "questions": [
+      "kenara para biriktirme kumbarası",
+      "para biriktrme",
+      "bu pakette kazancınız kutusu",
+      "piggy bank for saving money"
+    ]
+  },
+  {
+    "icon": "minus",
+    "questions": [
+      "bir tane azalt çizgisi",
+      "adet dusur",
+      "sepette sayıyı azaltma düğmesi",
+      "take one away"
+    ]
+  },
+  {
+    "icon": "location",
+    "questions": [
+      "dükkanın yeri nerede iğnesi",
+      "konum at",
+      "adresimizi gösteren iğne işareti",
+      "map pin for a place"
+    ],
+    "accept": {
+      "2": ["location", "my-location"]
+    }
+  },
+  {
+    "icon": "log-out",
+    "questions": [
+      "telefondaki üyeliğimi nasıl kapatırım",
+      "cikis yap",
+      "üyeliği kapatıp ayrılma düğmesi",
+      "sign me out"
+    ]
+  },
+  {
+    "icon": "under-construction",
+    "questions": [
+      "daha hazır değil, çalışılıyor",
+      "yapim asamasinda",
+      "sayfamız hazırlanıyor duyurusu",
+      "site still being built"
+    ]
+  },
+  {
+    "icon": "price-drop",
+    "questions": [
+      "ucuzlamış mal işareti",
+      "fiyati dustu",
+      "indirime giren ürün etiketi",
+      "it got cheaper"
+    ],
+    "accept": {
+      "1": ["price-drop", "discount"],
+      "3": ["price-drop", "discount"]
+    }
+  },
+  {
+    "icon": "traffic",
+    "questions": [
+      "yollar tıkalı mı arabalar",
+      "trafik durumu",
+      "yoğun yol uyarısı bölümü",
+      "busy roads, cars stuck"
+    ]
+  },
+  {
+    "icon": "side-panel",
+    "questions": [
+      "kenardan açılan bölme",
+      "yandan acilan kisim",
+      "sayfanın kenarındaki açılır sütun",
+      "show the sidebar"
+    ],
+    "accept": {
+      "1": ["side-panel", "sidebar"],
+      "2": ["side-panel", "sidebar"],
+      "3": ["side-panel", "sidebar"],
+      "4": ["side-panel", "sidebar"]
+    }
+  },
+  {
+    "icon": "size-guide",
+    "questions": [
+      "üstüme olur mu ölçüsü",
+      "beden tablosu",
+      "small medium large rehberi düğmesi",
+      "which clothing size fits me"
+    ]
+  },
+  {
+    "icon": "favorite",
+    "questions": [
+      "beğendiğimi sonraya ayıran kalp",
+      "favorilere ekle",
+      "istek listesine atma düğmesi",
+      "heart to save item"
+    ],
+    "accept": {
+      "1": ["favorite", "add-to-favorites"],
+      "2": ["favorite", "add-to-favorites"],
+      "3": ["favorite", "add-to-favorites"],
+      "4": ["favorite", "add-to-favorites"]
+    }
+  },
+  {
+    "icon": "fuel",
+    "questions": [
+      "benzin mazot pompası",
+      "benzn pompasi",
+      "aracın tüketim bilgisi kutusu",
+      "gas station pump"
+    ],
+    "accept": {
+      "1": ["fuel", "diesel", "fuel-pump"],
+      "2": ["fuel", "diesel", "fuel-pump"],
+      "4": ["fuel", "diesel", "fuel-pump"]
+    }
+  },
+  {
+    "icon": "document-approved",
+    "questions": [
+      "evrak kabul edildi",
+      "dosya onaylandi tik",
+      "yüklenen evrak uygun işareti",
+      "paperwork has been accepted"
+    ]
+  },
+  {
+    "icon": "id-card",
+    "questions": [
+      "nüfus cüzdanı",
+      "tc kimlik karti",
+      "nüfus cüzdanı fotoğrafı yükleme alanı",
+      "personal identity card"
+    ]
+  },
+  {
+    "icon": "notification",
+    "questions": [
+      "yeni haber gelince çalan zil",
+      "bildirimler zili",
+      "üst menüdeki duyuru çanı",
+      "bell for new alerts"
+    ]
+  },
+  {
+    "icon": "refresh",
+    "questions": [
+      "sayfayı baştan getir",
+      "yenle butonu",
+      "listeyi tekrar yükleme düğmesi",
+      "reload the page"
+    ]
+  },
+  {
+    "icon": "find-a-car",
+    "questions": [
+      "bana uygun otomobil arayayım",
+      "araba bul",
+      "stoktaki araçlarda arama kutusu",
+      "search for a vehicle"
+    ]
+  },
+  {
+    "icon": "menu",
+    "questions": [
+      "üç çizgili her şey listesi",
+      "hamburger menu",
+      "bütün bölümleri açan üç çizgi",
+      "three lines to open navigation"
+    ]
+  },
+  {
+    "icon": "maternity",
+    "questions": [
+      "karnı burnunda kadın",
+      "hamile giyim",
+      "anne adayı ürünleri kategorisi",
+      "pregnant woman"
+    ]
+  },
+  {
+    "icon": "add-address",
+    "questions": [
+      "yeni evimi kaydedeceğim artılı iğne",
+      "adres ekle",
+      "yeni teslimat yeri tanımla düğmesi",
+      "add a new place"
+    ]
+  },
+  {
+    "icon": "theft",
+    "questions": [
+      "evime hırsız girmesi",
+      "calinma hirsiz",
+      "çalınmaya karşı teminat bölümü",
+      "burglar stealing things"
+    ]
+  },
+  {
+    "icon": "send",
+    "questions": [
+      "yazdığımı karşı tarafa ulaştır",
+      "mesaji yolla",
+      "iletişim kutusundaki yazıyı iletme",
+      "paper plane to send message"
+    ]
+  },
+  {
+    "icon": "store",
+    "questions": [
+      "alışverişe gittiğim dükkan",
+      "magaza",
+      "fiziksel şubemiz bağlantısı",
+      "the shop building"
+    ]
+  },
+  {
+    "icon": "zoom-in",
+    "questions": [
+      "resmi büyütüp yakından bakmak",
+      "zoom yap",
+      "ürün fotoğrafını büyütme merceği",
+      "make the picture bigger"
+    ],
+    "accept": {
+      "1": ["zoom-in", "pinch"],
+      "2": ["zoom-in", "pinch"]
+    }
+  },
+  {
+    "icon": "shipped",
+    "questions": [
+      "kolim yola çıktı",
+      "kargom yolda",
+      "siparişiniz kargoya verildi durumu",
+      "parcel is on its way"
+    ],
+    "accept": {
+      "1": ["shipped", "delivery"],
+      "2": ["shipped", "delivery"],
+      "4": ["shipped", "delivery"]
+    }
+  },
+  {
+    "icon": "used-car",
+    "questions": [
+      "kullanılmış araba",
+      "2.el arac",
+      "sahibinden temiz otomobiller menüsü",
+      "pre-owned car"
+    ]
+  },
+  {
+    "icon": "question",
+    "questions": [
+      "bu ne demek, anlamadım",
+      "soru isareti",
+      "takılana cevap veren küçük yuvarlak",
+      "question mark for help"
+    ]
+  },
+  {
+    "icon": "add-card",
+    "questions": [
+      "yeni banka plastiğimi sisteme tanıtmak",
+      "kart ekle",
+      "ödemeye yeni banka plastiği tanımlama",
+      "add a new credit card"
+    ]
+  },
+  {
+    "icon": "vacuum-cleaner",
+    "questions": [
+      "yerdeki tozu çeken alet",
+      "elektrik supurgesi",
+      "ev temizlik makineleri kategorisi",
+      "hoover for cleaning floors"
+    ]
+  },
+  {
+    "icon": "warranty",
+    "questions": [
+      "bozulursa parasız yaparlar belgesi",
+      "garanti suresi",
+      "2 yıl güvence rozeti",
+      "free repair promise seal"
+    ]
+  },
+  {
+    "icon": "tow-truck",
+    "questions": [
+      "yolda kalan arabayı götüren",
+      "cekici cagir",
+      "yol yardım kurtarıcı kamyon",
+      "truck that pulls broken cars"
+    ]
+  },
+  {
+    "icon": "support",
+    "questions": [
+      "yardım için arayacağım kulaklıklı kişi",
+      "canli destek",
+      "bize danışın kulaklık düğmesi",
+      "talk to customer service"
+    ],
+    "accept": {
+      "2": ["support", "chat"]
+    }
+  },
+  {
+    "icon": "invoice",
+    "questions": [
+      "alışveriş fişi kağıdı",
+      "ftura",
+      "hesap dökümünü indirme düğmesi",
+      "my bill or receipt"
+    ],
+    "accept": {
+      "1": ["invoice", "receipt"],
+      "4": ["invoice", "receipt"]
+    }
+  },
+  {
+    "icon": "weight",
+    "questions": ["kaç kilo geliyor", "agirlik kg", "ürünün kilosu bilgi alanı", "how heavy it is"]
+  },
+  {
+    "icon": "mascara",
+    "questions": [
+      "kirpiğe sürülen siyah boya",
+      "rimel",
+      "göz makyajı ürünleri menüsü",
+      "eyelash makeup"
+    ],
+    "accept": {
+      "3": ["mascara", "eyeshadow-palette"]
+    }
+  },
+  {
+    "icon": "video-call",
+    "questions": [
+      "torunu yüzünü görerek aramak",
+      "goruntulu arama",
+      "kameralı online toplantı düğmesi",
+      "face to face phone call"
+    ]
+  },
+  {
+    "icon": "dropped-device",
+    "questions": [
+      "telefonum yere düştü kırıldı",
+      "telefon dustu",
+      "düşme kırılma hasarı teminatı",
+      "phone falling and breaking"
+    ],
+    "accept": {
+      "1": ["dropped-device", "broken-screen"],
+      "3": ["dropped-device", "broken-screen"],
+      "4": ["dropped-device", "broken-screen"]
+    }
+  },
+  {
+    "icon": "shield",
+    "questions": [
+      "beni koruyan güvenli işaret",
+      "gizlilik kalkani",
+      "güvenliğiniz bizde bölümü simgesi",
+      "protection and privacy"
+    ],
+    "accept": {
+      "1": ["shield", "secure-payment"],
+      "2": ["shield", "half-shield"]
+    }
+  },
+  {
+    "icon": "return",
+    "questions": [
+      "beğenmedim, paramı alıp yollayacağım",
+      "iade et",
+      "beğenilmeyen malı postalama talebi",
+      "send it back"
+    ],
+    "accept": {
+      "1": ["return", "refund"],
+      "2": ["return", "refund"]
+    }
+  },
+  {
+    "icon": "installments",
+    "questions": [
+      "parayı aylara bölmek",
+      "taksitle odeme",
+      "9 aya bölünmüş ödeme seçeneği",
+      "pay in monthly parts"
+    ]
+  },
+  {
+    "icon": "insurance",
+    "questions": [
+      "kaza olursa zararımı ödeyen kağıt",
+      "sigorta policesi",
+      "kasko ve teminat paketleri menüsü",
+      "insurance cover plan"
+    ]
+  },
+  {
+    "icon": "chevron-right",
+    "questions": [
+      "sağa gösteren ok",
+      "sag ok",
+      "sonraki resme geçme düğmesi",
+      "arrow pointing right"
+    ],
+    "accept": {
+      "1": ["chevron-right", "arrow-right"],
+      "2": ["chevron-right", "arrow-right"],
+      "3": ["chevron-right", "arrow-right"],
+      "4": ["chevron-right", "arrow-right"]
+    }
+  },
+  {
+    "icon": "chip",
+    "questions": [
+      "kartın üstündeki küçük elektronik",
+      "islemci cip",
+      "elektronik devre ürünleri kategorisi",
+      "tiny computer processor"
+    ]
+  },
+  {
+    "icon": "appointment-canceled",
+    "questions": [
+      "doktor gününü iptal etmek",
+      "randevu iptl",
+      "rezervasyonu vazgeç düğmesi",
+      "cancel my booking"
+    ]
+  },
+  {
+    "icon": "sports",
+    "questions": [
+      "top oynamak, egzersiz yapmak",
+      "spor yapma",
+      "fitness ve maç ürünleri menüsü",
+      "athletic activities"
+    ],
+    "accept": {
+      "1": ["sports", "soccer-ball"]
+    }
+  },
+  {
+    "icon": "directions",
+    "questions": [
+      "dükkana nereden gideceğim",
+      "yol tarfi",
+      "bize nasıl ulaşırsınız düğmesi",
+      "how do I get there"
+    ],
+    "accept": {
+      "1": ["directions", "route"],
+      "2": ["directions", "route"],
+      "4": ["directions", "route"]
+    }
+  },
+  {
+    "icon": "account-verified",
+    "questions": [
+      "üyeliğim onaylandı, gerçek kişi",
+      "hesap dogrulandi",
+      "doğrulanmış üye rozeti",
+      "verified user profile"
+    ],
+    "accept": {
+      "1": ["account-verified", "verified"],
+      "3": ["account-verified", "verified"]
+    }
+  },
+  {
+    "icon": "eye",
+    "questions": [
+      "bakmaya yarayan kirpikli şey",
+      "goz isareti",
+      "şifreyi görünür yapma düğmesi",
+      "an eye to show"
+    ]
+  },
+  {
+    "icon": "exit-full-screen",
+    "questions": [
+      "kocaman görüntüyü küçült",
+      "tam ekrandan cik",
+      "videoyu eski boyuta döndürme",
+      "leave full screen"
+    ],
+    "accept": {
+      "1": ["exit-full-screen", "zoom-out"]
+    }
+  },
+  {
+    "icon": "restaurant",
+    "questions": [
+      "yemek yenen lokanta",
+      "yemek yeri",
+      "çatal bıçaklı mekan bölümü",
+      "place to eat out"
+    ]
+  },
+  {
+    "icon": "medicine",
+    "questions": [
+      "doktorun yazdığı haplar",
+      "ilac hap",
+      "eczane ürünleri menüsü",
+      "pills from the pharmacy"
+    ],
+    "accept": {
+      "3": ["medicine", "pharmacy"]
+    }
+  },
+  {
+    "icon": "pulse",
+    "questions": ["kalp atışım kaç", "nabız olcer", "kalp ritmi ölçüm bölümü", "heartbeat line"]
+  },
+  {
+    "icon": "last-page",
+    "questions": [
+      "en sona atla",
+      "son sayfaya git",
+      "sayfalamada en sona düğmesi",
+      "jump to the end"
+    ]
+  },
+  {
+    "icon": "code",
+    "questions": [
+      "bilgisayar programı yazıları",
+      "yazilim kodu",
+      "siteye gömme kodu kutusu",
+      "programming brackets"
+    ],
+    "accept": {
+      "1": ["code", "code-file"],
+      "2": ["code", "code-file"]
+    }
+  },
+  {
+    "icon": "first-page",
+    "questions": [
+      "en başa dön",
+      "ilk sayfaya git",
+      "sayfalamada en başa düğmesi",
+      "jump to the beginning"
+    ]
+  },
+  {
+    "icon": "pants",
+    "questions": ["bacağa giyilen giysi", "pantlon", "alt giyim kot kategorisi", "jeans or pants"],
+    "accept": {
+      "1": ["pants", "shorts"]
+    }
+  },
+  {
+    "icon": "movie",
+    "questions": [
+      "sinemada seyredilen şey",
+      "film izle",
+      "sinema kategorisi menüsü",
+      "cinema clapperboard"
+    ]
+  },
+  {
+    "icon": "lipstick",
+    "questions": ["dudağa sürülen boya", "ruj", "dudak makyajı kategorisi", "lip colour stick"],
+    "accept": {
+      "3": ["lipstick", "lips"]
+    }
+  },
+  {
+    "icon": "block",
+    "questions": [
+      "bu adam bana yazmasın",
+      "engelle banla",
+      "kullanıcıyı yasaklama düğmesi",
+      "stop this person contacting me"
+    ]
+  },
+  {
+    "icon": "wind",
+    "questions": [
+      "hava çok esiyor",
+      "ruzgarli hava",
+      "hava durumunda esinti bilgisi",
+      "windy weather"
+    ]
+  },
+  {
+    "icon": "gold-bars",
+    "questions": [
+      "bankadaki sarı kıymetli tuğlalar",
+      "gram altin kulce",
+      "değerli maden yatırımı bölümü",
+      "stack of gold bricks"
+    ]
+  },
+  {
+    "icon": "contactless",
+    "questions": [
+      "kartı dokundurmadan okutup ödemek",
+      "temasiz odeme",
+      "pos'a yaklaştırarak ödeme işareti",
+      "tap card to pay"
+    ]
+  },
+  {
+    "icon": "certificate",
+    "questions": [
+      "kursu bitirince verilen belge",
+      "sertifka",
+      "kalite belgelerimiz bölümü rozeti",
+      "award diploma paper"
+    ]
+  },
+  {
+    "icon": "ticket",
+    "questions": [
+      "konsere giriş kağıdı",
+      "bilet al",
+      "etkinlik giriş satış düğmesi",
+      "entry pass for events"
+    ]
+  },
+  {
+    "icon": "egg",
+    "questions": [
+      "tavuğun yumurtladığı",
+      "yumrta",
+      "kahvaltılık köy ürünü kategorisi",
+      "what hens lay"
+    ]
+  },
+  {
+    "icon": "nested-item",
+    "questions": [
+      "bir şeyin altına bağlı satır",
+      "alt oge",
+      "menüde girintili satır ekleme",
+      "nested item under another"
+    ],
+    "accept": {
+      "1": ["nested-item", "list-tree"],
+      "2": ["nested-item", "list-tree"],
+      "3": ["nested-item", "indent"],
+      "4": ["nested-item", "list-tree"]
+    }
+  },
+  {
+    "icon": "folder",
+    "questions": [
+      "evrakları koyduğum dosya",
+      "klasor",
+      "belgeleri toplayan dosya düğmesi",
+      "place to keep files"
+    ],
+    "accept": {
+      "1": ["folder", "open-folder"],
+      "2": ["folder", "open-folder"],
+      "3": ["folder", "open-folder"],
+      "4": ["folder", "open-folder"]
+    }
+  },
+  {
+    "icon": "sofa",
+    "questions": [
+      "oturma odasındaki uzun koltuk",
+      "koltuk kanepe",
+      "oturma grubu mobilya kategorisi",
+      "couch"
+    ],
+    "accept": {
+      "1": ["sofa", "corner-sofa-left", "corner-sofa-right"],
+      "2": ["sofa", "corner-sofa-left", "corner-sofa-right"],
+      "3": ["sofa", "corner-sofa-left", "corner-sofa-right", "armchair"],
+      "4": ["sofa", "corner-sofa-left", "corner-sofa-right"]
+    }
+  },
+  {
+    "icon": "balloon",
+    "questions": [
+      "şişirilen parti süsü",
+      "ucan balon",
+      "doğum günü süsleri menüsü",
+      "inflatable party decoration"
+    ]
+  },
+  {
+    "icon": "flower",
+    "questions": [
+      "saksıda açan güzel kokulu",
+      "cicek",
+      "çiçekçi buket kategorisi",
+      "a blooming plant"
+    ],
+    "accept": {
+      "1": ["flower", "plant"],
+      "2": ["flower", "rose"],
+      "3": ["flower", "rose"]
+    }
+  },
+  {
+    "icon": "presentation",
+    "questions": [
+      "toplantıda perdeye yansıtılan anlatım",
+      "sunum slayt",
+      "tanıtım slaytlarını açma düğmesi",
+      "slide show for meetings"
+    ]
+  },
+  {
+    "icon": "cloud-upload",
+    "questions": [
+      "resimleri internete saklamak",
+      "buluta yukle",
+      "dosyayı internet deposuna gönder",
+      "upload to online storage"
+    ],
+    "accept": {
+      "1": ["cloud-upload", "cloud"]
+    }
+  },
+  {
+    "icon": "taxi",
+    "questions": [
+      "sarı ticari araba çağırmak",
+      "taksi cagir",
+      "durak araç çağırma düğmesi",
+      "hire a cab"
+    ]
+  },
+  {
+    "icon": "bicycle",
+    "questions": ["iki tekerli pedallı", "bsiklet", "pedallı araç satış kategorisi", "push bike"]
+  },
+  {
+    "icon": "recycling",
+    "questions": [
+      "atıkların yeniden kullanılması",
+      "geri donusum",
+      "çevreci atık toplama bilgisi",
+      "three green arrows for waste"
+    ]
+  },
+  {
+    "icon": "fish",
+    "questions": [
+      "denizde yüzen, yenen hayvan",
+      "balik",
+      "deniz ürünleri menüsü",
+      "sea animal with fins"
+    ],
+    "accept": {
+      "3": ["fish", "shrimp"]
+    }
+  },
+  {
+    "icon": "light-bulb",
+    "questions": ["tavana takılan lamba camı", "ampül", "aydınlatma ve fikir bölümü", "idea lamp"]
+  },
+  {
+    "icon": "motorcycle",
+    "questions": [
+      "iki tekerli motorlu taşıt",
+      "motor bisiklet motosiklet",
+      "kurye motoru satış kategorisi",
+      "motorbike"
+    ],
+    "accept": {
+      "1": ["motorcycle", "moped"],
+      "2": ["motorcycle", "moped"],
+      "3": ["motorcycle", "moped"],
+      "4": ["motorcycle", "moped"]
+    }
+  },
+  {
+    "icon": "microphone",
+    "questions": [
+      "sesimi alan konuşma aleti",
+      "mikrfon",
+      "sesli arama düğmesi",
+      "mic to record voice"
+    ],
+    "accept": {
+      "3": ["microphone", "voice-assistant"]
+    }
+  },
+  {
+    "icon": "radio-button",
+    "questions": [
+      "yalnız birini seçtiğim yuvarlak",
+      "tek secmeli yuvarlak",
+      "şıklardan tekini işaretleme kutusu",
+      "choose only one option circle"
+    ]
+  },
+  {
+    "icon": "passport",
+    "questions": [
+      "yurt dışına çıkış defteri",
+      "pasaprt",
+      "vize için seyahat belgesi alanı",
+      "travel booklet for abroad"
+    ]
+  },
+  {
+    "icon": "scissors",
+    "questions": [
+      "kumaş kağıt kesen alet",
+      "makas kes",
+      "kupon kesme ya da kırpma",
+      "tool for cutting"
+    ],
+    "accept": {
+      "3": ["scissors", "crop"]
+    }
+  },
+  {
+    "icon": "link",
+    "questions": [
+      "zincir gibi internet adresi",
+      "link kopyala",
+      "web adresi ekleme zincir düğmesi",
+      "chain to attach web address"
+    ],
+    "accept": {
+      "2": ["link", "copy"]
+    }
+  },
+  {
+    "icon": "cast",
+    "questions": [
+      "telefondakini televizyona vermek",
+      "tvye yansit",
+      "görüntüyü televizyona aktarma düğmesi",
+      "show my screen on TV"
+    ]
+  },
+  {
+    "icon": "target",
+    "questions": [
+      "ok atılan yuvarlak tahta",
+      "hedef tahtasi",
+      "amaçlarımız bölümü nişan işareti",
+      "bullseye goal"
+    ]
+  },
+  {
+    "icon": "clipboard",
+    "questions": [
+      "altı kıskaçlı yazı tahtası",
+      "kopyalananlar panosu",
+      "metni kopyalayıp saklama düğmesi",
+      "board with a paper clip"
+    ],
+    "accept": {
+      "1": ["clipboard", "clipboard-list"],
+      "3": ["clipboard", "copy"],
+      "4": ["clipboard", "clipboard-list"]
+    }
+  },
+  {
+    "icon": "carrot",
+    "questions": [
+      "pazardan aldığımız yeşillik, havuç",
+      "sebze havuc",
+      "manav ürünleri kategorisi",
+      "carrot and greens"
+    ],
+    "accept": {
+      "1": ["carrot", "broccoli"],
+      "2": ["carrot", "broccoli"],
+      "3": ["carrot", "apple", "broccoli", "tomato", "banana"],
+      "4": ["carrot", "broccoli"]
+    }
+  },
+  {
+    "icon": "dog",
+    "questions": ["havlayan ev hayvanı", "kopek", "evcil dostlar mama menüsü", "puppy pet"],
+    "accept": {
+      "3": ["dog", "paw", "cat"]
+    }
+  }
+]

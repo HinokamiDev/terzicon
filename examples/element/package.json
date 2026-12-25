@@ -1,0 +1,10 @@
+{
+  "name": "terzicon-example-element",
+  "private": true,
+  "scripts": {
+    "build": "terzicon get menu delivery search cart favorite star support close home categories account --format element --text 400,600 --out icons --overwrite"
+  },
+  "dependencies": {
+    "terzicon": "^0.1.0"
+  }
+}

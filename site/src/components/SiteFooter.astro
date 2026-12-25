@@ -1,0 +1,37 @@
+---
+// The last lines of every page: what this is, whose it is and where to go next.
+import { address, texts } from '../i18n.js';
+import { project, repositoryLinks } from '../project.js';
+
+const { language, id } = Astro.props;
+const text = texts[language];
+const links = [
+  [text.icons, address('/icons/', language)],
+  [text.docs, address('/docs/install/', language)],
+  [text.principles, address('/docs/principles/', language)],
+  ...(repositoryLinks
+    ? [
+        ['GitHub', repositoryLinks.home],
+        [text.changelog, repositoryLinks.changelog],
+        [text.requestIcon, repositoryLinks.requestIcon],
+      ]
+    : []),
+];
+---
+
+<footer class="site-footer" id={id} data-typeset="no">
+  <p>
+    <b>{project.name}</b>{` ${project.version}. ${text.madeBy(project.author)} `}<a
+      href="/license.txt">{text.license(project.license)}</a
+    >, {text.freeToUse}
+  </p>
+  <ul>
+    {
+      links.map(([label, link]) => (
+        <li>
+          <a href={link}>{label}</a>
+        </li>
+      ))
+    }
+  </ul>
+</footer>

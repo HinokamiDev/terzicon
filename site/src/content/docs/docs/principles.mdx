@@ -1,0 +1,54 @@
+---
+title: How they are drawn
+description: The grid, the brand, the states, the sizes and the weight behind every icon in the set.
+---
+
+import Figure from '../../../components/Figure.astro';
+import { iconCount } from '../../../data/icons.js';
+
+An icon here is not a finished picture. It is a small drawing plan that takes a brand and draws itself for it. These are the rules that keep {iconCount.toLocaleString('en')} plans looking like one family.
+
+## One grid
+
+Every icon sits on a grid of 24 by 24. Most drawings reach from 2 to 22 in one direction. A round icon may go a little further than a square one, so that both look equally large.
+
+<Figure kind="grid" icons={['appointment', 'clock', 'van']} />
+
+## The brand decides the character
+
+Four things come from the brand: the line color, the accent, the corners and the line weight. A sharp brand gets square line ends, a round one gets round ends. If the letters of a logo have thick and thin strokes, the icons get them too.
+
+<Figure kind="brands" icons={['cart', 'home', 'search']} />
+
+## One skeleton, every state
+
+The outline, the selected state and the badge come from the same plan. What is a line inside the outline becomes a cut in the filled shape, so the icon stays the same icon when it is selected.
+
+<Figure kind="states" icons={['cart']} />
+
+## Three sizes, three drawings
+
+24, 20 and 16 pixels are drawn one by one. At 16 the small details leave and the line gets heavier compared to the icon.
+
+<Figure kind="sizes" icons={['appointment']} />
+
+## As heavy as the words
+
+An icon next to text has a line 0.86 times as thick as the stems of the letters, and stands 1.28 times as tall as a capital letter. Bolder text always means a bolder icon; it never gets thinner. We measured these two ratios on SF Symbols.
+
+## What we check
+
+- You understand it without its name.
+- You can read it at 16 pixels, in the thinnest and in the heaviest brand.
+- There is air between the lines.
+- It has no words, only the letters that a sign has in the street, such as the P of parking.
+- It shows no product that belongs to one company.
+- It is our own drawing, not a copy from another set.
+
+## Logos are another matter
+
+The set also has logos, such as Instagram or React. They belong to their owners, so nobody draws them again: a logo keeps its official shape, and only its size and color follow your brand. [See the logos](/icons/?sector=logos).
+
+## When two icons look alike
+
+A plus on the cart means "add", a check means "added". Icons that people mix up are listed together on their pages, with one sentence for each. You can see it on the [cart page](/icons/cart/#mix-up).

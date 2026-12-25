@@ -1,0 +1,54 @@
+---
+title: Nasıl çizilir
+description: Setteki her ikonun arkasındaki ızgara, marka, hâller, boylar ve çizgi kalınlığı.
+---
+
+import Figure from '../../../../components/Figure.astro';
+import { iconCount } from '../../../../data/icons.js';
+
+Buradaki ikon bitmiş bir resim değil. Markayı alıp kendini ona göre çizen küçük bir çizim planı. {iconCount.toLocaleString('tr')} planın tek bir aile gibi durmasını şu kurallar sağlıyor.
+
+## Tek ızgara
+
+Her ikon 24'e 24'lük bir ızgaraya oturur. Çoğu çizim bir yönde 2 ile 22’ye kadar uzanır. Yuvarlak ikon kareden biraz daha taşabilir, böylece ikisi aynı büyüklükte görünür.
+
+<Figure kind="grid" icons={['appointment', 'clock', 'van']} />
+
+## Karakteri marka belirler
+
+Dört şey markadan gelir: çizgi rengi, vurgu rengi, köşe ve çizgi kalınlığı. Keskin markanın çizgi uçları köşeli, yuvarlak markanınki yuvarlak olur. Logonun harflerinde kalın ve ince çizgi varsa ikonlarda da olur.
+
+<Figure kind="brands" icons={['cart', 'home', 'search']} />
+
+## Tek iskelet, bütün hâller
+
+Boş hâl, seçili hâl ve rozet aynı plandan çıkar. Boş hâlde içeride duran çizgi, dolu hâlde şeklin içinden kesilir. İkon seçilince de aynı ikon kalır.
+
+<Figure kind="states" icons={['cart']} />
+
+## Üç boy, üç çizim
+
+24, 20 ve 16 piksel ayrı ayrı çizilir. 16'da küçük ayrıntılar çıkar, çizgi ikona göre kalınlaşır.
+
+<Figure kind="sizes" icons={['appointment']} />
+
+## Yazı kadar ağır
+
+Yazının yanındaki ikonun çizgisi, harf gövdesinin 0,86 katı kalınlıktadır. Boyu büyük harfin 1,28 katıdır. Yazı kalınlaşınca ikon da kalınlaşır, hiçbir zaman incelmez. Bu iki oranı SF Symbols üzerinde ölçtük.
+
+## İkon sete girmeden önce
+
+- Adı yazmadan anlaşılır.
+- 16 pikselde, en ince ve en kalın markada okunur.
+- Çizgilerin arasında hava vardır.
+- İçinde yazı yoktur. Yalnız tabelada da harf olan işaretlerde harf bulunur, otoparkın P'si gibi.
+- Tek bir şirkete ait ürünü göstermez.
+- Çizim bizimdir, başka setten alınmaz.
+
+## Logolar ayrı
+
+Sette Instagram ve React gibi logolar da var. Onlar sahiplerinindir, yeniden çizilmez: logo resmî şeklini korur, yalnız boyu ve rengi markana uyar. [Logolara bak](/tr/icons/?sector=logos).
+
+## İki ikon birbirine benzeyince
+
+Sepetin üstündeki artı "ekle", onay işareti "eklendi" demektir. Karışabilen ikonlar kendi sayfalarında yan yana durur, her birinin yanında tek cümle yazar. [Sepet sayfasında](/tr/icons/cart/#mix-up) görebilirsin.

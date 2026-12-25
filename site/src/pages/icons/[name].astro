@@ -1,0 +1,8 @@
+---
+import IconPage from '../../components/IconPage.astro';
+import { icons } from '../../data/icons.js';
+
+export const getStaticPaths = () => icons.map((icon) => ({ params: { name: icon.name }, props: { icon } }));
+---
+
+<IconPage icon={Astro.props.icon} language="en" />

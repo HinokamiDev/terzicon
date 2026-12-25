@@ -1,0 +1,85 @@
+---
+import '../styles/map.css';
+import { iconCount, icons } from '../data/icons.js';
+import { address, texts } from '../i18n.js';
+import { RANGE, ROW, PICTURES, brandAt, corners, lookOf, start } from '../brand-map.js';
+import { forServer } from '../look.js';
+import { project, repositoryLinks } from '../project.js';
+import Icon from './Icon.astro';
+
+const { language } = Astro.props;
+const text = texts[language];
+const titles = Object.fromEntries(icons.map((icon) => [icon.name, icon.title[language]]));
+const look = lookOf(brandAt(start.x, start.y), PICTURES[0]);
+const style = Object.entries(look.style)
+  .map(([name, value]) => `${name}:${value}`)
+  .join(';');
+const count = iconCount.toLocaleString(language);
+---
+
+<section id="map" class="map" style={style} aria-labelledby="headline">
+  <script is:inline>
+    // Somebody who chose a look before sees it at once: the page has its colors already.
+    if (document.documentElement.style.getPropertyValue('--paper')) {
+      document.currentScript.parentElement.removeAttribute('style');
+    }
+  </script>
+  <div class="map-words">
+  <h1 id="headline" data-headline>{text.headline}</h1>
+  <p class="map-lead">
+    {text.whatItIs(count)}
+    <small>{text.whoseItIs(project.license, project.author)}</small>
+    <span class="map-hint">
+      <span class="with-mouse">{text.moveAndClick}</span><span class="with-finger">{text.slideAndLift}</span>
+    </span>
+    <span class="map-chosen">{text.mapChosen}</span>
+  </p>
+  </div>
+  <div class="map-picture" aria-hidden="true"><i set:html={forServer(look.picture)} /></div>
+  {
+    corners.map((at, i) => (
+      <b class="map-corner" aria-hidden="true" data-at={at.join(' ')}>
+        {text.mapEnds[i]}
+      </b>
+    ))
+  }
+  <div class="map-take">
+    <ul class="map-row">
+      {
+        ROW.map((name, i) => (
+          <li>
+            <a href={address(`/icons/${name}/`, language)} aria-label={titles[name]}>
+              <i set:html={forServer(look.row[i])} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="map-buttons">
+      <a class="map-go" href={address('/icons/', language)}>{text.seeThemAll}</a>
+      {
+        repositoryLinks && (
+          <a class="map-star" href={repositoryLinks.home}>
+            <Icon name="star" width={22} />
+            <Icon name="star" state="selected" width={22} />
+            {text.giveStar}
+          </a>
+        )
+      }
+      <a class="map-own" href="#own-brand">{text.ownBrandBelow}</a>
+      <button id="map-free" type="button" hidden>{text.moveAgain}</button>
+    </div>
+  </div>
+  <div class="map-sliders">
+    <label>
+      {text.corner}
+      <input id="map-x" type="range" min={RANGE.corner[0]} max={RANGE.corner[1]} step="0.1" value={start.settings.corner} />
+    </label>
+    <label>
+      {text.weight}
+      <input id="map-y" type="range" min={RANGE.weight[0]} max={RANGE.weight[1]} step="0.05" value={start.settings.weight} />
+    </label>
+  </div>
+  <p class="map-readout" aria-hidden="true"></p>
+  <div class="map-ring" aria-hidden="true"></div>
+</section>

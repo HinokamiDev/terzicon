@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Shop with the web component</title>
+    <link rel="stylesheet" href="../shop.css" />
+    <script src="icons/terzicon-icon.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <button aria-label="Menu"><terzicon-icon name="menu"></terzicon-icon></button>
+      <strong>Shop</strong>
+      <span class="promise">
+        <terzicon-icon name="delivery" weight="400"></terzicon-icon> Free delivery
+      </span>
+      <button aria-label="Search"><terzicon-icon name="search"></terzicon-icon></button>
+      <a href="#cart" data-action="cart" aria-label="My cart, empty">
+        <terzicon-icon name="cart"></terzicon-icon>
+      </a>
+    </header>
+    <main>
+      <div class="product">
+        <h1>Linen shirt</h1>
+        <button data-action="favorite" aria-label="Save" aria-pressed="false">
+          <terzicon-icon name="favorite" animate></terzicon-icon>
+        </button>
+      </div>
+      <div role="img" aria-label="3.5 out of 5 stars">
+        <terzicon-icon name="star" size="16" selected></terzicon-icon>
+        <terzicon-icon name="star" size="16" selected></terzicon-icon>
+        <terzicon-icon name="star" size="16" selected></terzicon-icon>
+        <terzicon-icon name="star" size="16" half></terzicon-icon>
+        <terzicon-icon name="star" size="16"></terzicon-icon>
+      </div>
+      <button class="buy" data-action="buy">
+        <terzicon-icon name="cart" weight="600"></terzicon-icon> Add to cart
+      </button>
+      <a href="#support"><terzicon-icon name="support" weight="400"></terzicon-icon> Write to us</a>
+      <div class="note">
+        Returns are free for 30 days.
+        <button aria-label="Close"><terzicon-icon name="close" size="20"></terzicon-icon></button>
+      </div>
+    </main>
+    <nav>
+      <button data-action="home" aria-current="page">
+        <terzicon-icon name="home" selected></terzicon-icon> Home
+      </button>
+      <button data-action="categories">
+        <terzicon-icon name="categories"></terzicon-icon> Categories
+      </button>
+      <button data-action="account">
+        <terzicon-icon name="account" badge></terzicon-icon> Account
+      </button>
+    </nav>
+    <script>
+      // With jQuery: $('[data-action=cart] terzicon-icon').attr('badge', '')
+      const find = (action) => document.querySelector(`[data-action="${action}"]`);
+
+      find('favorite').addEventListener('click', ({ currentTarget }) => {
+        const saved = currentTarget.getAttribute('aria-pressed') !== 'true';
+        currentTarget.setAttribute('aria-pressed', saved);
+        currentTarget.querySelector('terzicon-icon').toggleAttribute('selected', saved);
+      });
+
+      find('buy').addEventListener('click', () => {
+        find('cart').setAttribute('aria-label', 'My cart, 1 item');
+        find('cart').querySelector('terzicon-icon').setAttribute('badge', '');
+      });
+
+      const tabs = [...document.querySelectorAll('nav button')];
+      for (const tab of tabs) {
+        tab.addEventListener('click', () => {
+          for (const other of tabs) {
+            const isOpen = other === tab;
+            if (isOpen) other.setAttribute('aria-current', 'page');
+            else other.removeAttribute('aria-current');
+            other.querySelector('terzicon-icon').toggleAttribute('selected', isOpen);
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

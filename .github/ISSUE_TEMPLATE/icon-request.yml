@@ -1,0 +1,28 @@
+name: Icon request
+description: An icon that is missing
+title: 'Icon: '
+labels: [icon]
+body:
+  - type: input
+    id: meaning
+    attributes:
+      label: What does it mean?
+      placeholder: Return a product within 14 days
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where would you use it?
+      description: A menu, a button, next to text. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: words
+    attributes:
+      label: What did you type to look for it?
+  - type: textarea
+    id: drawing
+    attributes:
+      label: Your own drawing (optional)
+      description: An SVG of 24 by 24 with 2 units thick lines that are not outlined. Please do not send icons from other sets.

@@ -1,0 +1,185 @@
+/* What the home page and the documentation have in common. */
+@font-face {
+  font-family: Archivo;
+  src: url(/archivo.woff2) format('woff2');
+  font-weight: 500 800;
+  font-stretch: 90% 125%;
+  font-display: swap;
+}
+:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+/* Icons that belong to the page, not to the set on show, use the color of its words. */
+.theme-button,
+.top-search,
+#sectors {
+  --icon-ink: var(--ink);
+}
+.theme-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--corner);
+  color: var(--ink);
+  background: none;
+  cursor: pointer;
+}
+.theme-button:hover {
+  background: var(--surface);
+}
+.theme-button i,
+.theme-button svg {
+  display: block;
+}
+:root:not([data-theme='dark']) .when-dark,
+:root[data-theme='dark'] .when-light {
+  display: none !important;
+}
+
+/* Icons and logos on buttons have the color of the words beside them. */
+:is(button, .choice, .swatch, .ai-logos, .thread) .icon {
+  --icon-ink: currentColor;
+  --icon-accent: currentColor;
+  display: block;
+  flex: none;
+  font-style: normal;
+}
+:is(button, .choice label > span):has(> .icon, > .ai-logos):not(.theme-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+[data-widest] {
+  display: inline-grid;
+}
+[data-widest]::after {
+  content: attr(data-widest);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+/* A button that says below it what it does */
+.with-note {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.with-note small {
+  text-wrap: balance;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.ai-logos {
+  position: relative;
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.ai-logos .icon {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(70%) scale(0.7);
+  transition:
+    opacity 0.28s,
+    transform 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.ai-logos .icon.on {
+  opacity: 1;
+  transform: none;
+}
+.ai-logos .icon.gone {
+  transform: translateY(-70%) scale(0.7);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-logos .icon {
+    transition: none;
+  }
+}
+/* A color that the brand does not have yet */
+.swatch {
+  position: relative;
+  display: block;
+}
+.swatch .icon {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  border: 2px dashed var(--line);
+  border-radius: calc(var(--corner) * 0.7);
+  pointer-events: none;
+}
+.is-empty .swatch .icon {
+  display: grid;
+}
+.is-empty .swatch input {
+  opacity: 0;
+}
+.swatch:has(:focus-visible) {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+/* Forced colors take away backgrounds and shadows, so borders say what is a button and what is chosen.
+   Things that show the colors of a brand keep them. */
+@media (forced-colors: active) {
+  :root,
+  .theme-button,
+  .top-search,
+  #sectors {
+    --icon-ink: CanvasText !important;
+    --icon-accent: LinkText !important;
+  }
+  button,
+  .chips button,
+  .actions button,
+  .theme-button,
+  #sectors label,
+  #brands label {
+    border: 1px solid CanvasText !important;
+  }
+  .chips button[aria-pressed='true'],
+  .theme-button[aria-pressed='true'],
+  .tiles li:has(:checked) > a,
+  #sectors label:has(:checked),
+  #brands label:has(:checked) {
+    border: 3px solid Highlight !important;
+  }
+  .sidebar-content a[aria-current='page'] {
+    outline: 2px solid Highlight;
+  }
+  .answer-kinds [aria-pressed='true'],
+  .workshop label:has(input:checked) {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+  .track input::-webkit-slider-runnable-track {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .track input::-webkit-slider-thumb {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  /* The picture is the point here, in the colors of the brand. */
+  .answer-stage,
+  .answer-kinds i,
+  .workshop .stage,
+  .workshop .sample {
+    forced-color-adjust: none;
+  }
+  #brands label,
+  input[type='color'] {
+    forced-color-adjust: none;
+  }
+}

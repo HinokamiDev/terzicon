@@ -1,0 +1,138 @@
+---
+import '../styles/shared.css';
+import '../styles/home.css';
+import { iconCount, icons } from '../data/icons.js';
+import { address, texts, translatedAddress } from '../i18n.js';
+import {
+  FIRST_SECTOR,
+  describeSet,
+  drawOnWall,
+  drawSectorOptions,
+  favicon,
+  forServer,
+  iconsForSector,
+  presetBrand,
+  writeCommand,
+} from '../look.js';
+import { project, repositoryLinks } from '../project.js';
+import BrandMap from './BrandMap.astro';
+import AiButton from './AiButton.astro';
+import BrandStyle from './BrandStyle.astro';
+import Stitch from './Stitch.astro';
+import Icon from './Icon.astro';
+import SiteFooter from './SiteFooter.astro';
+import ThemeButton from './ThemeButton.astro';
+
+const { language } = Astro.props;
+const text = texts[language];
+const other = language === 'tr' ? 'en' : 'tr';
+const home = address('/', language);
+const brand = presetBrand(FIRST_SECTOR);
+// Logos are in the list of all icons. Here every icon shows what a brand does to it.
+const drawn = icons.filter(({ logo }) => !logo);
+const names = iconsForSector(drawn, FIRST_SECTOR);
+const titles = Object.fromEntries(icons.map((icon) => [icon.name, icon.title[language]]));
+const list = drawn.map(({ name, sectors }) => ({ name, sectors, title: titles[name] }));
+const wall = names
+  .map(
+    ([name, own]) =>
+      `<li><a href="${address(`/icons/${name}/`, language)}"><i>${drawOnWall(brand, name, own)}</i><span>${titles[name]}</span></a></li>`,
+  )
+  .join('');
+const about = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: project.name,
+  description: text.description,
+  softwareVersion: project.version,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'macOS',
+  license: 'https://opensource.org/license/mit',
+  author: { '@type': 'Person', name: project.author },
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+  inLanguage: language,
+  ...(repositoryLinks ? { sameAs: repositoryLinks.home } : {}),
+};
+---
+
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{text.title}</title>
+    <meta name="description" content={text.description} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" id="favicon" href={favicon(brand)} />
+    <link rel="canonical" href={new URL(home, Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL('/', Astro.site)} />
+    <link rel="alternate" hreflang="tr" href={new URL('/tr/', Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
+    <meta property="og:title" content={text.title} />
+    <meta property="og:description" content={text.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(home, Astro.site)} />
+    <meta property="og:locale" content={text.locale} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(about)} />
+    <BrandStyle />
+  </head>
+  <body>
+    <header class="top map-top">
+      <a class="name" href={home} aria-current="page">{project.name}</a>
+      <nav aria-label={text.navigation}>
+        <a href={address('/icons/', language)}>{text.icons}</a>
+        <a href={address('/docs/install/', language)}>{text.docs}</a>
+        <a href={address('/docs/principles/', language)}>{text.principles}</a>
+        {repositoryLinks && <a href={repositoryLinks.home}>GitHub</a>}
+      </nav>
+      <div class="tools">
+        <ThemeButton language={language} />
+        <a href={translatedAddress(home)} hreflang={other} lang={other}>{text.otherLanguage}</a>
+      </div>
+    </header>
+    <main>
+      <BrandMap language={language} />
+      <Stitch language={language} />
+      <div class="wall">
+      <section class="sectors">
+        <fieldset>
+          <legend>
+            {text.sector}
+            <span id="count" set:html={describeSet(names, language)} />
+          </legend>
+          <div
+            id="sectors"
+            set:html={forServer(drawSectorOptions(brand, FIRST_SECTOR, language))}
+          />
+        </fieldset>
+      </section>
+
+      <section class="handoff" aria-labelledby="handoff-title">
+        <h2 id="handoff-title">{text.ownSite}</h2>
+        <div class="row">
+          <code id="command" set:html={writeCommand(text.exampleSite, FIRST_SECTOR, language)} />
+          <button id="copy-command" type="button">
+            <Icon name="copy" width={20} /> <span data-label>{text.copyCommand}</span>
+          </button>
+          <small class="command-note">{text.commandNote}</small>
+          <AiButton id="copy-prompt" language={language} note={text.aiNoteSet} />
+        </div>
+      </section>
+
+      <a class="skip" href="#site-footer">{text.skipIcons}</a>
+      <h2 class="visually-hidden" id="set-title">{text.iconsInSet}</h2>
+      <ul id="set" aria-labelledby="set-title" set:html={forServer(wall)} />
+      <p class="see-all">
+        <a href={address('/icons/', language)}>{text.seeAll(iconCount.toLocaleString(language))}</a>
+      </p>
+      </div>
+    </main>
+    <SiteFooter language={language} id="site-footer" />
+    <p id="announce" class="visually-hidden" role="status"></p>
+    <script>
+      import '../home.js';
+    </script>
+    <script type="application/json" id="icons" is:inline set:html={JSON.stringify(list)} />
+  </body>
+</html>

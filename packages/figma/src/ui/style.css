@@ -1,0 +1,217 @@
+/* Figma gives its own colors to the window; the values behind them are for a browser. */
+:root {
+  --background: var(--figma-color-bg, #ffffff);
+  --hover: var(--figma-color-bg-hover, #f5f5f5);
+  --field: var(--figma-color-bg-secondary, #f5f5f5);
+  --text: var(--figma-color-text, #1e1e1e);
+  --soft: var(--figma-color-text-secondary, #666666);
+  --line: var(--figma-color-border, #e6e6e6);
+  --button: #0d72d9; /* white text is easier to read on it than on Figma's own blue */
+  --button-text: #ffffff;
+  --focus: var(--figma-color-border-selected, #0d72d9);
+  --paper: transparent;
+}
+html.figma-dark {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--text);
+  font:
+    12px/1.4 Inter,
+    system-ui,
+    sans-serif;
+}
+header,
+footer {
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+footer {
+  border-top: 1px solid var(--line);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+input[type='search'],
+select {
+  height: 32px;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--field);
+  color: inherit;
+  font: inherit;
+}
+input[type='search'] {
+  width: 100%;
+  padding: 0 10px;
+  font-size: 13px;
+}
+input::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+select {
+  flex: 1;
+  padding: 0 6px;
+}
+button {
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.primary {
+  flex: 1;
+  padding: 0 12px;
+  background: var(--button);
+  color: var(--button-text);
+  font-weight: 600;
+}
+.quiet {
+  padding: 0 8px;
+  white-space: nowrap;
+}
+.quiet:hover {
+  background: var(--hover);
+}
+main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 8px 12px;
+  scrollbar-width: thin;
+}
+main > p {
+  margin: 12px 4px 4px;
+  color: var(--soft);
+}
+section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 400px;
+}
+h2 {
+  margin: 16px 4px 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+li {
+  position: relative;
+}
+.icon {
+  width: 100%;
+  height: 100%;
+  min-height: 80px;
+  padding: 10px 2px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: grab;
+  color: inherit;
+}
+.icon:hover {
+  background: var(--hover);
+}
+.icon svg {
+  width: 24px;
+  height: 24px;
+  box-sizing: content-box;
+  padding: 6px;
+  border-radius: 6px;
+  background: var(--paper);
+}
+.icon[data-size='20'] svg {
+  width: 20px;
+  height: 20px;
+  padding: 8px;
+}
+.icon[data-size='16'] svg {
+  width: 16px;
+  height: 16px;
+  padding: 10px;
+}
+.icon span {
+  color: var(--soft);
+  font-size: 11px;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+/* The box to choose an icon shows up when it is needed. */
+.choose {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  opacity: 0;
+  accent-color: var(--button);
+  transform: scale(0.67);
+}
+li:hover .choose,
+.choose:focus-visible,
+.choosing .choose {
+  opacity: 1;
+}
+#message {
+  margin: 0;
+  min-height: 17px;
+  color: var(--soft);
+}
+progress {
+  flex: 1;
+  accent-color: var(--button);
+}
+#set-count {
+  flex: 1;
+  color: var(--soft);
+  white-space: nowrap;
+}
+#set-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#colors {
+  display: flex;
+  gap: 3px;
+}
+#colors i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}

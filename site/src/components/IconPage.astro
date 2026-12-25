@@ -1,0 +1,166 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { Code, TabItem, Tabs } from '@astrojs/starlight/components';
+import {
+  findIcon,
+  lookalikesOf,
+  relatedTo,
+  sectorCount,
+  sectorsOf,
+  svgFor,
+} from '../data/icons.js';
+import { frameworks } from '../frameworks.js';
+import { address, sectorName, texts } from '../i18n.js';
+import Icon from './Icon.astro';
+import IconWorkshop from './IconWorkshop.astro';
+
+const { icon, language } = Astro.props;
+const text = texts[language];
+const { name, component, states } = icon;
+const label = icon.label[language];
+const { logo } = icon;
+const title = icon.title[language];
+const hint = icon.hint?.[language];
+const link = (other) => address(`/icons/${other.name}/`, language);
+
+const svg = svgFor(name);
+const lookalikes = lookalikesOf(name);
+const related = relatedTo(icon);
+const sectors = sectorsOf(icon);
+const inEverySector = sectors.length === sectorCount;
+const words = [
+  ...icon.words[language],
+  ...(language === 'tr' ? icon.words.en : []),
+]
+  .filter((word, i, all) => all.indexOf(word) === i)
+  .map((word) => word.replaceAll(' ', '\u00a0'));
+
+const prompt = text.iconPrompt(title.toLocaleLowerCase(language), name, hint);
+const about = { name, component, label, states, language };
+const command = `npx terzicon ${language === 'tr' ? 'al' : 'get'} ${name}`;
+
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    [text.icons, address('/icons/', language)],
+    [title, link(icon)],
+  ].map(([itemName, path], i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: itemName,
+    item: new URL(path, Astro.site).href,
+  })),
+};
+const frontmatter = {
+  title: logo ? title : text.iconTitle(title),
+  description: text.iconDescription(title, states.length > 0),
+  tableOfContents: false as const,
+  prev: false,
+  next: false,
+  head: [
+    {
+      tag: 'script' as const,
+      attrs: { type: 'application/ld+json' },
+      content: JSON.stringify(breadcrumbs),
+    },
+  ],
+};
+---
+
+<StarlightPage frontmatter={frontmatter}>
+  {hint && <p class="hint">{hint}</p>}
+  {
+    logo && (
+      <p class="logo-owner">
+        {text.logoOwner(label)}{' '}
+        <a href={logo.guidelines || logo.source} rel="noopener">
+          {logo.guidelines ? text.logoRules : text.logoSource}
+        </a>
+      </p>
+    )
+  }
+
+  <IconWorkshop icon={icon} svg={svg} prompt={prompt} language={language} />
+
+  <h2 id="code">{text.withWholeSet}</h2>
+  <p>
+    {text.withWholeSetHint} <a href={address('/docs/install/', language)}>{text.howToInstall}</a>
+  </p>
+  <Tabs syncKey="code">
+    {
+      frameworks.map(({ label: title, language: lang, example, nextToText }) => (
+        <TabItem label={title}>
+          <Code code={example(about)} lang={lang} wrap />
+          {nextToText && (
+            <>
+              <p>{text.withText}</p>
+              <Code code={nextToText(about)} lang={lang} wrap />
+            </>
+          )}
+        </TabItem>
+      ))
+    }
+    <TabItem label={text.command}>
+      <Code code={command} lang="sh" />
+      <p>{text.commandHint}</p>
+    </TabItem>
+  </Tabs>
+
+  {
+    lookalikes.length > 0 && (
+      <>
+        <h2 id="mix-up">{text.easyToMixUp}</h2>
+        <ul class="lookalikes">
+          {lookalikes.map((other) => (
+            <li>
+              <a href={link(other)}>
+                <Icon name={other.name} />
+                <b>{other.title[language]}</b>
+              </a>
+              <span>{other.hint[language]}</span>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+  {
+    related.length > 0 && (
+      <>
+        <h2 id="related">{text.related}</h2>
+        <ul class="tiles">
+          {related.map((other) => (
+            <li>
+              <a href={link(other)}>
+                <Icon name={other.name} width={48} />
+                <span data-narrow>{(other.logo ? other.label : other.title)[language]}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  <h2 id="words">{text.foundBy}</h2>
+  <p class="words">{words.join(', ')}</p>
+  {
+    inEverySector ? (
+      <p>{text.everySector}</p>
+    ) : (
+      sectors.length > 0 && (
+        <p>
+          {text.inSectors(sectors.length)}
+          {sectors.map((key, i) => (
+            <Fragment>
+              {i > 0 && ', '}
+              <a href={`${address('/icons/', language)}?sector=${key}`}>{sectorName(key, language)}</a>
+            </Fragment>
+          ))}
+          .
+        </p>
+      )
+    )
+  }
+</StarlightPage>

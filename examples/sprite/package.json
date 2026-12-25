@@ -1,0 +1,11 @@
+{
+  "name": "terzicon-example-sprite",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "terzicon get menu delivery search cart favorite star support close home categories account --format sprite --text 400,600 --out icons --overwrite && node build.js"
+  },
+  "dependencies": {
+    "terzicon": "^0.1.0"
+  }
+}

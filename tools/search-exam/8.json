@@ -1,0 +1,2145 @@
+[
+  {
+    "icon": "delete",
+    "questions": ["trash"]
+  },
+  {
+    "icon": "account",
+    "questions": ["user"]
+  },
+  {
+    "icon": "arrow-right",
+    "questions": ["arrow"],
+    "accept": {
+      "1": ["arrow-right", "arrow-left", "arrow-down", "arrow-up"]
+    }
+  },
+  {
+    "icon": "search",
+    "questions": ["search"]
+  },
+  {
+    "icon": "home",
+    "questions": ["home"]
+  },
+  {
+    "icon": "favorite",
+    "questions": ["heart"]
+  },
+  {
+    "icon": "settings",
+    "questions": ["settings"]
+  },
+  {
+    "icon": "menu",
+    "questions": ["menu"]
+  },
+  {
+    "icon": "close",
+    "questions": ["close"]
+  },
+  {
+    "icon": "check",
+    "questions": ["check"],
+    "accept": {
+      "1": ["check", "success", "checkbox"]
+    }
+  },
+  {
+    "icon": "settings",
+    "questions": ["gear"]
+  },
+  {
+    "icon": "phone",
+    "questions": ["phone"],
+    "accept": {
+      "1": ["phone", "mobile-phone"]
+    }
+  },
+  {
+    "icon": "email",
+    "questions": ["email"]
+  },
+  {
+    "icon": "appointment",
+    "questions": ["calendar"],
+    "accept": {
+      "1": ["appointment", "add-to-calendar"]
+    }
+  },
+  {
+    "icon": "plus",
+    "questions": ["plus"]
+  },
+  {
+    "icon": "edit",
+    "questions": ["edit"]
+  },
+  {
+    "icon": "star",
+    "questions": ["star"]
+  },
+  {
+    "icon": "cart",
+    "questions": ["cart"],
+    "accept": {
+      "1": ["cart", "add-to-cart"]
+    }
+  },
+  {
+    "icon": "location",
+    "questions": ["location"],
+    "accept": {
+      "1": ["location", "my-location"]
+    }
+  },
+  {
+    "icon": "download",
+    "questions": ["download"]
+  },
+  {
+    "icon": "notification",
+    "questions": ["bell"]
+  },
+  {
+    "icon": "edit",
+    "questions": ["pencil"]
+  },
+  {
+    "icon": "account",
+    "questions": ["profile"]
+  },
+  {
+    "icon": "chevron-right",
+    "questions": ["chevron"],
+    "accept": {
+      "1": ["chevron-right", "chevron-down", "chevron-left", "chevron-up"]
+    }
+  },
+  {
+    "icon": "email",
+    "questions": ["mail"],
+    "accept": {
+      "1": ["email", "mailbox", "inbox"]
+    }
+  },
+  {
+    "icon": "lock",
+    "questions": ["lock"]
+  },
+  {
+    "icon": "share",
+    "questions": ["share"]
+  },
+  {
+    "icon": "info",
+    "questions": ["info"]
+  },
+  {
+    "icon": "eye",
+    "questions": ["eye"]
+  },
+  {
+    "icon": "image",
+    "questions": ["image"]
+  },
+  {
+    "icon": "camera",
+    "questions": ["camera"]
+  },
+  {
+    "icon": "document",
+    "questions": ["file"]
+  },
+  {
+    "icon": "play",
+    "questions": ["play"]
+  },
+  {
+    "icon": "logo-instagram",
+    "questions": ["instagram"]
+  },
+  {
+    "icon": "filter",
+    "questions": ["filter"]
+  },
+  {
+    "icon": "upload",
+    "questions": ["upload"]
+  },
+  {
+    "icon": "link",
+    "questions": ["link"]
+  },
+  {
+    "icon": "cash",
+    "questions": ["money"],
+    "accept": {
+      "1": ["cash", "coins", "money-bag", "dollar"]
+    }
+  },
+  {
+    "icon": "home",
+    "questions": ["house"]
+  },
+  {
+    "icon": "clock",
+    "questions": ["clock"]
+  },
+  {
+    "icon": "car",
+    "questions": ["car"]
+  },
+  {
+    "icon": "log-out",
+    "questions": ["logout"]
+  },
+  {
+    "icon": "settings",
+    "questions": ["cog"]
+  },
+  {
+    "icon": "cart",
+    "questions": ["shopping cart"]
+  },
+  {
+    "icon": "logo-facebook",
+    "questions": ["facebook"]
+  },
+  {
+    "icon": "log-in",
+    "questions": ["login"]
+  },
+  {
+    "icon": "menu",
+    "questions": ["hamburger"],
+    "accept": {
+      "1": ["menu", "burger"]
+    }
+  },
+  {
+    "icon": "check",
+    "questions": ["tick"],
+    "accept": {
+      "1": ["check", "success"]
+    }
+  },
+  {
+    "icon": "check",
+    "questions": ["checkmark"],
+    "accept": {
+      "1": ["check", "success"]
+    }
+  },
+  {
+    "icon": "plus",
+    "questions": ["add"]
+  },
+  {
+    "icon": "handbag",
+    "questions": ["bag"],
+    "accept": {
+      "1": ["handbag", "backpack", "cart", "luggage"]
+    }
+  },
+  {
+    "icon": "chat",
+    "questions": ["chat"],
+    "accept": {
+      "1": ["chat", "message"]
+    }
+  },
+  {
+    "icon": "message",
+    "questions": ["message"],
+    "accept": {
+      "1": ["message", "chat"]
+    }
+  },
+  {
+    "icon": "logo-x",
+    "questions": ["twitter"]
+  },
+  {
+    "icon": "folder",
+    "questions": ["folder"]
+  },
+  {
+    "icon": "copy",
+    "questions": ["copy"]
+  },
+  {
+    "icon": "warning",
+    "questions": ["warning"]
+  },
+  {
+    "icon": "save",
+    "questions": ["save"],
+    "accept": {
+      "1": ["save", "bookmark"]
+    }
+  },
+  {
+    "icon": "question",
+    "questions": ["question mark"]
+  },
+  {
+    "icon": "loading",
+    "questions": ["spinner"]
+  },
+  {
+    "icon": "account",
+    "questions": ["avatar"]
+  },
+  {
+    "icon": "delete",
+    "questions": ["bin"]
+  },
+  {
+    "icon": "logo-github",
+    "questions": ["github"]
+  },
+  {
+    "icon": "close",
+    "questions": ["cross"],
+    "accept": {
+      "1": ["close", "cross"]
+    }
+  },
+  {
+    "icon": "menu",
+    "questions": ["burger menu"]
+  },
+  {
+    "icon": "appointment",
+    "questions": ["calender"],
+    "accept": {
+      "1": ["appointment", "add-to-calendar"]
+    }
+  },
+  {
+    "icon": "location",
+    "questions": ["map pin"]
+  },
+  {
+    "icon": "pin",
+    "questions": ["pin"],
+    "accept": {
+      "1": ["pin", "location"]
+    }
+  },
+  {
+    "icon": "filter",
+    "questions": ["funnel"],
+    "accept": {
+      "1": ["filter", "funnel-chart"]
+    }
+  },
+  {
+    "icon": "search",
+    "questions": ["magnifying glass"]
+  },
+  {
+    "icon": "refresh",
+    "questions": ["refresh"],
+    "accept": {
+      "1": ["refresh", "sync"]
+    }
+  },
+  {
+    "icon": "delivery",
+    "questions": ["truck"],
+    "accept": {
+      "1": ["delivery", "fast-delivery", "shipped"]
+    }
+  },
+  {
+    "icon": "gift",
+    "questions": ["gift"]
+  },
+  {
+    "icon": "card",
+    "questions": ["credit card"]
+  },
+  {
+    "icon": "group",
+    "questions": ["people"]
+  },
+  {
+    "icon": "language",
+    "questions": ["globe"],
+    "accept": {
+      "1": ["language", "desk-globe", "world-map"]
+    }
+  },
+  {
+    "icon": "logo-whatsapp",
+    "questions": ["whatsapp"]
+  },
+  {
+    "icon": "chart",
+    "questions": ["chart"],
+    "accept": {
+      "1": ["chart", "line-chart", "pie-chart"]
+    }
+  },
+  {
+    "icon": "dog",
+    "questions": ["dog"]
+  },
+  {
+    "icon": "cat",
+    "questions": ["cat"]
+  },
+  {
+    "icon": "book",
+    "questions": ["book"]
+  },
+  {
+    "icon": "more",
+    "questions": ["ellipsis"]
+  },
+  {
+    "icon": "more",
+    "questions": ["three dots"]
+  },
+  {
+    "icon": "sun",
+    "questions": ["sun"]
+  },
+  {
+    "icon": "moon",
+    "questions": ["dark mode"],
+    "accept": {
+      "1": ["moon", "theme-switch"]
+    }
+  },
+  {
+    "icon": "flame",
+    "questions": ["fire"],
+    "accept": {
+      "1": ["flame", "campfire"]
+    }
+  },
+  {
+    "icon": "image",
+    "questions": ["photo"],
+    "accept": {
+      "1": ["image", "camera", "add-photo"]
+    }
+  },
+  {
+    "icon": "video",
+    "questions": ["video"],
+    "accept": {
+      "1": ["video", "play", "video-call"]
+    }
+  },
+  {
+    "icon": "group",
+    "questions": ["team"],
+    "accept": {
+      "1": ["group", "meeting"]
+    }
+  },
+  {
+    "icon": "light-bulb",
+    "questions": ["idea"]
+  },
+  {
+    "icon": "light-bulb",
+    "questions": ["lightbulb"]
+  },
+  {
+    "icon": "like",
+    "questions": ["thumbs up"]
+  },
+  {
+    "icon": "message",
+    "questions": ["comment"],
+    "accept": {
+      "1": ["message", "chat"]
+    }
+  },
+  {
+    "icon": "question",
+    "questions": ["help"],
+    "accept": {
+      "1": ["question", "support"]
+    }
+  },
+  {
+    "icon": "logo-youtube",
+    "questions": ["youtube"]
+  },
+  {
+    "icon": "ai",
+    "questions": ["ai"],
+    "accept": {
+      "1": ["ai", "artificial-brain"]
+    }
+  },
+  {
+    "icon": "ai",
+    "questions": ["sparkles"],
+    "accept": {
+      "1": ["ai", "magic-wand"]
+    }
+  },
+  {
+    "icon": "price",
+    "questions": ["tag"],
+    "accept": {
+      "1": ["price", "discount"]
+    }
+  },
+  {
+    "icon": "arrow-left",
+    "questions": ["back"],
+    "accept": {
+      "1": ["arrow-left", "chevron-left", "undo"]
+    }
+  },
+  {
+    "icon": "arrow-right",
+    "questions": ["next"],
+    "accept": {
+      "1": ["arrow-right", "chevron-right", "next-track"]
+    }
+  },
+  {
+    "icon": "chevron-down",
+    "questions": ["dropdown"],
+    "accept": {
+      "1": ["chevron-down", "select"]
+    }
+  },
+  {
+    "icon": "external-link",
+    "questions": ["external link"]
+  },
+  {
+    "icon": "world-map",
+    "questions": ["world"],
+    "accept": {
+      "1": ["world-map", "desk-globe", "language"]
+    }
+  },
+  {
+    "icon": "building",
+    "questions": ["building"],
+    "accept": {
+      "1": ["building", "skyscraper"]
+    }
+  },
+  {
+    "icon": "store",
+    "questions": ["shop"],
+    "accept": {
+      "1": ["store", "cart"]
+    }
+  },
+  {
+    "icon": "package",
+    "questions": ["box"]
+  },
+  {
+    "icon": "delivery",
+    "questions": ["delivery"],
+    "accept": {
+      "1": ["delivery", "fast-delivery", "doorstep-delivery"]
+    }
+  },
+  {
+    "icon": "laptop",
+    "questions": ["computer"]
+  },
+  {
+    "icon": "mobile-phone",
+    "questions": ["smartphone"]
+  },
+  {
+    "icon": "phone",
+    "questions": ["call"],
+    "accept": {
+      "1": ["phone", "incoming-call", "outgoing-call"]
+    }
+  },
+  {
+    "icon": "support",
+    "questions": ["headset"],
+    "accept": {
+      "1": ["support", "headphones"]
+    }
+  },
+  {
+    "icon": "sound",
+    "questions": ["volume"],
+    "accept": {
+      "1": ["sound", "low-volume"]
+    }
+  },
+  {
+    "icon": "sound-off",
+    "questions": ["mute"],
+    "accept": {
+      "1": ["sound-off", "microphone-off", "mute-notifications"]
+    }
+  },
+  {
+    "icon": "microphone",
+    "questions": ["mic"]
+  },
+  {
+    "icon": "attachment",
+    "questions": ["paperclip"]
+  },
+  {
+    "icon": "send",
+    "questions": ["paper plane"]
+  },
+  {
+    "icon": "plane",
+    "questions": ["airplane"]
+  },
+  {
+    "icon": "logo-tiktok",
+    "questions": ["tiktok"]
+  },
+  {
+    "icon": "music",
+    "questions": ["music"]
+  },
+  {
+    "icon": "eye-off",
+    "questions": ["hide"]
+  },
+  {
+    "icon": "refresh",
+    "questions": ["reload"]
+  },
+  {
+    "icon": "lock",
+    "questions": ["padlock"]
+  },
+  {
+    "icon": "shield",
+    "questions": ["shield"]
+  },
+  {
+    "icon": "shield",
+    "questions": ["security"],
+    "accept": {
+      "1": ["shield", "lock", "security-camera"]
+    }
+  },
+  {
+    "icon": "account-key",
+    "questions": ["key"],
+    "accept": {
+      "1": ["account-key", "passkey", "car-key", "password"]
+    }
+  },
+  {
+    "icon": "notification",
+    "questions": ["notification bell"]
+  },
+  {
+    "icon": "invite",
+    "questions": ["add user"]
+  },
+  {
+    "icon": "chart",
+    "questions": ["graph"],
+    "accept": {
+      "1": ["chart", "line-chart"]
+    }
+  },
+  {
+    "icon": "briefcase",
+    "questions": ["work"]
+  },
+  {
+    "icon": "luggage",
+    "questions": ["suitcase"],
+    "accept": {
+      "1": ["luggage", "briefcase"]
+    }
+  },
+  {
+    "icon": "restaurant",
+    "questions": ["food"],
+    "accept": {
+      "1": ["restaurant", "burger", "pizza"]
+    }
+  },
+  {
+    "icon": "coffee",
+    "questions": ["coffee"]
+  },
+  {
+    "icon": "cloud",
+    "questions": ["cloud"]
+  },
+  {
+    "icon": "energy",
+    "questions": ["lightning"],
+    "accept": {
+      "1": ["energy", "storm"]
+    }
+  },
+  {
+    "icon": "energy",
+    "questions": ["bolt"]
+  },
+  {
+    "icon": "sustainability",
+    "questions": ["leaf"],
+    "accept": {
+      "1": ["sustainability", "plant"]
+    }
+  },
+  {
+    "icon": "search",
+    "questions": ["serach"]
+  },
+  {
+    "icon": "delete",
+    "questions": ["garbage"]
+  },
+  {
+    "icon": "delete",
+    "questions": ["dustbin"]
+  },
+  {
+    "icon": "settings",
+    "questions": ["seting"]
+  },
+  {
+    "icon": "full-screen",
+    "questions": ["fullscreen"]
+  },
+  {
+    "icon": "full-screen",
+    "questions": ["maximize"],
+    "accept": {
+      "1": ["full-screen", "expand"]
+    }
+  },
+  {
+    "icon": "sort",
+    "questions": ["sort"],
+    "accept": {
+      "1": ["sort", "sort-ascending", "sort-descending"]
+    }
+  },
+  {
+    "icon": "checklist",
+    "questions": ["list"],
+    "accept": {
+      "1": ["checklist", "numbered-list", "clipboard-list"]
+    }
+  },
+  {
+    "icon": "grid",
+    "questions": ["grid"]
+  },
+  {
+    "icon": "pdf-file",
+    "questions": ["pdf"]
+  },
+  {
+    "icon": "notebook",
+    "questions": ["note"],
+    "accept": {
+      "1": ["notebook", "document"]
+    }
+  },
+  {
+    "icon": "wallet",
+    "questions": ["wallet"]
+  },
+  {
+    "icon": "cart",
+    "questions": ["shopping bag"],
+    "accept": {
+      "1": ["cart", "handbag"]
+    }
+  },
+  {
+    "icon": "discount",
+    "questions": ["coupon"],
+    "accept": {
+      "1": ["discount", "voucher-code"]
+    }
+  },
+  {
+    "icon": "discount",
+    "questions": ["sale"],
+    "accept": {
+      "1": ["discount", "price-drop"]
+    }
+  },
+  {
+    "icon": "plane",
+    "questions": ["travel"],
+    "accept": {
+      "1": ["plane", "luggage"]
+    }
+  },
+  {
+    "icon": "bicycle",
+    "questions": ["bike"]
+  },
+  {
+    "icon": "pulse",
+    "questions": ["health"],
+    "accept": {
+      "1": ["pulse", "hospital", "checkup"]
+    }
+  },
+  {
+    "icon": "doctor",
+    "questions": ["doctor"],
+    "accept": {
+      "1": ["doctor", "checkup"]
+    }
+  },
+  {
+    "icon": "medicine",
+    "questions": ["pill"]
+  },
+  {
+    "icon": "school",
+    "questions": ["school"]
+  },
+  {
+    "icon": "education",
+    "questions": ["graduation cap"]
+  },
+  {
+    "icon": "trophy",
+    "questions": ["trophy"]
+  },
+  {
+    "icon": "award",
+    "questions": ["award"],
+    "accept": {
+      "1": ["award", "medal", "trophy"]
+    }
+  },
+  {
+    "icon": "celebration",
+    "questions": ["party"],
+    "accept": {
+      "1": ["celebration", "balloon", "fireworks"]
+    }
+  },
+  {
+    "icon": "cake",
+    "questions": ["birthday"],
+    "accept": {
+      "1": ["cake", "balloon", "celebration"]
+    }
+  },
+  {
+    "icon": "smile",
+    "questions": ["smiley"]
+  },
+  {
+    "icon": "smile",
+    "questions": ["emoji"],
+    "accept": {
+      "1": ["smile", "sad-face"]
+    }
+  },
+  {
+    "icon": "baby",
+    "questions": ["baby"]
+  },
+  {
+    "icon": "clothing",
+    "questions": ["tshirt"],
+    "accept": {
+      "1": ["clothing", "jersey"]
+    }
+  },
+  {
+    "icon": "clothing",
+    "questions": ["clothes"],
+    "accept": {
+      "1": ["clothing", "dress", "jacket"]
+    }
+  },
+  {
+    "icon": "shoe",
+    "questions": ["shoes"],
+    "accept": {
+      "1": ["shoe", "high-heel", "boot"]
+    }
+  },
+  {
+    "icon": "game-controller",
+    "questions": ["gamepad"],
+    "accept": {
+      "1": ["game-controller", "joystick"]
+    }
+  },
+  {
+    "icon": "soccer-ball",
+    "questions": ["ball"],
+    "accept": {
+      "1": ["soccer-ball", "basketball", "tennis-ball", "volleyball"]
+    }
+  },
+  {
+    "icon": "sports",
+    "questions": ["gym"],
+    "accept": {
+      "1": ["sports", "muscle"]
+    }
+  },
+  {
+    "icon": "toolbox",
+    "questions": ["tools"],
+    "accept": {
+      "1": ["toolbox", "hammer", "screwdriver"]
+    }
+  },
+  {
+    "icon": "service",
+    "questions": ["wrench"],
+    "accept": {
+      "1": ["service", "spare-parts"]
+    }
+  },
+  {
+    "icon": "fuel",
+    "questions": ["gas station"]
+  },
+  {
+    "icon": "charging-station",
+    "questions": ["ev charger"],
+    "accept": {
+      "1": ["charging-station", "electric-vehicle"]
+    }
+  },
+  {
+    "icon": "plant",
+    "questions": ["plant"],
+    "accept": {
+      "1": ["plant", "flower"]
+    }
+  },
+  {
+    "icon": "sun",
+    "questions": ["weather"],
+    "accept": {
+      "1": ["sun", "cloud", "rain"]
+    }
+  },
+  {
+    "icon": "chart",
+    "questions": ["analytics"],
+    "accept": {
+      "1": ["chart", "line-chart", "trending-up", "dashboard"]
+    }
+  },
+  {
+    "icon": "trending-up",
+    "questions": ["growth"],
+    "accept": {
+      "1": ["trending-up", "chart", "investment"]
+    }
+  },
+  {
+    "icon": "favorite",
+    "questions": ["favourite"],
+    "accept": {
+      "1": ["favorite", "add-to-favorites", "star"]
+    }
+  },
+  {
+    "icon": "location",
+    "questions": ["adress"],
+    "accept": {
+      "1": ["location", "add-address"]
+    }
+  },
+  {
+    "icon": "notification",
+    "questions": ["notificaton"]
+  },
+  {
+    "icon": "download",
+    "questions": ["dowload"]
+  },
+  {
+    "icon": "account",
+    "questions": ["acount"]
+  },
+  {
+    "icon": "message",
+    "questions": ["speech bubble"],
+    "accept": {
+      "1": ["message", "chat"]
+    }
+  },
+  {
+    "icon": "toggle",
+    "questions": ["switch"],
+    "accept": {
+      "1": ["toggle", "theme-switch"]
+    }
+  },
+  {
+    "icon": "link",
+    "questions": ["hyperlink"]
+  },
+  {
+    "icon": "more",
+    "questions": ["kebab menu"]
+  },
+  {
+    "icon": "news",
+    "questions": ["newspaper"]
+  },
+  {
+    "icon": "legal",
+    "questions": ["scale"],
+    "accept": {
+      "1": ["legal", "weight"]
+    }
+  },
+  {
+    "icon": "rubber-stamp",
+    "questions": ["stamp"]
+  },
+  {
+    "icon": "vaccine",
+    "questions": ["syringe"]
+  },
+  {
+    "icon": "checkup",
+    "questions": ["stethoscope"],
+    "accept": {
+      "1": ["checkup", "doctor"]
+    }
+  },
+  {
+    "icon": "robot",
+    "questions": ["robot"],
+    "accept": {
+      "1": ["robot", "chatbot"]
+    }
+  },
+  {
+    "icon": "logo-discord",
+    "questions": ["discord"]
+  },
+  {
+    "icon": "logo-figma",
+    "questions": ["figma"]
+  },
+  {
+    "icon": "location",
+    "questions": ["loction"]
+  },
+  {
+    "icon": "cart",
+    "questions": ["shoping cart"]
+  },
+  {
+    "icon": "payment-received",
+    "questions": ["recieve money"]
+  },
+  {
+    "icon": "savings",
+    "questions": ["piggy bank"]
+  },
+  {
+    "icon": "home",
+    "questions": ["ev"]
+  },
+  {
+    "icon": "delete",
+    "questions": ["çöp"]
+  },
+  {
+    "icon": "account",
+    "questions": ["kullanıcı"]
+  },
+  {
+    "icon": "arrow-right",
+    "questions": ["ok"],
+    "accept": {
+      "1": ["arrow-right", "arrow-left", "arrow-down", "arrow-up"]
+    }
+  },
+  {
+    "icon": "favorite",
+    "questions": ["kalp"]
+  },
+  {
+    "icon": "search",
+    "questions": ["arama"]
+  },
+  {
+    "icon": "cart",
+    "questions": ["sepet"],
+    "accept": {
+      "1": ["cart", "add-to-cart"]
+    }
+  },
+  {
+    "icon": "phone",
+    "questions": ["telefon"],
+    "accept": {
+      "1": ["phone", "mobile-phone"]
+    }
+  },
+  {
+    "icon": "settings",
+    "questions": ["ayarlar"]
+  },
+  {
+    "icon": "plus",
+    "questions": ["artı"]
+  },
+  {
+    "icon": "menu",
+    "questions": ["menü"]
+  },
+  {
+    "icon": "close",
+    "questions": ["çarpı"]
+  },
+  {
+    "icon": "check",
+    "questions": ["tik"],
+    "accept": {
+      "1": ["check", "success"]
+    }
+  },
+  {
+    "icon": "edit",
+    "questions": ["kalem"],
+    "accept": {
+      "1": ["edit", "pen-tool"]
+    }
+  },
+  {
+    "icon": "notification",
+    "questions": ["zil"],
+    "accept": {
+      "1": ["notification", "doorbell"]
+    }
+  },
+  {
+    "icon": "appointment",
+    "questions": ["takvim"],
+    "accept": {
+      "1": ["appointment", "add-to-calendar"]
+    }
+  },
+  {
+    "icon": "email",
+    "questions": ["e-posta"]
+  },
+  {
+    "icon": "home",
+    "questions": ["anasayfa"]
+  },
+  {
+    "icon": "location",
+    "questions": ["konum"],
+    "accept": {
+      "1": ["location", "my-location"]
+    }
+  },
+  {
+    "icon": "star",
+    "questions": ["yıldız"]
+  },
+  {
+    "icon": "clock",
+    "questions": ["saat"],
+    "accept": {
+      "1": ["clock", "wristwatch"]
+    }
+  },
+  {
+    "icon": "settings",
+    "questions": ["çark"]
+  },
+  {
+    "icon": "settings",
+    "questions": ["dişli"]
+  },
+  {
+    "icon": "cash",
+    "questions": ["para"],
+    "accept": {
+      "1": ["cash", "coins", "turkish-lira", "money-bag"]
+    }
+  },
+  {
+    "icon": "car",
+    "questions": ["araba"]
+  },
+  {
+    "icon": "lock",
+    "questions": ["kilit"]
+  },
+  {
+    "icon": "notification",
+    "questions": ["bildirim"]
+  },
+  {
+    "icon": "share",
+    "questions": ["paylaş"]
+  },
+  {
+    "icon": "download",
+    "questions": ["indir"]
+  },
+  {
+    "icon": "account",
+    "questions": ["profil"]
+  },
+  {
+    "icon": "message",
+    "questions": ["mesaj"],
+    "accept": {
+      "1": ["message", "chat"]
+    }
+  },
+  {
+    "icon": "eye",
+    "questions": ["göz"]
+  },
+  {
+    "icon": "close",
+    "questions": ["kapat"]
+  },
+  {
+    "icon": "handbag",
+    "questions": ["çanta"],
+    "accept": {
+      "1": ["handbag", "backpack"]
+    }
+  },
+  {
+    "icon": "gift",
+    "questions": ["hediye"],
+    "accept": {
+      "1": ["gift", "gift-card"]
+    }
+  },
+  {
+    "icon": "delivery",
+    "questions": ["kargo"],
+    "accept": {
+      "1": ["delivery", "package", "shipped"]
+    }
+  },
+  {
+    "icon": "image",
+    "questions": ["fotoğraf"],
+    "accept": {
+      "1": ["image", "camera", "add-photo"]
+    }
+  },
+  {
+    "icon": "image",
+    "questions": ["resim"]
+  },
+  {
+    "icon": "camera",
+    "questions": ["kamera"]
+  },
+  {
+    "icon": "delete",
+    "questions": ["çöp kutusu"]
+  },
+  {
+    "icon": "delete",
+    "questions": ["sil"]
+  },
+  {
+    "icon": "edit",
+    "questions": ["düzenle"]
+  },
+  {
+    "icon": "logo-instagram",
+    "questions": ["insta"]
+  },
+  {
+    "icon": "warning",
+    "questions": ["ünlem"],
+    "accept": {
+      "1": ["warning", "info"]
+    }
+  },
+  {
+    "icon": "question",
+    "questions": ["soru işareti"]
+  },
+  {
+    "icon": "search",
+    "questions": ["büyüteç"],
+    "accept": {
+      "1": ["search", "zoom-in"]
+    }
+  },
+  {
+    "icon": "location",
+    "questions": ["adres"],
+    "accept": {
+      "1": ["location", "add-address"]
+    }
+  },
+  {
+    "icon": "map",
+    "questions": ["harita"],
+    "accept": {
+      "1": ["map", "world-map"]
+    }
+  },
+  {
+    "icon": "card",
+    "questions": ["kredi kartı"]
+  },
+  {
+    "icon": "account",
+    "questions": ["hesap"],
+    "accept": {
+      "1": ["account", "calculator"]
+    }
+  },
+  {
+    "icon": "document",
+    "questions": ["dosya"],
+    "accept": {
+      "1": ["document", "folder"]
+    }
+  },
+  {
+    "icon": "folder",
+    "questions": ["klasör"]
+  },
+  {
+    "icon": "school",
+    "questions": ["okul"]
+  },
+  {
+    "icon": "cat",
+    "questions": ["kedi"]
+  },
+  {
+    "icon": "dog",
+    "questions": ["köpek"]
+  },
+  {
+    "icon": "sun",
+    "questions": ["güneş"]
+  },
+  {
+    "icon": "moon",
+    "questions": ["ay"]
+  },
+  {
+    "icon": "flame",
+    "questions": ["ateş"],
+    "accept": {
+      "1": ["flame", "campfire"]
+    }
+  },
+  {
+    "icon": "book",
+    "questions": ["kitap"]
+  },
+  {
+    "icon": "log-out",
+    "questions": ["çıkış"]
+  },
+  {
+    "icon": "log-in",
+    "questions": ["giriş yap"]
+  },
+  {
+    "icon": "loading",
+    "questions": ["yükleniyor"]
+  },
+  {
+    "icon": "filter",
+    "questions": ["filtre"]
+  },
+  {
+    "icon": "language",
+    "questions": ["dünya"],
+    "accept": {
+      "1": ["language", "world-map", "desk-globe"]
+    }
+  },
+  {
+    "icon": "account",
+    "questions": ["insan"],
+    "accept": {
+      "1": ["account", "group"]
+    }
+  },
+  {
+    "icon": "group",
+    "questions": ["kişiler"],
+    "accept": {
+      "1": ["group", "contacts"]
+    }
+  },
+  {
+    "icon": "group",
+    "questions": ["ekip"],
+    "accept": {
+      "1": ["group", "meeting"]
+    }
+  },
+  {
+    "icon": "chart",
+    "questions": ["grafik"],
+    "accept": {
+      "1": ["chart", "line-chart", "pie-chart"]
+    }
+  },
+  {
+    "icon": "message",
+    "questions": ["yorum"],
+    "accept": {
+      "1": ["message", "star"]
+    }
+  },
+  {
+    "icon": "chat",
+    "questions": ["sohbet"]
+  },
+  {
+    "icon": "like",
+    "questions": ["beğeni"],
+    "accept": {
+      "1": ["like", "favorite"]
+    }
+  },
+  {
+    "icon": "more",
+    "questions": ["üç nokta"]
+  },
+  {
+    "icon": "arrow-left",
+    "questions": ["geri"],
+    "accept": {
+      "1": ["arrow-left", "chevron-left", "undo"]
+    }
+  },
+  {
+    "icon": "arrow-right",
+    "questions": ["ileri"],
+    "accept": {
+      "1": ["arrow-right", "chevron-right", "fast-forward"]
+    }
+  },
+  {
+    "icon": "arrow-down",
+    "questions": ["aşağı ok"],
+    "accept": {
+      "1": ["arrow-down", "chevron-down"]
+    }
+  },
+  {
+    "icon": "cart",
+    "questions": ["alışveriş"],
+    "accept": {
+      "1": ["cart", "store"]
+    }
+  },
+  {
+    "icon": "store",
+    "questions": ["mağaza"]
+  },
+  {
+    "icon": "store",
+    "questions": ["market"],
+    "accept": {
+      "1": ["store", "cart"]
+    }
+  },
+  {
+    "icon": "package",
+    "questions": ["kutu"]
+  },
+  {
+    "icon": "delivery",
+    "questions": ["kamyon"],
+    "accept": {
+      "1": ["delivery", "fast-delivery", "shipped"]
+    }
+  },
+  {
+    "icon": "discount",
+    "questions": ["indirim"],
+    "accept": {
+      "1": ["discount", "price-drop"]
+    }
+  },
+  {
+    "icon": "price",
+    "questions": ["etiket"],
+    "accept": {
+      "1": ["price", "discount"]
+    }
+  },
+  {
+    "icon": "discount",
+    "questions": ["kupon"],
+    "accept": {
+      "1": ["discount", "voucher-code"]
+    }
+  },
+  {
+    "icon": "wallet",
+    "questions": ["cüzdan"]
+  },
+  {
+    "icon": "turkish-lira",
+    "questions": ["tl"]
+  },
+  {
+    "icon": "invoice",
+    "questions": ["fatura"],
+    "accept": {
+      "1": ["invoice", "receipt"]
+    }
+  },
+  {
+    "icon": "account",
+    "questions": ["kullanici"]
+  },
+  {
+    "icon": "phone",
+    "questions": ["telefon numarası"],
+    "accept": {
+      "1": ["phone", "mobile-phone", "contacts"]
+    }
+  },
+  {
+    "icon": "support",
+    "questions": ["müşteri hizmetleri"]
+  },
+  {
+    "icon": "support",
+    "questions": ["destek"]
+  },
+  {
+    "icon": "question",
+    "questions": ["yardım"],
+    "accept": {
+      "1": ["question", "support"]
+    }
+  },
+  {
+    "icon": "laptop",
+    "questions": ["bilgisayar"]
+  },
+  {
+    "icon": "play",
+    "questions": ["video oynat"],
+    "accept": {
+      "1": ["play", "video"]
+    }
+  },
+  {
+    "icon": "music",
+    "questions": ["müzik"]
+  },
+  {
+    "icon": "sound",
+    "questions": ["ses"],
+    "accept": {
+      "1": ["sound", "speaker"]
+    }
+  },
+  {
+    "icon": "microphone",
+    "questions": ["mikrofon"]
+  },
+  {
+    "icon": "plane",
+    "questions": ["uçak"]
+  },
+  {
+    "icon": "plane",
+    "questions": ["seyahat"],
+    "accept": {
+      "1": ["plane", "luggage"]
+    }
+  },
+  {
+    "icon": "luggage",
+    "questions": ["bavul"]
+  },
+  {
+    "icon": "bicycle",
+    "questions": ["bisiklet"]
+  },
+  {
+    "icon": "bus",
+    "questions": ["otobüs"]
+  },
+  {
+    "icon": "logo-whatsapp",
+    "questions": ["wp"],
+    "accept": {
+      "1": ["logo-whatsapp", "logo-wordpress"]
+    }
+  },
+  {
+    "icon": "logo-facebook",
+    "questions": ["facebook logosu"]
+  },
+  {
+    "icon": "ai",
+    "questions": ["yapay zeka"],
+    "accept": {
+      "1": ["ai", "artificial-brain", "robot"]
+    }
+  },
+  {
+    "icon": "light-bulb",
+    "questions": ["ampul"]
+  },
+  {
+    "icon": "light-bulb",
+    "questions": ["fikir"]
+  },
+  {
+    "icon": "shield",
+    "questions": ["kalkan"]
+  },
+  {
+    "icon": "shield",
+    "questions": ["güvenlik"],
+    "accept": {
+      "1": ["shield", "lock", "security-camera"]
+    }
+  },
+  {
+    "icon": "account-key",
+    "questions": ["anahtar"],
+    "accept": {
+      "1": ["account-key", "car-key", "passkey"]
+    }
+  },
+  {
+    "icon": "password",
+    "questions": ["şifre"],
+    "accept": {
+      "1": ["password", "lock"]
+    }
+  },
+  {
+    "icon": "eye-off",
+    "questions": ["gizle"]
+  },
+  {
+    "icon": "restaurant",
+    "questions": ["yemek"],
+    "accept": {
+      "1": ["restaurant", "burger", "pizza"]
+    }
+  },
+  {
+    "icon": "restaurant",
+    "questions": ["çatal bıçak"]
+  },
+  {
+    "icon": "coffee",
+    "questions": ["kahve"]
+  },
+  {
+    "icon": "tea",
+    "questions": ["çay"]
+  },
+  {
+    "icon": "delete",
+    "questions": ["cop kutusu"]
+  },
+  {
+    "icon": "attachment",
+    "questions": ["ataç"]
+  },
+  {
+    "icon": "send",
+    "questions": ["kağıt uçak"]
+  },
+  {
+    "icon": "email",
+    "questions": ["mektup"],
+    "accept": {
+      "1": ["email", "mailbox"]
+    }
+  },
+  {
+    "icon": "email",
+    "questions": ["zarf"]
+  },
+  {
+    "icon": "refresh",
+    "questions": ["yenile"]
+  },
+  {
+    "icon": "save",
+    "questions": ["kaydet"],
+    "accept": {
+      "1": ["save", "bookmark"]
+    }
+  },
+  {
+    "icon": "full-screen",
+    "questions": ["tam ekran"]
+  },
+  {
+    "icon": "appointment",
+    "questions": ["randevu"]
+  },
+  {
+    "icon": "building",
+    "questions": ["bina"],
+    "accept": {
+      "1": ["building", "skyscraper"]
+    }
+  },
+  {
+    "icon": "building",
+    "questions": ["şirket"],
+    "accept": {
+      "1": ["building", "briefcase"]
+    }
+  },
+  {
+    "icon": "briefcase",
+    "questions": ["iş"]
+  },
+  {
+    "icon": "cart",
+    "questions": ["sepeet"]
+  },
+  {
+    "icon": "settings",
+    "questions": ["ayarlr"]
+  },
+  {
+    "icon": "hospital",
+    "questions": ["hastane"]
+  },
+  {
+    "icon": "medicine",
+    "questions": ["ilaç"],
+    "accept": {
+      "1": ["medicine", "pharmacy"]
+    }
+  },
+  {
+    "icon": "tooth",
+    "questions": ["diş"]
+  },
+  {
+    "icon": "doctor",
+    "questions": ["doktor"],
+    "accept": {
+      "1": ["doctor", "checkup"]
+    }
+  },
+  {
+    "icon": "pulse",
+    "questions": ["sağlık"],
+    "accept": {
+      "1": ["pulse", "hospital", "checkup"]
+    }
+  },
+  {
+    "icon": "education",
+    "questions": ["mezuniyet"],
+    "accept": {
+      "1": ["education", "certificate"]
+    }
+  },
+  {
+    "icon": "education",
+    "questions": ["öğrenci"],
+    "accept": {
+      "1": ["education", "school", "backpack"]
+    }
+  },
+  {
+    "icon": "trophy",
+    "questions": ["kupa"]
+  },
+  {
+    "icon": "award",
+    "questions": ["ödül"],
+    "accept": {
+      "1": ["award", "medal", "trophy"]
+    }
+  },
+  {
+    "icon": "cake",
+    "questions": ["doğum günü"],
+    "accept": {
+      "1": ["cake", "balloon", "celebration"]
+    }
+  },
+  {
+    "icon": "celebration",
+    "questions": ["kutlama"],
+    "accept": {
+      "1": ["celebration", "fireworks"]
+    }
+  },
+  {
+    "icon": "baby",
+    "questions": ["bebek"]
+  },
+  {
+    "icon": "baby",
+    "questions": ["çocuk"],
+    "accept": {
+      "1": ["baby", "young-person", "toy"]
+    }
+  },
+  {
+    "icon": "family",
+    "questions": ["aile"]
+  },
+  {
+    "icon": "woman",
+    "questions": ["kadın"],
+    "accept": {
+      "1": ["woman", "female"]
+    }
+  },
+  {
+    "icon": "male",
+    "questions": ["erkek"]
+  },
+  {
+    "icon": "clothing",
+    "questions": ["tişört"],
+    "accept": {
+      "1": ["clothing", "jersey"]
+    }
+  },
+  {
+    "icon": "clothing",
+    "questions": ["kıyafet"],
+    "accept": {
+      "1": ["clothing", "dress", "jacket"]
+    }
+  },
+  {
+    "icon": "shoe",
+    "questions": ["ayakkabı"],
+    "accept": {
+      "1": ["shoe", "high-heel", "boot"]
+    }
+  },
+  {
+    "icon": "glasses",
+    "questions": ["gözlük"],
+    "accept": {
+      "1": ["glasses", "sunglasses"]
+    }
+  },
+  {
+    "icon": "soccer-ball",
+    "questions": ["top"],
+    "accept": {
+      "1": ["soccer-ball", "basketball", "volleyball", "tennis-ball"]
+    }
+  },
+  {
+    "icon": "game-controller",
+    "questions": ["oyun"],
+    "accept": {
+      "1": ["game-controller", "joystick", "dice"]
+    }
+  },
+  {
+    "icon": "flower",
+    "questions": ["çiçek"],
+    "accept": {
+      "1": ["flower", "rose"]
+    }
+  },
+  {
+    "icon": "tree",
+    "questions": ["ağaç"],
+    "accept": {
+      "1": ["tree", "trees"]
+    }
+  },
+  {
+    "icon": "sustainability",
+    "questions": ["yaprak"],
+    "accept": {
+      "1": ["sustainability", "plant"]
+    }
+  },
+  {
+    "icon": "energy",
+    "questions": ["şimşek"],
+    "accept": {
+      "1": ["energy", "storm"]
+    }
+  },
+  {
+    "icon": "rain",
+    "questions": ["yağmur"],
+    "accept": {
+      "1": ["rain", "umbrella"]
+    }
+  },
+  {
+    "icon": "snowflake",
+    "questions": ["kar"],
+    "accept": {
+      "1": ["snowflake", "snowfall"]
+    }
+  },
+  {
+    "icon": "sun",
+    "questions": ["hava durumu"],
+    "accept": {
+      "1": ["sun", "cloud", "rain"]
+    }
+  },
+  {
+    "icon": "moisture",
+    "questions": ["su"],
+    "accept": {
+      "1": ["moisture", "drinking-glass", "faucet"]
+    }
+  },
+  {
+    "icon": "fuel",
+    "questions": ["benzin"]
+  },
+  {
+    "icon": "service",
+    "questions": ["tamir"],
+    "accept": {
+      "1": ["service", "toolbox", "screwdriver"]
+    }
+  },
+  {
+    "icon": "battery",
+    "questions": ["pil"],
+    "accept": {
+      "1": ["battery", "low-battery"]
+    }
+  },
+  {
+    "icon": "battery-charging",
+    "questions": ["şarj"],
+    "accept": {
+      "1": ["battery-charging", "charging-station", "charging-cable"]
+    }
+  },
+  {
+    "icon": "flag",
+    "questions": ["bayrak"]
+  },
+  {
+    "icon": "target",
+    "questions": ["hedef"]
+  },
+  {
+    "icon": "rocket",
+    "questions": ["roket"]
+  },
+  {
+    "icon": "crown",
+    "questions": ["tac"]
+  },
+  {
+    "icon": "logo-youtube",
+    "questions": ["yutub"]
+  },
+  {
+    "icon": "logo-x",
+    "questions": ["twitter logosu"]
+  },
+  {
+    "icon": "check",
+    "questions": ["onay işareti"],
+    "accept": {
+      "1": ["check", "success"]
+    }
+  },
+  {
+    "icon": "verified",
+    "questions": ["mavi tik"],
+    "accept": {
+      "1": ["verified", "account-verified"]
+    }
+  },
+  {
+    "icon": "check",
+    "questions": ["onay"],
+    "accept": {
+      "1": ["check", "success"]
+    }
+  },
+  {
+    "icon": "sort",
+    "questions": ["sıralama"],
+    "accept": {
+      "1": ["sort", "sort-ascending", "sort-descending"]
+    }
+  },
+  {
+    "icon": "checklist",
+    "questions": ["liste"],
+    "accept": {
+      "1": ["checklist", "numbered-list", "clipboard-list"]
+    }
+  },
+  {
+    "icon": "table",
+    "questions": ["tablo"],
+    "accept": {
+      "1": ["table", "spreadsheet"]
+    }
+  },
+  {
+    "icon": "chart",
+    "questions": ["rapor"],
+    "accept": {
+      "1": ["chart", "document"]
+    }
+  },
+  {
+    "icon": "signature",
+    "questions": ["sözleşme"],
+    "accept": {
+      "1": ["signature", "document", "handshake"]
+    }
+  },
+  {
+    "icon": "signature",
+    "questions": ["imza"]
+  },
+  {
+    "icon": "legal",
+    "questions": ["terazi"],
+    "accept": {
+      "1": ["legal", "weight"]
+    }
+  },
+  {
+    "icon": "handshake",
+    "questions": ["tokalaşma"]
+  },
+  {
+    "icon": "megaphone",
+    "questions": ["megafon"]
+  },
+  {
+    "icon": "megaphone",
+    "questions": ["duyuru"],
+    "accept": {
+      "1": ["megaphone", "news"]
+    }
+  },
+  {
+    "icon": "savings",
+    "questions": ["kumbara"]
+  },
+  {
+    "icon": "mortgage",
+    "questions": ["ev kredisi"]
+  },
+  {
+    "icon": "print",
+    "questions": ["yazici"]
+  },
+  {
+    "icon": "image",
+    "questions": ["fotograf"],
+    "accept": {
+      "1": ["image", "camera", "add-photo"]
+    }
+  },
+  {
+    "icon": "wallet",
+    "questions": ["cuzdan"]
+  },
+  {
+    "icon": "close",
+    "questions": ["carpi"]
+  },
+  {
+    "icon": "plane",
+    "questions": ["ucak"]
+  },
+  {
+    "icon": "star",
+    "questions": ["yildiz"]
+  },
+  {
+    "icon": "glasses",
+    "questions": ["gozluk"]
+  },
+  {
+    "icon": "notification",
+    "questions": ["bildrim"]
+  },
+  {
+    "icon": "phone",
+    "questions": ["telfon"],
+    "accept": {
+      "1": ["phone", "mobile-phone"]
+    }
+  },
+  {
+    "icon": "appointment",
+    "questions": ["takvm"]
+  },
+  {
+    "icon": "fridge",
+    "questions": ["buzdolabi"]
+  },
+  {
+    "icon": "washing-machine",
+    "questions": ["camasir makinesi"]
+  },
+  {
+    "icon": "sofa",
+    "questions": ["koltuk"],
+    "accept": {
+      "1": ["sofa", "armchair", "seat"]
+    }
+  },
+  {
+    "icon": "dining-table",
+    "questions": ["masa"]
+  },
+  {
+    "icon": "stairs",
+    "questions": ["merdiven"],
+    "accept": {
+      "1": ["stairs", "ladder"]
+    }
+  },
+  {
+    "icon": "mosque",
+    "questions": ["cami"]
+  }
+]

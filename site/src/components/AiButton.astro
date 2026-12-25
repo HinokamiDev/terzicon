@@ -1,0 +1,22 @@
+---
+// Copies a message for an AI tool. The logos say which tools can read it.
+import { AI_LOGOS } from '../ai-button.js';
+import { texts } from '../i18n.js';
+import Icon from './Icon.astro';
+
+const { language, prompt, id, note } = Astro.props;
+const text = texts[language];
+---
+
+<span class="with-note">
+  <button type="button" class="quiet ai-button" id={id} data-copy={prompt} data-prompt={prompt} data-copied={text.copiedForAi}>
+    <span class="ai-logos" aria-hidden="true">
+      {AI_LOGOS.map((name, i) => <Icon name={name} width={22} class={i ? '' : 'on'} />)}
+    </span>
+    <span data-label>{text.giveToAi}</span>
+  </button>
+  <small>{note}</small>
+</span>
+<script>
+  import '../ai-button.js';
+</script>

@@ -1,0 +1,314 @@
+/* The opening of the home page. map.js sets the colors: on the map, on the bar above it and behind the
+   page, where the bars of a phone browser take theirs. */
+body {
+  background: var(--paper);
+}
+/* The bar and the map share one color. */
+.map-top {
+  max-width: none;
+  color: var(--ink);
+  background: var(--paper);
+}
+.map {
+  position: relative;
+  margin-top: -1px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  gap: 24px 4vw;
+  min-height: max(500px, calc(100svh - 56px));
+  padding: 72px 34px 76px;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--paper);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.map h1 {
+  font-size: min(6.6vw, 12.4svh, 116px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  font-weight: var(--heading-weight);
+  font-stretch: var(--heading-width);
+  transition: none;
+  pointer-events: none;
+}
+.map .phrase {
+  display: block;
+}
+/* The English lines are longer. */
+:lang(en) .map h1 {
+  font-size: min(5.4vw, 12.4svh, 100px);
+}
+.map-lead {
+  max-width: 33rem;
+  margin: min(3svh, 26px) 0 0 2px;
+  font-size: 1.1875rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+  pointer-events: none;
+}
+.map-lead small {
+  display: block;
+  font-size: 1rem;
+}
+.map-lead span {
+  display: block;
+  margin-top: 6px;
+  font-weight: 700;
+}
+.with-finger {
+  display: none !important;
+}
+.map-lead .map-hint > span {
+  margin: 0;
+}
+.map[data-mode='kept'] .map-hint,
+.map:not([data-mode='kept']) .map-chosen {
+  display: none;
+}
+.map-picture {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  justify-self: center;
+  width: min(62svh, 100%);
+  aspect-ratio: 1;
+}
+/* A finger on the icon moves it; beside it the page scrolls as always. */
+.map-picture i {
+  display: block;
+  touch-action: none;
+}
+.map-picture svg {
+  width: 100%;
+  height: 100%;
+}
+.map-corner {
+  position: absolute;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  pointer-events: none;
+}
+.map-corner[data-at='0 0'] {
+  left: 34px;
+  top: 26px;
+}
+.map-corner[data-at='1 0'] {
+  right: 34px;
+  top: 26px;
+}
+.map-corner[data-at='0 1'] {
+  left: 34px;
+  bottom: 26px;
+}
+.map-corner[data-at='1 1'] {
+  right: 34px;
+  bottom: 26px;
+}
+.map-take {
+  grid-column: 1;
+  align-self: end;
+}
+.map-words,
+.map-take {
+  position: relative;
+  z-index: 1;
+}
+.map-row {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 14px -8px;
+  padding: 0;
+  list-style: none;
+}
+.map-row a {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--corner);
+}
+.map-row a:hover {
+  background: var(--surface);
+}
+.map-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.map-buttons :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 54px;
+  padding: 6px 24px;
+  font-weight: 650;
+  text-decoration: none;
+  color: var(--ink);
+  background: none;
+  border: 2px solid var(--ink);
+  border-radius: var(--corner);
+  transition: none;
+}
+.map-buttons [hidden] {
+  display: none;
+}
+.map-buttons .map-go {
+  color: var(--paper);
+  background: var(--ink);
+}
+.map-buttons :is(a, button):hover {
+  color: var(--paper);
+  background: color-mix(in oklab, var(--ink) 86%, var(--paper));
+}
+/* The star fills up under the hand. */
+.map-star {
+  --icon-ink: currentColor !important;
+  --icon-accent: currentColor !important;
+  gap: 10px;
+}
+.map-star .icon {
+  flex: none;
+}
+.map-star [data-state='selected'],
+.map-star:is(:hover, :focus-visible) [data-state='default'] {
+  display: none;
+}
+.map-star:is(:hover, :focus-visible) [data-state='selected'] {
+  display: block;
+}
+.map-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.map-ring::before {
+  content: '';
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  margin: -14px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.map[data-mode='kept'] .map-ring::before {
+  background: var(--ink);
+  box-shadow:
+    0 0 0 2px var(--paper),
+    inset 0 0 0 4px var(--paper);
+}
+.map-readout {
+  position: absolute;
+  right: 12rem;
+  bottom: 24px;
+  max-width: 24rem;
+  text-align: right;
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+/* For the keyboard: they appear when they have the focus. */
+.map-sliders {
+  position: absolute;
+  z-index: 3;
+  right: 34px;
+  bottom: 76px;
+  display: grid;
+  gap: 6px;
+  padding: 14px 18px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: var(--corner);
+}
+.map-sliders:not(:focus-within) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.map-sliders label {
+  display: grid;
+  gap: 2px;
+}
+@media (hover: none) {
+  .with-finger {
+    display: block !important;
+  }
+  .with-mouse {
+    display: none !important;
+  }
+}
+/* Too narrow for names in the corners, or the text is large. */
+@media (max-width: 1000px) {
+  .map-corner,
+  .map-readout {
+    display: none;
+  }
+  .map {
+    padding-block: 32px;
+  }
+}
+@media (max-width: 760px) {
+  .map {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-height: calc(100svh - 104px);
+    padding: 14px 16px 18px;
+  }
+  .map h1 {
+    font-size: min(12vw, 4rem);
+  }
+  :lang(en) .map h1 {
+    font-size: min(10.6vw, 4rem);
+  }
+  .map .map-lead {
+    margin: 12px 0 0;
+    font-size: 1rem;
+  }
+  .map .map-picture {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 240px;
+    aspect-ratio: auto;
+  }
+  .map-picture i {
+    width: min(56vw, 27svh);
+    aspect-ratio: 1;
+  }
+  .map-readout,
+  .map-buttons .map-own,
+  .map-buttons #map-free {
+    display: none;
+  }
+  .map .map-row {
+    justify-content: space-between;
+    gap: 0;
+    margin: 0 -8px 10px;
+  }
+  .map-row a {
+    width: 46px;
+    height: 46px;
+  }
+  .map-row svg {
+    width: 30px;
+    height: 30px;
+  }
+  .map .map-take {
+    align-self: stretch;
+  }
+  .map-buttons :is(.map-go, .map-star) {
+    padding-inline: 14px;
+    flex: 1 1 auto;
+    justify-content: center;
+    text-align: center;
+  }
+}

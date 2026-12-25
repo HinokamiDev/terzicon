@@ -1,0 +1,993 @@
+[
+  {
+    "icon": "off-road-vehicle",
+    "questions": [
+      "dağda taşlı yolda giden araba",
+      "4x4 jip",
+      "arazi tipi kasa araçlar",
+      "off road vehicle"
+    ]
+  },
+  {
+    "icon": "sedan",
+    "questions": [
+      "arkasında ayrı bagajı olan otomobil",
+      "binek araba",
+      "sedan otolar satılık",
+      "family saloon car"
+    ],
+    "accept": {
+      "2": ["sedan", "car"]
+    }
+  },
+  {
+    "icon": "pickup-truck",
+    "questions": [
+      "arkası açık, yük taşınan araba",
+      "pikup kamyonet",
+      "çift kabin yük araçlarımız",
+      "truck with open bed"
+    ]
+  },
+  {
+    "icon": "engine-oil",
+    "questions": [
+      "arabanın motoruna konan sıvı teneke",
+      "motor yagi degisimi",
+      "yağ filtre değişimi",
+      "oil can for engine"
+    ]
+  },
+  {
+    "icon": "shock-absorber",
+    "questions": [
+      "tekerin yanındaki yaylı yumuşatıcı parça",
+      "amortisor",
+      "süspansiyon ve takım tamiri",
+      "car suspension damper"
+    ]
+  },
+  {
+    "icon": "wiper",
+    "questions": [
+      "yağmurda camı silen kollar",
+      "silcek",
+      "cam süpürgesi çeşitleri",
+      "windshield wipers"
+    ]
+  },
+  {
+    "icon": "brake",
+    "questions": [
+      "arabayı durduran disk parçası",
+      "fren balata",
+      "balata disk değişimi",
+      "brake disc and pads"
+    ]
+  },
+  {
+    "icon": "car-battery",
+    "questions": [
+      "araba çalışmayınca takviye yapılan kutu",
+      "aku bitti",
+      "akücü yol yardım",
+      "vehicle battery"
+    ]
+  },
+  {
+    "icon": "headlight",
+    "questions": [
+      "arabanın gece yolu aydınlatan lambası",
+      "on far",
+      "far ampulü ve parlatma",
+      "car headlamp beam"
+    ]
+  },
+  {
+    "icon": "seat-belt",
+    "questions": [
+      "arabaya binince göğsümüzden bağladığımız şerit",
+      "kemer tak",
+      "oto güvenlik kemeri tamiri",
+      "buckle up in car"
+    ]
+  },
+  {
+    "icon": "child-seat",
+    "questions": [
+      "torun için arabaya takılan oturak",
+      "bebek oto koltugu",
+      "oto bebek koltuğu satışı",
+      "baby car seat"
+    ]
+  },
+  {
+    "icon": "gear-shift",
+    "questions": [
+      "arabada elle ileri geri alınan kol",
+      "vites kolu",
+      "şanzıman vites tamiri",
+      "manual transmission stick"
+    ]
+  },
+  {
+    "icon": "all-wheel-drive",
+    "questions": [
+      "dört tekerin birden çekmesi",
+      "4 ceker",
+      "awd çekiş aktarma servisi",
+      "four wheel drive system"
+    ]
+  },
+  {
+    "icon": "car-wash",
+    "questions": [
+      "arabayı köpükle yıkatacak yer",
+      "oto yikama",
+      "iç dış oto kuaför",
+      "car cleaning service"
+    ]
+  },
+  {
+    "icon": "buy-a-car-online",
+    "questions": [
+      "evden internetten araba ısmarlamak",
+      "netten araba al",
+      "internetten sıfır araç satışı",
+      "order vehicle on internet"
+    ]
+  },
+  {
+    "icon": "tire-pressure",
+    "questions": [
+      "tekerin havası az mı, ölçmek",
+      "lastik havasi",
+      "lastikçi hava ayarı",
+      "tire inflation warning"
+    ]
+  },
+  {
+    "icon": "parking-sensor",
+    "questions": [
+      "geri giderken öten uyarı tertibatı",
+      "park sensoru",
+      "geri görüş sensörü montajı",
+      "reverse distance alert"
+    ]
+  },
+  {
+    "icon": "car-key",
+    "questions": [
+      "arabanın kapısını uzaktan açan kumanda",
+      "arac anahtari",
+      "oto anahtar kopyalama",
+      "remote key fob"
+    ]
+  },
+  {
+    "icon": "footprints",
+    "questions": [
+      "kumda yürüyünce kalan şekiller",
+      "ayak izleri",
+      "karbon ayak izimiz",
+      "foot prints trail"
+    ]
+  },
+  {
+    "icon": "step-counter",
+    "questions": [
+      "günde kaç adım attığımı sayan alet",
+      "adim sayar",
+      "adım takipli akıllı bileklik",
+      "pedometer"
+    ],
+    "accept": {
+      "3": ["step-counter", "smartwatch"]
+    }
+  },
+  {
+    "icon": "high-heel",
+    "questions": [
+      "hanımların düğünde giydiği yüksek ayakkabı",
+      "topuklu ayakkbi",
+      "stiletto modellerimiz",
+      "stiletto shoe"
+    ]
+  },
+  {
+    "icon": "boot",
+    "questions": [
+      "kışın bileği saran kalın ayakkabı",
+      "kislik bot",
+      "deri postal bot satışı",
+      "ankle boots"
+    ]
+  },
+  {
+    "icon": "flip-flops",
+    "questions": [
+      "yazın parmak arasına geçen ayaklık",
+      "parmak arasi terlik",
+      "plaj terliği toptan",
+      "beach sandals thong"
+    ]
+  },
+  {
+    "icon": "jacket",
+    "questions": [
+      "gömleğin üstüne giyilen önü açık giysi",
+      "cekett",
+      "blazer ve ceket reyonu",
+      "blazer coat"
+    ]
+  },
+  {
+    "icon": "skirt",
+    "questions": [
+      "kadınların belden aşağı giydiği giysi",
+      "mini etek",
+      "etek boy kısaltma",
+      "women's skirt"
+    ]
+  },
+  {
+    "icon": "shorts",
+    "questions": [
+      "yazın giyilen dizden yukarı pantolon",
+      "sort erkek",
+      "bermuda kapri çeşitleri",
+      "short pants"
+    ]
+  },
+  {
+    "icon": "belt",
+    "questions": [
+      "pantolon düşmesin diye bele takılan",
+      "deri kemer",
+      "tokalı kemer imalatı",
+      "leather waist belt"
+    ]
+  },
+  {
+    "icon": "hanger",
+    "questions": [
+      "dolapta gömlek asılan çengelli şey",
+      "elbise askisi",
+      "butik giysi askılığı",
+      "clothes hanger"
+    ]
+  },
+  {
+    "icon": "thread",
+    "questions": [
+      "terzinin makaraya sarılı dikiş malzemesi",
+      "dikis ipligi",
+      "tuhafiye makara çeşitleri",
+      "sewing spool"
+    ]
+  },
+  {
+    "icon": "iron",
+    "questions": [
+      "kırışık çamaşırı düzelten sıcak alet",
+      "utuleme",
+      "kuru temizleme ütü hizmeti",
+      "clothes iron"
+    ]
+  },
+  {
+    "icon": "washing-instructions",
+    "questions": [
+      "etikette kaç derecede yıkanır işareti",
+      "yikama etiketi",
+      "kumaş bakım talimatı",
+      "laundry care symbol"
+    ]
+  },
+  {
+    "icon": "wristwatch",
+    "questions": [
+      "bileğe takılan, zamanı gösteren şey",
+      "kol saati",
+      "saatçi pil kordon değişimi",
+      "wrist watch"
+    ]
+  },
+  {
+    "icon": "necklace",
+    "questions": [
+      "boyna takılan ucu sallanan takı",
+      "kolye zincir",
+      "gerdanlık ve kolye vitrini",
+      "pendant on chain"
+    ]
+  },
+  {
+    "icon": "earrings",
+    "questions": ["kulağa takılan süs takısı", "kupe", "kulak takıları toptan", "ear rings jewelry"]
+  },
+  {
+    "icon": "foot-size",
+    "questions": [
+      "ayağım kaç numara, nasıl ölçülür",
+      "ayak numarasi olcme",
+      "numara rehberi ayak uzunluğu",
+      "measure your feet"
+    ]
+  },
+  {
+    "icon": "swimsuit",
+    "questions": ["denize girerken giyilen kıyafet", "mayoo", "plaj giyim mağazası", "bathing suit"]
+  },
+  {
+    "icon": "corner-sofa-left",
+    "questions": [
+      "uzantısı sol tarafta olan L koltuk",
+      "sol kose koltuk",
+      "sol köşe takım modelleri",
+      "left hand chaise sofa"
+    ]
+  },
+  {
+    "icon": "corner-sofa-right",
+    "questions": [
+      "uzantısı sağ tarafta olan L koltuk",
+      "sag kose koltuk",
+      "sağ köşe takım modelleri",
+      "right hand chaise sofa"
+    ]
+  },
+  {
+    "icon": "armchair",
+    "questions": [
+      "salonda tek kişilik kollu rahat koltuk",
+      "tekli koltuk",
+      "berjer döşeme imalatı",
+      "lounge chair single seat"
+    ]
+  },
+  {
+    "icon": "dining-table",
+    "questions": [
+      "etrafında oturup yemek yenen dört ayaklı",
+      "yemek masasi",
+      "mutfak masa takımı",
+      "kitchen table"
+    ]
+  },
+  {
+    "icon": "rug",
+    "questions": [
+      "yere serilen dokuma, üstünde yürünür",
+      "hali kilim",
+      "halıcı kilim paspas",
+      "floor carpet"
+    ]
+  },
+  {
+    "icon": "curtain",
+    "questions": ["cama asılır, güneşi keser", "tul perde", "stor zebra dikimi", "window drapes"],
+    "accept": {
+      "1": ["curtain", "window-blinds"],
+      "3": ["curtain", "window-blinds"]
+    }
+  },
+  {
+    "icon": "pillow",
+    "questions": [
+      "uyurken başımı koyduğum yumuşak şey",
+      "yastik",
+      "uyku ürünleri yastık çeşitleri",
+      "bed cushion"
+    ]
+  },
+  {
+    "icon": "towel",
+    "questions": [
+      "banyodan sonra kurulandığımız bez",
+      "havluu",
+      "bornoz havlu toptan",
+      "bath towel"
+    ]
+  },
+  {
+    "icon": "plate",
+    "questions": [
+      "yemeği içine koyduğumuz yuvarlak düz kap",
+      "yemek tabagi",
+      "porselen servis takımı",
+      "dinner plate"
+    ]
+  },
+  {
+    "icon": "drinking-glass",
+    "questions": [
+      "su içtiğimiz camdan kap",
+      "su bardagi",
+      "züccaciye cam bardak",
+      "drinking tumbler"
+    ]
+  },
+  {
+    "icon": "bowl",
+    "questions": [
+      "çorba koyulan derince yuvarlak kap",
+      "corba kasesi",
+      "seramik çanak kase atölyesi",
+      "soup bowl"
+    ],
+    "accept": {
+      "1": ["bowl", "soup"],
+      "2": ["bowl", "soup"],
+      "4": ["bowl", "soup"]
+    }
+  },
+  {
+    "icon": "pitcher",
+    "questions": [
+      "masaya su koyduğumuz kulplu büyük kap",
+      "surahi",
+      "cam karaf ve sürahi",
+      "water pitcher"
+    ]
+  },
+  {
+    "icon": "teapot",
+    "questions": [
+      "üstünde demlik olan çay kaynatma kabı",
+      "cay demligi",
+      "çaydanlık demlik satışı",
+      "tea kettle pot"
+    ]
+  },
+  {
+    "icon": "vase",
+    "questions": [
+      "içine çiçek konan süs kabı",
+      "cicek vazosu",
+      "dekoratif vazo atölyemiz",
+      "flower holder pot"
+    ]
+  },
+  {
+    "icon": "window",
+    "questions": [
+      "evin camlı, açılıp kapanan yeri",
+      "pencre",
+      "pvc doğrama cam balkon",
+      "window frame"
+    ]
+  },
+  {
+    "icon": "nightstand",
+    "questions": [
+      "yatağın yanındaki küçük çekmeceli dolap",
+      "yatak yani dolabi",
+      "yatak odası komodin imalatı",
+      "bedside table"
+    ]
+  },
+  {
+    "icon": "dishwasher",
+    "questions": [
+      "kirli tabakları kendi yıkayan alet",
+      "bulasik mak",
+      "beyaz eşya bulaşık servisi",
+      "dish washing machine"
+    ]
+  },
+  {
+    "icon": "toolbox",
+    "questions": [
+      "tornavida pense konan kulplu kutu",
+      "takim cantasi",
+      "hırdavat takım sandığı",
+      "tool kit box"
+    ]
+  },
+  {
+    "icon": "community-care",
+    "questions": [
+      "mahallece herkesin sağlığını gözetmek",
+      "halk sagligi",
+      "toplum yararına sağlık derneği",
+      "caring for people together"
+    ]
+  },
+  {
+    "icon": "doctor",
+    "questions": [
+      "beyaz önlüklü, boynunda dinleme aleti olan",
+      "dr muayene",
+      "hekim kadromuz",
+      "physician"
+    ],
+    "accept": {
+      "2": ["doctor", "checkup"]
+    }
+  },
+  {
+    "icon": "lungs",
+    "questions": [
+      "nefes aldığımız göğsün içindeki organ",
+      "akciger",
+      "göğüs hastalıkları kliniği",
+      "breathing organ"
+    ]
+  },
+  {
+    "icon": "bone",
+    "questions": [
+      "köpeğin kemirdiği, iskeletteki sert parça",
+      "kemik erimesi",
+      "ortopedi kemik sağlığı",
+      "skeleton bone"
+    ]
+  },
+  {
+    "icon": "ear",
+    "questions": [
+      "sesleri duyduğumuz organ",
+      "kulk duyma",
+      "işitme cihazı merkezi",
+      "hearing organ"
+    ]
+  },
+  {
+    "icon": "lab-test",
+    "questions": [
+      "kan verip baktırdığımız tüplü inceleme",
+      "tahlil sonucu",
+      "laboratuvar test hizmetleri",
+      "test tubes analysis"
+    ],
+    "accept": {
+      "3": ["lab-test", "microscope", "experiment"],
+      "4": ["lab-test", "experiment"]
+    }
+  },
+  {
+    "icon": "blood-pressure",
+    "questions": [
+      "koluma sarıp şişen ölçme aleti",
+      "tansiyon olc",
+      "eczanede tansiyon ölçümü",
+      "bp monitor cuff"
+    ]
+  },
+  {
+    "icon": "blood",
+    "questions": [
+      "parmağı kesince akan kırmızı damla",
+      "kan bagisi",
+      "kan merkezi bağış günü",
+      "blood drop donation"
+    ]
+  },
+  {
+    "icon": "fax",
+    "questions": [
+      "telefon hattından kağıt gönderen makine",
+      "fax no",
+      "iletişim faks numaramız",
+      "facsimile machine"
+    ]
+  },
+  {
+    "icon": "handshake",
+    "questions": [
+      "iki kişi söz kesince tokalaşır",
+      "el sikisma",
+      "anlaşmalı kurumlar iş birliği",
+      "deal shaking hands"
+    ]
+  },
+  {
+    "icon": "name-badge",
+    "questions": [
+      "göğse takılan isim yazılı kart",
+      "isim kartligi",
+      "personel kimlik kartı baskısı",
+      "ID tag lanyard"
+    ],
+    "accept": {
+      "3": ["name-badge", "id-card"]
+    }
+  },
+  {
+    "icon": "overlap",
+    "questions": [
+      "iç içe geçen iki daire",
+      "kesisim",
+      "ortak yönlerimiz kesişim kümesi",
+      "venn diagram intersection"
+    ]
+  },
+  {
+    "icon": "meeting",
+    "questions": [
+      "insanların masa başında toplanıp konuşması",
+      "toplnti",
+      "toplantı odası kiralama",
+      "team conference around table"
+    ]
+  },
+  {
+    "icon": "running",
+    "questions": [
+      "hızlı hızlı koşan adam",
+      "kosan adam",
+      "koşu kulübü antrenmanı",
+      "person jogging"
+    ]
+  },
+  {
+    "icon": "moped",
+    "questions": [
+      "küçük motorlu, ayakları önde iki teker",
+      "motosiklet kurye scooter",
+      "mopet satış ve servis",
+      "motorbike vespa style"
+    ],
+    "accept": {
+      "2": ["moped", "motorcycle"]
+    }
+  },
+  {
+    "icon": "shipping-container",
+    "questions": [
+      "gemiye yüklenen büyük demir sandık",
+      "konteynr",
+      "yük konteyneri kiralama",
+      "shipping container"
+    ]
+  },
+  {
+    "icon": "forklift",
+    "questions": [
+      "depoda yük kaldıran çatallı araç",
+      "forklif",
+      "istif makinesi kiralama",
+      "lift truck"
+    ]
+  },
+  {
+    "icon": "barcode",
+    "questions": [
+      "kasada okutulan çizgili siyah şerit",
+      "barkod okut",
+      "ürün etiketi barkod basımı",
+      "scan product lines code"
+    ],
+    "accept": {
+      "2": ["barcode", "scan-code"],
+      "4": ["barcode", "scan-code"]
+    }
+  },
+  {
+    "icon": "doorstep-delivery",
+    "questions": [
+      "paketin evimin kapısına bırakılması",
+      "kapida teslimat",
+      "adrese kapıya kadar servis",
+      "parcel to your door"
+    ]
+  },
+  {
+    "icon": "parcel-locker",
+    "questions": [
+      "kargonun bırakıldığı şifreli gözlü dolap",
+      "kargomat",
+      "paket teslim noktası dolabı",
+      "self pickup lockers"
+    ]
+  },
+  {
+    "icon": "fragile",
+    "questions": [
+      "camdır dikkat et, kırılmasın işareti",
+      "kirilir dikkat",
+      "hassas ürün koli uyarısı",
+      "handle with care glass"
+    ]
+  },
+  {
+    "icon": "rubber-stamp",
+    "questions": [
+      "resmi kağıda basılan mühür aleti",
+      "kase muhur",
+      "kaşe damga yapımı",
+      "rubber stamp"
+    ]
+  },
+  {
+    "icon": "pallet",
+    "questions": [
+      "yüklerin altına konan tahta ızgara",
+      "euro palet",
+      "ahşap palet alım satım",
+      "wooden shipping skid"
+    ]
+  },
+  {
+    "icon": "3d-view",
+    "questions": [
+      "cismi her yanından döndürüp görmek",
+      "3d gorunum",
+      "360 derece ürün görüntüleme",
+      "view in three dimensions"
+    ],
+    "accept": {
+      "1": ["3d-view", "360-view"],
+      "2": ["3d-view", "360-view"],
+      "3": ["3d-view", "360-view"]
+    }
+  },
+  {
+    "icon": "tablet",
+    "questions": [
+      "parmakla dokunulan telefondan büyük ekran",
+      "tablt",
+      "tablet ekran tamiri",
+      "ipad like device"
+    ]
+  },
+  {
+    "icon": "screen-size",
+    "questions": [
+      "televizyon kaç inç, köşeden ölçü",
+      "kac inc",
+      "ekran ölçüsüne göre modeller",
+      "diagonal inches display"
+    ]
+  },
+  {
+    "icon": "charging-cable",
+    "questions": [
+      "telefonu prize bağlayıp doldurduğumuz kordon",
+      "sarj kablosu",
+      "telefon aksesuar kablo çeşitleri",
+      "charger cord"
+    ]
+  },
+  {
+    "icon": "usb-drive",
+    "questions": [
+      "bilgisayara takılan küçük dosya çubuğu",
+      "flas bellek",
+      "promosyon flash bellek baskı",
+      "thumb drive"
+    ]
+  },
+  {
+    "icon": "memory-card",
+    "questions": [
+      "fotoğraf makinesine takılan küçücük kart",
+      "sd kart",
+      "mikro sd kart satışı",
+      "SD card storage"
+    ]
+  },
+  {
+    "icon": "drone",
+    "questions": [
+      "havada uçan kameralı pervaneli alet",
+      "dron",
+      "havadan çekim hizmeti",
+      "quadcopter"
+    ]
+  },
+  {
+    "icon": "projector",
+    "questions": [
+      "duvara görüntü yansıtan cihaz",
+      "projektor yansitma",
+      "barkovizyon kiralama",
+      "beamer"
+    ]
+  },
+  {
+    "icon": "blender",
+    "questions": [
+      "sebze meyve parçalayıp karıştıran sürahili alet",
+      "smoothie makinesi",
+      "mutfak robotu blender servisi",
+      "fruit mixer jar"
+    ]
+  },
+  {
+    "icon": "speaker",
+    "questions": [
+      "müziği yüksek sesle veren kutu",
+      "hoparlor bluetooth",
+      "ses sistemi kolon satışı",
+      "loudspeaker"
+    ]
+  },
+  {
+    "icon": "coffee-machine",
+    "questions": [
+      "düğmeye basınca kahve yapan alet",
+      "kahve mak",
+      "espresso makinesi servisi",
+      "espresso maker"
+    ]
+  },
+  {
+    "icon": "energy-rating",
+    "questions": [
+      "buzdolabındaki renkli A B C etiketi",
+      "enerji sinifi",
+      "elektrik tasarruf sınıfı etiketi",
+      "energy efficiency label"
+    ]
+  },
+  {
+    "icon": "jersey",
+    "questions": [
+      "futbolcuların giydiği numaralı tişört",
+      "forma",
+      "takım forması baskı",
+      "team sports shirt"
+    ]
+  },
+  {
+    "icon": "stadium",
+    "questions": ["maç oynanan tribünlü büyük yer", "stad", "halı saha ve tribün", "sports arena"]
+  },
+  {
+    "icon": "whistle",
+    "questions": [
+      "hakemin öttürdüğü küçük şey",
+      "duduk",
+      "hakem antrenör malzemeleri",
+      "referee blow"
+    ]
+  },
+  {
+    "icon": "volleyball",
+    "questions": [
+      "file üstünden elle vurulan top",
+      "voleybl",
+      "voleybol okulu kayıt",
+      "volley ball"
+    ]
+  },
+  {
+    "icon": "tennis",
+    "questions": [
+      "raketle sarı topa vurma oyunu",
+      "tenis raketi",
+      "kort kiralama tenis dersi",
+      "racket sport yellow ball"
+    ],
+    "accept": {
+      "1": ["tennis", "tennis-ball"],
+      "4": ["tennis", "tennis-ball"]
+    }
+  },
+  {
+    "icon": "seat-selection",
+    "questions": [
+      "sinemada nereye oturacağımı işaretlemek",
+      "koltuk sec",
+      "bilet alırken yer seçimi",
+      "pick your seat"
+    ]
+  },
+  {
+    "icon": "fireworks",
+    "questions": [
+      "bayramda gökte patlayan renkli ışıklar",
+      "havai fisek",
+      "düğün fişek gösterisi",
+      "fireworks display"
+    ]
+  },
+  {
+    "icon": "chocolate",
+    "questions": [
+      "kare kare kırılan tatlı kahverengi",
+      "cikolta",
+      "el yapımı çikolatacı",
+      "chocolate bar"
+    ]
+  },
+  {
+    "icon": "coffee-bean",
+    "questions": [
+      "ortasında çizgi olan kavrulmuş tane",
+      "kahve cekirdek",
+      "taze kavrum çekirdek satışı",
+      "roasted coffee beans"
+    ]
+  },
+  {
+    "icon": "tomato",
+    "questions": [
+      "salataya doğranan kırmızı yuvarlak sebze",
+      "domats",
+      "manav salçalık domates",
+      "fresh tomato"
+    ]
+  },
+  {
+    "icon": "canned-food",
+    "questions": [
+      "teneke kutuda saklanan hazır yiyecek",
+      "konserve kutu",
+      "kavanoz teneke gıda üretimi",
+      "tin can food"
+    ],
+    "accept": {
+      "3": ["canned-food", "jar"]
+    }
+  },
+  {
+    "icon": "hazelnut",
+    "questions": [
+      "Karadeniz'de toplanan sert kabuklu yemiş",
+      "findik",
+      "fındık kırma ve kuruyemiş",
+      "hazel nut"
+    ]
+  },
+  {
+    "icon": "chili",
+    "questions": [
+      "ağzı yakan ince kırmızı sebze",
+      "aci biber",
+      "acılı isot ve pul biber",
+      "hot pepper spicy"
+    ]
+  },
+  {
+    "icon": "takeout",
+    "questions": [
+      "lokantadan yemeği sarıp eve götürmek",
+      "paket yemek",
+      "gel al paket siparişi",
+      "food to go"
+    ]
+  },
+  {
+    "icon": "olive",
+    "questions": [
+      "kahvaltıda yenen çekirdekli siyah yeşil tane",
+      "zeytn",
+      "zeytinyağı ve sofralık zeytin",
+      "olives on branch"
+    ]
+  },
+  {
+    "icon": "spoon",
+    "questions": [
+      "çorba içerken ağzımıza götürdüğümüz alet",
+      "kasik",
+      "çatal kaşık takımı satışı",
+      "soup spoon"
+    ]
+  },
+  {
+    "icon": "find-shoes",
+    "questions": [
+      "ayakkabıyı büyüteçle yakından bakmak",
+      "ayakkabi incele",
+      "ürünü yakından inceleyin, ayakkabı",
+      "zoom in on sneaker"
+    ]
+  },
+  {
+    "icon": "store-hours",
+    "questions": [
+      "dükkan kaçta açılıp kaçta kapanıyor",
+      "kacta aciksiniz",
+      "çalışma saatlerimiz",
+      "opening hours"
+    ],
+    "accept": {
+      "3": ["store-hours", "clock"],
+      "4": ["store-hours", "clock"]
+    }
+  }
+]

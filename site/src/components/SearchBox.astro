@@ -1,0 +1,15 @@
+---
+import { address, languageOf, texts } from '../i18n.js';
+import Icon from './Icon.astro';
+
+const language = languageOf(Astro.url.pathname);
+const text = texts[language];
+---
+
+<form class="top-search" action={address('/icons/', language)} role="search">
+  <Icon name="search" size={20} />
+  <input name="q" type="search" aria-label={text.search} placeholder={text.search} autocomplete="off" />
+</form>
+<script>
+  import '../docs.js';
+</script>

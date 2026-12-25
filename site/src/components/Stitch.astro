@@ -1,0 +1,124 @@
+---
+// A shop page that wears the chosen brand. Left of the thread the icons are drawn for it, right of the
+// thread they are the ones that everybody has. The brands, the address and the four settings are around
+// it, so whatever a visitor changes shows on a page that looks like theirs.
+import '../styles/stitch.css';
+import { texts } from '../i18n.js';
+import { FIRST_SECTOR, drawBrandOptions, forServer, presetBrand } from '../look.js';
+import { shopFor, drawShop } from '../shop.js';
+import Icon from './Icon.astro';
+
+const { language } = Astro.props;
+const text = texts[language];
+const brand = presetBrand(FIRST_SECTOR);
+const shop = shopFor({ brand, example: 'terzicon', overrides: {} }, language);
+---
+
+<section class="stitch" aria-labelledby="own-brand">
+  <h2 id="own-brand" data-headline>{text.stitchTitle}</h2>
+  <p class="stitch-lead">{text.stitchLead}</p>
+
+  <div class="stitch-choice">
+    <form id="form" class="measuring" novalidate>
+      <label for="address">{text.siteAddress}</label>
+      <div class="row">
+        <input
+          id="address"
+          name="address"
+          type="text"
+          inputmode="url"
+          autocomplete="url"
+          autocapitalize="none"
+          spellcheck="false"
+          placeholder={text.exampleSite}
+          aria-describedby="status"
+        />
+        <button id="measure" type="submit">{text.measure}</button>
+      </div>
+      <p id="status" role="status">{text.whatItDoes}</p>
+    </form>
+    <fieldset>
+      <legend>
+        <span class="or-brand">{text.orTryBrand}</span><span class="just-brand">{text.tryBrand}</span>
+      </legend>
+      <div id="brands" set:html={forServer(drawBrandOptions(language))} />
+      <noscript><p class="no-script">{text.needsScript}</p></noscript>
+    </fieldset>
+  </div>
+
+  <div class="stitch-stage" id="shop-stage">
+    <div id="shop" aria-hidden="true" set:html={forServer(drawShop(shop, brand, language))} />
+    <div
+      class="thread"
+      id="thread"
+      role="slider"
+      tabindex="0"
+      aria-label={text.threadLabel}
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+      hidden
+    >
+      <b class="thread-yours"></b><b class="thread-theirs">{text.everyones}</b>
+      <span class="thread-handle"><Icon name="arrow-left" width={20} /><Icon name="arrow-right" width={20} /></span>
+    </div>
+  </div>
+
+  <div class="settings" role="group" aria-labelledby="settings-title">
+    <h3 id="settings-title" class="visually-hidden">{text.settings}</h3>
+    <div class="fields" data-typeset="no">
+      <label for="ink">
+        <span>{text.line}</span>
+        <output id="ink-value" for="ink">{brand.ink}</output>
+        <input id="ink" type="color" value={brand.ink} aria-describedby="ink-reason" />
+        <small id="ink-reason"></small>
+      </label>
+      <label for="accent" id="color-accent">
+        <span>{text.accent}</span>
+        <output id="accent-value" for="accent">{brand.accent}</output>
+        <span class="swatch">
+          <input id="accent" type="color" value={brand.accent} aria-describedby="accent-reason" />
+          <Icon name="plus" width={18} />
+        </span>
+        <small id="accent-reason"></small>
+      </label>
+      <label for="corner">
+        <span>{text.corner}</span>
+        <output id="corner-value" for="corner">{brand.radius}</output>
+        <input
+          id="corner"
+          type="range"
+          min="0"
+          max="3.6"
+          step="0.1"
+          value={brand.radius}
+          aria-describedby="corner-reason"
+        />
+        <small id="corner-reason"></small>
+      </label>
+      <label for="weight">
+        <span>{text.weight}</span>
+        <output id="weight-value" for="weight">{brand.weight}</output>
+        <input
+          id="weight"
+          type="range"
+          min="1.2"
+          max="2.9"
+          step="0.05"
+          value={brand.weight}
+          aria-describedby="weight-reason"
+        />
+        <small id="weight-reason"></small>
+      </label>
+    </div>
+    <p class="settings-actions">
+      <button id="copy-link" type="button" class="quiet" aria-describedby="share-note" data-copied={text.linkCopied}>
+        <Icon name="link" width={20} /> <span data-label>{text.shareLook}</span>
+      </button>
+      <small id="share-note">{text.shareNote}</small>
+      <button id="reset" type="button" class="quiet" disabled>
+        <Icon name="undo" width={20} /> {text.reset}
+      </button>
+    </p>
+  </div>
+</section>
