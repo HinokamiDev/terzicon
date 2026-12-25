@@ -63,8 +63,10 @@ async function openPage() {
   const socket = new WebSocket(webSocketDebuggerUrl);
   await new Promise((resolve) => (socket.onopen = resolve));
   const waiting = new Map();
+  let onLoad;
   socket.onmessage = ({ data }) => {
-    const { id, result } = JSON.parse(data);
+    const { id, result, method } = JSON.parse(data);
+    if (method === 'Page.loadEventFired') onLoad?.();
     waiting.get(id)?.(result);
   };
   let last = 0;
@@ -73,6 +75,15 @@ async function openPage() {
       waiting.set(++last, resolve);
       socket.send(JSON.stringify({ id: last, method, params }));
     });
+  await send('Page.enable');
+  /** A slow machine needs longer than any fixed time, so this waits for the page itself. */
+  const goto = async (url) => {
+    const loaded = new Promise((resolve) => (onLoad = resolve));
+    await send('Page.navigate', { url });
+    const isLoaded = await Promise.race([loaded.then(() => true), wait(30000)]);
+    if (!isLoaded) throw new Error(`${url} did not load in 30 seconds`);
+    await wait(300);
+  };
   const close = async () => {
     const closed = new Promise((resolve) => child.once('exit', resolve));
     send('Browser.close');
@@ -80,11 +91,11 @@ async function openPage() {
     socket.close();
     fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   };
-  return { send, close };
+  return { send, goto, close };
 }
 
 const { site, stop } = await serveSite();
-const { send, close } = await openPage();
+const { send, goto, close } = await openPage();
 const problems = [];
 let count = 0;
 for (const theme of ['light', 'dark']) {
@@ -94,12 +105,12 @@ for (const theme of ['light', 'dark']) {
   ];
   await send('Emulation.setEmulatedMedia', { features });
   for (const address of PAGES) {
-    await send('Page.navigate', { url: site + address });
-    await wait(900);
-    const { result } = await send('Runtime.evaluate', {
+    await goto(site + address);
+    const { result, exceptionDetails } = await send('Runtime.evaluate', {
       expression: `(${findProblems})()`,
       returnByValue: true,
     });
+    if (exceptionDetails) throw new Error(`${address}: ${exceptionDetails.exception.description}`);
     problems.push(...result.value.map((text) => `${address} ${theme}: ${text}`));
     count++;
   }
