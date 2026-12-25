@@ -12,7 +12,7 @@ export const project = {
   /** Address of the GitHub repository, such as https://github.com/owner/name */
   repository: env.REPOSITORY_URL || pack.repository.url.replace(/^git\+|\.git$/g, ''),
   /** Address of this site, such as https://example.com */
-  site: env.SITE_URL || '',
+  site: env.SITE_URL || pack.homepage,
 };
 
 /** Links into the repository; empty when there is none yet. */

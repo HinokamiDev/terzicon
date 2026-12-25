@@ -284,6 +284,11 @@ body {
     width: min(56vw, 27svh);
     aspect-ratio: 1;
   }
+  /* Over the picture and not over the buttons, however large the text is. */
+  .map-sliders {
+    top: 45%;
+    bottom: auto;
+  }
   .map-readout,
   .map-buttons .map-own,
   .map-buttons #map-free {

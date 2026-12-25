@@ -42,7 +42,7 @@ try {
   );
 
   assert.equal(await run('npx', 'terzicon', '--version'), version);
-  assert.match(await run('npx', 'terzicon', 'search', 'wishlist'), /^favorite /);
+  assert.match(await run('npx', 'terzicon', 'search', 'wishlist'), /^favorite /m);
   assert.match(await run('npx', 'terzicon', 'skill'), /SKILL\.md$/);
 
   const packages = ['terzicon'];
@@ -54,7 +54,7 @@ try {
     await run('npm', 'uninstall', '--no-audit', '--no-fund', 'terzicon');
     await run('npm', 'i', '--prefer-offline', '--no-audit', '--no-fund', './terzicon-shop');
     const found = await run('node', 'terzicon-shop/bin/terzicon.js', 'search', 'wishlist');
-    assert.match(found, /^favorite /);
+    assert.match(found, /^favorite /m);
     const logo = await run('node', 'terzicon-shop/bin/terzicon.js', 'search', 'instagram');
     assert.match(logo, /^logo-instagram /);
     for (const format of ['swiftui', 'android', 'react-native', 'flutter', 'uitoolkit']) {

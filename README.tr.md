@@ -2,7 +2,9 @@
 
 **Markana göre dikilmiş ikonlar.** Sitenin adresini ver, onun rengini, köşesini ve çizgi kalınlığını taşıyan ikonları SVG, React, Vue ve Svelte olarak al. Sette 1.000 kadar ikon var. Sana sektörünün birkaç yüz ikonu gelir, `--sektor hepsi` yazarsan tamamı.
 
-Fikri beğendiysen bir yıldız bırak, başkalarının da bulmasını kolaylaştırır. [English](README.md)
+**[Canlı gör](https://terzicon.designedbyburak.com/tr/)** · [Bütün ikonlar](https://terzicon.designedbyburak.com/tr/icons/) · [Belgeler](https://terzicon.designedbyburak.com/tr/docs/install/) · [English](README.md)
+
+Fikri beğendiysen bir yıldız bırak, başkalarının da bulmasını kolaylaştırır.
 
 ![Aynı on ikonun dört uydurma marka için çizilmiş hâli](.github/brands.svg)
 

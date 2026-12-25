@@ -89,7 +89,7 @@ npx terzicon get camera --state two-tone --accent "#B11F24"
 
 ## As files
 
-On the website, choose _Select icons_ in the [icon list](/icons/) and download them together. In a project the command does the same. It is the command of your own set, so the icons come in your brand:
+On the website, choose _Select icons_ in the [icon list](https://terzicon.designedbyburak.com/icons/) and download them together. In a project the command does the same. It is the command of your own set, so the icons come in your brand:
 
 ```sh
 node terzicon-example/bin/terzicon.js get cart return --out src/icons

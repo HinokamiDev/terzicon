@@ -2,7 +2,7 @@
 
 Names of icons and components never change. Everything else follows [semantic versioning](https://semver.org).
 
-## 0.1.0, not released yet
+## 0.1.0, 25 December 2026
 
 - About 1,000 icons with default, selected and badge states, drawn for 24, 20 and 16 pixels and for every font weight
 - Logos of about 150 companies and projects, in their official shape

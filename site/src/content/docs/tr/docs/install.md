@@ -52,6 +52,6 @@ import { Cart } from 'terzicon';
 
 ## Komut soru sorarsa
 
-Ölçüm bir yerde karar veremezse komut `Sor:` ile başlayan bir satır yazar. Örneğin logoda iki renk varsa ikincisinin kullanılıp kullanılmayacağını sorar. Cevabını [marka ayarına](/tr/docs/brand/) yazarsın.
+Ölçüm bir yerde karar veremezse komut `Sor:` ile başlayan bir satır yazar. Örneğin logoda iki renk varsa ikincisinin kullanılıp kullanılmayacağını sorar. Cevabını [marka ayarına](https://terzicon.designedbyburak.com/tr/docs/brand/) yazarsın.
 
-Bazı siteler robot kontrolü gösterir. Komut bu kontrolü aşmaz ve durur. O zaman [ayarı kendin verirsin](/tr/docs/brand/), komut siteyi ölçmeden kurar.
+Bazı siteler robot kontrolü gösterir. Komut bu kontrolü aşmaz ve durur. O zaman [ayarı kendin verirsin](https://terzicon.designedbyburak.com/tr/docs/brand/), komut siteyi ölçmeden kurar.

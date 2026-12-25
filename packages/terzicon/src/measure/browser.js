@@ -219,8 +219,14 @@ export async function openBrowser() {
   const child = spawn(file, [...FLAGS, `--user-data-dir=${profile}`, 'about:blank'], {
     stdio: ['ignore', 'ignore', 'pipe'],
   });
-  const removeProfile = () =>
-    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  const removeProfile = () => {
+    try {
+      fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+    } catch {
+      // Windows can hold a file for a while longer. An empty profile left among the temporary files is
+      // no reason to lose the measurement.
+    }
+  };
   const kill = () => child.kill();
   // A stopped process does not get an exit event, and the browser would stay open behind it.
   const stop = (signal) => {

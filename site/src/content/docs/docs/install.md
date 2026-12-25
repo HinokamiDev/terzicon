@@ -50,6 +50,6 @@ import { Cart } from 'terzicon';
 
 ## If the command asks a question
 
-A line starting with `Ask:` shows something the measurement could not decide. For example, if your logo has two colors, it asks whether to use the second one. You write the answer into the [brand settings](/docs/brand/).
+A line starting with `Ask:` shows something the measurement could not decide. For example, if your logo has two colors, it asks whether to use the second one. You write the answer into the [brand settings](https://terzicon.designedbyburak.com/docs/brand/).
 
-Some sites show a bot check. The command does not get past it and stops. In that case [give the settings yourself](/docs/brand/) and the set is built without measuring.
+Some sites show a bot check. The command does not get past it and stops. In that case [give the settings yourself](https://terzicon.designedbyburak.com/docs/brand/) and the set is built without measuring.

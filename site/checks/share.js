@@ -89,7 +89,7 @@ await checkSite(async (site, browser) => {
   await open('/');
   await click('#brand-harbor');
   await page.evaluate(changeSettings, LOOK);
-  await wait(200);
+  await waitFor(() => JSON.parse(localStorage.getItem('terzicon'))?.brand?.ink === '#0A5C36');
   const before = await state();
   await click('#copy-link');
   const lookLink = await waitFor(() => window.copied);

@@ -89,7 +89,7 @@ npx terzicon al kamera --hal iki-renk --vurgu "#B11F24"
 
 ## Dosya olarak
 
-Sitede [ikon listesinde](/tr/icons/) _İkon seç_ deyip hepsini birlikte indirebilirsin. Projende aynı işi komut yapar. Komut kendi setinin içindedir, ikonlar markana göre gelir:
+Sitede [ikon listesinde](https://terzicon.designedbyburak.com/tr/icons/) _İkon seç_ deyip hepsini birlikte indirebilirsin. Projende aynı işi komut yapar. Komut kendi setinin içindedir, ikonlar markana göre gelir:
 
 ```sh
 node terzicon-ornek/bin/terzicon.js al sepet iade --yer src/icons

@@ -23,9 +23,9 @@ Karşılığı olmayanı olduğu gibi bırak ve bana söyle.
 
 ## Araçların okuyacağı adresler
 
-- [`/llms.txt`](/llms.txt): belgelerin kısa dizini
-- [`/llms-full.txt`](/llms-full.txt): bütün belgeler tek dosyada
-- [`/icons.json`](/icons.json): bütün ikonların adı, anlamı ve hâlleri
+- [`/llms.txt`](https://terzicon.designedbyburak.com/llms.txt): belgelerin kısa dizini
+- [`/llms-full.txt`](https://terzicon.designedbyburak.com/llms-full.txt): bütün belgeler tek dosyada
+- [`/icons.json`](https://terzicon.designedbyburak.com/icons.json): bütün ikonların adı, anlamı ve hâlleri
 
 `ara`, `liste`, `al` ve `uyarla` komutları `--json` ile programların okuyacağı çıktı verir.
 

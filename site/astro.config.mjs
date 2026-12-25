@@ -100,6 +100,14 @@ export default defineConfig({
         ? { editLink: { baseUrl: `${project.repository}/edit/main/site/` } }
         : {}),
       markdown: { headingLinks: false },
+      head: project.site
+        ? [
+            {
+              tag: 'meta',
+              attrs: { property: 'og:image', content: `${project.site}/share.png` },
+            },
+          ]
+        : [],
       components: {
         ThemeProvider: './src/components/BrandStyle.astro',
         ThemeSelect: './src/components/BrandLink.astro',

@@ -23,9 +23,9 @@ Leave the ones without a match as they are and tell me.
 
 ## Addresses for tools to read
 
-- [`/llms.txt`](/llms.txt): a short index of the docs
-- [`/llms-full.txt`](/llms-full.txt): all docs in one file
-- [`/icons.json`](/icons.json): names, meanings and states of every icon
+- [`/llms.txt`](https://terzicon.designedbyburak.com/llms.txt): a short index of the docs
+- [`/llms-full.txt`](https://terzicon.designedbyburak.com/llms-full.txt): all docs in one file
+- [`/icons.json`](https://terzicon.designedbyburak.com/icons.json): names, meanings and states of every icon
 
 The commands `search`, `list`, `get` and `adapt` print JSON with `--json`.
 

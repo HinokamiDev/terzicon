@@ -2,7 +2,9 @@
 
 **Icons tailored to your brand.** Give the address of your site and get icons that share its color, corners and line weight, as SVG and as React, Vue and Svelte components. There are about 1,000; you get the few hundred that belong to your sector, or all of them with `--sector all`.
 
-If you like the idea, a star helps other people find it. [Türkçe](README.tr.md)
+**[See it move](https://terzicon.designedbyburak.com)** · [All icons](https://terzicon.designedbyburak.com/icons/) · [Documentation](https://terzicon.designedbyburak.com/docs/install/) · [Türkçe](README.tr.md)
+
+If you like the idea, a star helps other people find it.
 
 ![The same ten icons drawn for four made-up brands](.github/brands.svg)
 
