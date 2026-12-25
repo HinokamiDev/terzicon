@@ -10,7 +10,7 @@ Komut siteni bilgisayarındaki Chrome ile açar, ölçer ve seti projene kurar. 
 - Node 22 ya da üstü
 - Chrome, Edge ya da Chromium
 
-Komut macOS'ta denendi. Windows ve Linux'ta henüz denenmedi.
+Testler macOS, Windows ve Linux'ta çalışıyor.
 
 ## Seti kur
 

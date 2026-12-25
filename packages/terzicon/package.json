@@ -1,6 +1,6 @@
 {
   "name": "terzicon",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Icons tailored to your brand: measures your site, matches your typeface, corners and colors, and writes SVG, React, Vue and Svelte.",
   "keywords": [
     "icons",

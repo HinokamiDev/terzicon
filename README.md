@@ -70,7 +70,7 @@ Measure your own site, or one whose owner asked you to. The look of somebody els
 | Iconify                                                  | Every set has an `iconify.json`; not tried in the Iconify tools yet |
 | Jetpack Compose                                          | Not yet                                                             |
 
-Needs Node 22 or later. Measuring a site also needs Chrome, Edge or Chromium. So far everything was tested on macOS only.
+Needs Node 22 or later. Measuring a site also needs Chrome, Edge or Chromium. The tests run on macOS, Windows and Linux.
 
 ## Documentation
 

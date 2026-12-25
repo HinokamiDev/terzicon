@@ -11,6 +11,9 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { brands } from '../../../tools/brands.js';
 import { loadCatalog } from '../../../tools/catalog.js';
+import { runGet } from '../src/cli/get.js';
+import { messages } from '../src/cli/messages.js';
+import { readSet } from '../src/cli/read-set.js';
 import { buildSet, seeThrough } from '../src/set/build-set.js';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
@@ -141,4 +144,28 @@ export const c = <Cart weight={600} />;
     encoding: 'utf8',
   });
   assert.equal(result.status, 0, result.stdout);
+});
+
+test('get --color changes the ink of a brand and leaves its accent', () => {
+  const out = path.join(folder, 'recolored');
+  const set = readSet(folder);
+  const quiet = { say: messages.en, language: 'en', print() {}, warn() {} };
+  const get = (name, options) =>
+    runGet({ ...quiet, set, names: [name], options: { color: '#00573F', out, ...options } });
+  const { i: ink, a: accent } = JSON.parse(read('icons.json')).colors;
+  const fills = (file) => new Set(read(`recolored/${file}`).match(/(?<=fill=")[^"]+/g));
+
+  get('cart');
+  get('cart', { size: '16' });
+  get('cart', { size: '48' });
+  for (const file of ['cart.svg', 'cart-16.svg', 'cart-48.svg']) {
+    assert.deepEqual(fills(file), new Set(['#00573F']), file);
+  }
+  get('cart', { text: '400', overwrite: true });
+  assert.deepEqual(fills('cart.svg'), new Set(['#00573F']));
+  get('account', { state: 'two-tone' });
+  assert.deepEqual(fills('account-two-tone.svg'), new Set(['#00573F', accent]));
+  get('favorite', { state: 'selected' });
+  assert.ok(!fills('favorite-selected.svg').has(ink));
+  assert.ok(fills('favorite-selected.svg').has(accent));
 });

@@ -10,7 +10,7 @@ The command opens your site in the Chrome on your computer, measures it and buil
 - Node 22 or later
 - Chrome, Edge or Chromium
 
-It has been tested on macOS. Windows and Linux have not been tested yet.
+The tests run on macOS, Windows and Linux.
 
 ## Build the set
 

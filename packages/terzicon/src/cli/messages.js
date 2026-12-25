@@ -25,7 +25,8 @@ ${
       --format swiftui|android|react-native|flutter|uitoolkit
                        a folder for your app, with every state and size
       --text 400       next to text: the font-weight of that text
-${canAdapt ? `      --color "#00573F"\n` : ''}  list                                 all icons
+      --color "#00573F"
+  list                                 all icons
 
   --json   machine-readable output     --lang en|tr     --version`,
     unknownCommand: (name, guess) =>
@@ -135,7 +136,8 @@ ${
       --bicim swiftui|android|react-native|flutter|uitoolkit
                        uygulaman için klasör, bütün hâller ve boylarla
       --yazi 400       yazının yanında: o yazının font-weight değeri
-${canAdapt ? `      --renk "#00573F"\n` : ''}  liste                                  bütün ikonlar
+      --renk "#00573F"
+  liste                                  bütün ikonlar
 
   --json   programların okuyacağı çıktı  --dil en|tr      --surum`,
     unknownCommand: (name, guess) =>

@@ -70,7 +70,7 @@ Kendi siteni ölç ya da sahibinin senden istediği siteyi. Başka bir markanın
 | Iconify                                                   | Her sette `iconify.json` var; Iconify araçlarında henüz denenmedi         |
 | Jetpack Compose                                           | Henüz yok                                                                 |
 
-Node 22 ya da üstü gerekir. Site ölçmek için Chrome, Edge ya da Chromium da gerekir. Şimdiye kadar yalnız macOS'ta denendi.
+Node 22 ya da üstü gerekir. Site ölçmek için Chrome, Edge ya da Chromium da gerekir. Testler macOS, Windows ve Linux'ta çalışıyor.
 
 ## Belgeler
 

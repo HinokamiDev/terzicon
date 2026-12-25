@@ -89,6 +89,16 @@ function readTwoTone(set, icon, { size, accent }) {
   return shapes && `${svgTag(size)}${shapes.join('')}</svg>\n`;
 }
 
+/** --color replaces the ink of the set, and the accent too in a brand of one color. */
+function withInk(set, color) {
+  const { i: ink } = set.colors;
+  const colors = Object.entries(set.colors).map(([role, value]) => [
+    role,
+    value === ink ? color : value,
+  ]);
+  return { ...set, colors: Object.fromEntries(colors), inkOnDisk: ink };
+}
+
 function readSvg(set, icon, { state, size, accent, fontWeights: [fontWeight] }) {
   if (state === 'two-tone') {
     const drawing = readTwoTone(set, icon, { size, accent });
@@ -102,10 +112,10 @@ function readSvg(set, icon, { state, size, accent, fontWeights: [fontWeight] }) 
     return `${svgTag(size)}${shapes.join('')}</svg>\n`;
   }
   if (!fontWeight) {
-    return fs.readFileSync(
-      path.join(set.folder, 'svg', `${fileName(icon.name, state, size)}.svg`),
-      'utf8',
-    );
+    const file = path.join(set.folder, 'svg', `${fileName(icon.name, state, size)}.svg`);
+    const svg = fs.readFileSync(file, 'utf8');
+    if (!set.inkOnDisk) return svg;
+    return svg.replaceAll(`fill="${set.inkOnDisk}"`, `fill="${set.colors.i}"`);
   }
   const [{ states }] = readExports(set.folder, 'text', [icon.component]);
   const shapes = states[state][fontWeight].map(
@@ -159,6 +169,7 @@ export function runGet({ set, names, options, language, say, print, warn }) {
   const wanted = readOptions({ set, options, language, say });
   const { size, format, state, fontWeights, color } = wanted;
   const [fontWeight] = fontWeights;
+  if (color) set = withInk(set, color);
   const icons = pickIcons({ set, names, language, say });
   if (state === 'two-tone') {
     const file = path.join(set.folder, 'two-tone.json');
@@ -189,7 +200,6 @@ export function runGet({ set, names, options, language, say, print, warn }) {
   const oneByOne = (icon) => {
     // A page can have a rule such as `svg { stroke: … }`; it must not make these shapes fatter.
     let svg = readSvg(set, icon, wanted).replaceAll('<path ', '<path stroke="none" ');
-    if (color) svg = svg.replaceAll('currentColor', color);
     if (format === 'unity') {
       svg = svg
         .replace('viewBox="0 0 24 24">', `viewBox="0 0 24 24">${UNITY_FRAME}`)
