@@ -29,6 +29,8 @@ function findProblems() {
   const problems = [];
   const isShown = (element) =>
     element.checkVisibility({ visibilityProperty: true }) &&
+    // The sliders of the map lie on top of it, and only while the keyboard is in them.
+    !element.closest('.map-sliders:not(:focus-within)') &&
     !element.closest('.visually-hidden,.sr-only,.skip,svg,script,.sidebar-pane,[inert]');
   const nameOf = (element) => element.textContent.trim().slice(0, 24) || element.id;
   const extra = document.documentElement.scrollWidth - innerWidth;
