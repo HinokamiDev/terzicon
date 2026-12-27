@@ -231,7 +231,7 @@ function readable(color, strong, background, wanted) {
   return strong;
 }
 
-const WHITE = '#ffffff';
+export const WHITE = '#ffffff';
 const BLACK = '#000000';
 const strongestOn = (background) =>
   contrast(WHITE, background) > contrast(BLACK, background) ? WHITE : BLACK;
@@ -354,8 +354,13 @@ export function drawStitched(brand, name, { width, state }, share) {
   return drawExactly(look, name, { state: isPlain ? 'default' : state, width });
 }
 
-export const favicon = (brand) =>
-  `data:image/svg+xml,${encodeURIComponent(drawIcon(brand, 'store', { state: 'selected', width: 32 }))}`;
+/** The shop of the tab, without the empty edge that an icon has: a tab has little room. */
+export const tabIcon = (brand) =>
+  drawIcon(brand, 'store', { state: 'selected', width: 32 }).replace(
+    'viewBox="0 0 24 24"',
+    'viewBox="1 1 22 22"',
+  );
+export const favicon = (brand) => `data:image/svg+xml,${encodeURIComponent(tabIcon(brand))}`;
 
 export function describeSet(names, language) {
   const own = names.filter(([, isOwn]) => isOwn).length;

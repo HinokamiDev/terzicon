@@ -8,7 +8,6 @@ import {
   describeSet,
   drawOnWall,
   drawSectorOptions,
-  favicon,
   forServer,
   iconsForSector,
   presetBrand,
@@ -64,7 +63,9 @@ const about = {
     <meta name="description" content={text.description} />
     <meta name="theme-color" content="#ffffff" />
     <link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="icon" id="favicon" href={favicon(brand)} />
+    <link rel="icon" id="favicon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="canonical" href={new URL(home, Astro.site)} />
     <link rel="alternate" hreflang="en" href={new URL('/', Astro.site)} />
     <link rel="alternate" hreflang="tr" href={new URL('/tr/', Astro.site)} />

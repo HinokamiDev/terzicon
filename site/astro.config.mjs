@@ -100,14 +100,18 @@ export default defineConfig({
         ? { editLink: { baseUrl: `${project.repository}/edit/main/site/` } }
         : {}),
       markdown: { headingLinks: false },
-      head: project.site
-        ? [
-            {
-              tag: 'meta',
-              attrs: { property: 'og:image', content: `${project.site}/share.png` },
-            },
-          ]
-        : [],
+      head: [
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/icon-180.png' } },
+        { tag: 'link', attrs: { rel: 'manifest', href: '/site.webmanifest' } },
+        ...(project.site
+          ? [
+              {
+                tag: 'meta',
+                attrs: { property: 'og:image', content: `${project.site}/share.png` },
+              },
+            ]
+          : []),
+      ],
       components: {
         ThemeProvider: './src/components/BrandStyle.astro',
         ThemeSelect: './src/components/BrandLink.astro',

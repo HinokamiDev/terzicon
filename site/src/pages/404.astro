@@ -7,7 +7,6 @@ import BrandStyle from '../components/BrandStyle.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ThemeButton from '../components/ThemeButton.astro';
 import { address, languages, texts } from '../i18n.js';
-import { FIRST_SECTOR, favicon, presetBrand } from '../look.js';
 import { project } from '../project.js';
 ---
 
@@ -20,7 +19,9 @@ import { project } from '../project.js';
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href={favicon(presetBrand(FIRST_SECTOR))} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <BrandStyle />
   </head>
   <body>
