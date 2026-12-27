@@ -11,7 +11,7 @@ The color of the text in the header. If the header is dark, the icons become lig
 
 ## Accent
 
-The color found in both the logo and the site. Selected icons and badges use it.
+The color found in both the logo and the site. Selected icons and badges use it. If it is too pale for your page, such as yellow on white, the icons get its closest tone that can be seen, and the command says so.
 
 ## Corners
 

@@ -11,7 +11,7 @@ Komut siteni açar ve dört şeye bakar.
 
 ## Vurgu
 
-Hem logoda hem sitede geçen renk. Seçili ikon ve rozet bununla boyanır.
+Hem logoda hem sitede geçen renk. Seçili ikon ve rozet bununla boyanır. Sayfan için fazla açıksa, örneğin beyaz üstünde sarıysa, ikonlar ona en yakın görünen tonu alır ve komut bunu söyler.
 
 ## Köşe
 

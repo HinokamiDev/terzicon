@@ -2,7 +2,7 @@
 
 Names of icons and components never change. Everything else follows [semantic versioning](https://semver.org).
 
-## Not released yet
+## 0.1.2, 27 December 2026
 
 - An accent too pale for its page, such as yellow on white, becomes its closest tone that can be seen. The measured color stays in `brand.json` as `color`
 
