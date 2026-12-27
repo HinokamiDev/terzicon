@@ -66,7 +66,9 @@ function workspace(t) {
   };
 }
 
-const options = { skip, concurrency: true };
+// Every test opens browsers. A small Windows runner chokes on a dozen at once: one of them then does
+// not measure in time, and the test after it finds an empty folder.
+const options = { skip, concurrency: IS_WINDOWS ? 3 : true };
 
 test('adapt', options, async (t) => {
   await Promise.all([
@@ -115,7 +117,8 @@ test('adapt', options, async (t) => {
 
     t.test('does not mix two sites in one folder', async (t) => {
       const { adapt, brand } = workspace(t);
-      await adapt(`http://${host}/`, '--accent', '#ff0000');
+      const first = await adapt(`http://${host}/`, '--accent', '#ff0000');
+      assert.equal(first.code, 0, first.error);
       const { code, error } = await adapt(`http://${host}/other/`);
       assert.equal(code, 1);
       assert.match(error, /--name/);
