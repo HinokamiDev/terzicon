@@ -2,6 +2,7 @@
 // comes with its reason, so that people can check it and change it.
 import { textMetrics } from '../../../draw/brand.js';
 import { contrast, hueDistance, luminance, toHex, vividness } from './color.js';
+import { visibleOn } from './nearest-tone.js';
 
 const byCount = (counts) =>
   Object.entries(counts || {})
@@ -237,6 +238,12 @@ export function chooseSettings(measured) {
 
   const { accent, source, secondary, doubt } = chooseAccent(measured, logo);
   if (accent) reasons.push({ id: 'accent', color: accent, from: source });
+  // A yellow heart on white is no heart. The color of the brand stays on record as `color`.
+  const paper = background || '#FFFFFF';
+  const shown = accent && visibleOn(accent, paper);
+  if (accent && shown !== accent) {
+    reasons.push({ id: 'accent-tone', color: shown, of: accent, ratio: contrast(accent, paper) });
+  }
   if (doubt) questions.push({ id: 'accent', color: doubt });
   if (secondary) questions.push({ id: 'secondary', color: secondary });
 
@@ -255,7 +262,8 @@ export function chooseSettings(measured) {
 
   const brand = {
     ink,
-    accent,
+    accent: shown,
+    color: shown === accent ? undefined : accent,
     secondary,
     background,
     radius: corners.radius,

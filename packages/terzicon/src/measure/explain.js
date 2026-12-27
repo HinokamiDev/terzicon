@@ -17,6 +17,12 @@ const reasons = {
     tr: ({ color, from }) =>
       `vurgu ${color}: ${{ logo: 'logoda geçen renk', icon: 'sitenin simgesi', button: 'dolu düğmeler' }[from]}`,
   },
+  'accent-tone': {
+    en: ({ color, of, ratio }) =>
+      `icons use ${color}: ${of} reaches only ${ratio.toFixed(2)} on this page and an icon needs 3`,
+    tr: ({ color, of, ratio }) =>
+      `ikonlarda ${color}: ${of} bu sayfada ${ratio.toFixed(2).replace('.', ',')} veriyor, ikon için 3 gerek`,
+  },
   'round-logo': {
     en: ({ corners, round }) =>
       `round ends and corners: ${round} of ${corners} logo corners are round`,

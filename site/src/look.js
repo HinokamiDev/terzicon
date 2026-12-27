@@ -10,6 +10,7 @@ import {
 import { render } from '../../packages/draw/render.js';
 import { belongsTo, sectors } from '../../packages/terzicon/data/sectors.js';
 import { contrast } from '../../packages/terzicon/src/measure/color.js';
+import { visibleOn } from '../../packages/terzicon/src/measure/nearest-tone.js';
 import { exampleBrands } from './example-brands.js';
 import { commandParts, sectorName, texts } from './i18n.js';
 
@@ -268,8 +269,8 @@ function colorsIn(theme, brand) {
 }
 
 /**
- * CSS variables that dress the whole site in a brand. Icons get the exact colors. Words, buttons and
- * lines get the nearest color that is easy to read, whatever a person picks.
+ * CSS variables that dress the whole site in a brand. Icons get the exact colors, as
+ * long as they can be seen. Words, buttons and lines get the nearest color that is easy to read, whatever a person picks.
  */
 export function styleFor(brand, theme) {
   const { paper, ink: iconInk, accent } = colorsIn(theme, brand);
@@ -286,7 +287,7 @@ export function styleFor(brand, theme) {
     '--hairline': mix(paper, ink, 0.16),
     '--accent-text': readable(accent, strong, surface, 4.7),
     '--icon-ink': iconInk,
-    '--icon-accent': accent,
+    '--icon-accent': visibleOn(accent, paper),
     '--corner': `${(brand.radius * 4).toFixed(1)}px`,
     '--heading-weight': Math.round(500 + boldness * 300),
   };
