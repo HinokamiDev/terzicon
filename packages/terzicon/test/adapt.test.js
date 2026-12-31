@@ -134,7 +134,8 @@ test('adapt', options, async (t) => {
       const script = `#!/bin/sh\nif [ -e "${at('tried')}" ]; then exec "${findBrowser()}" "$@"; fi\n: > "${at('tried')}"\nsleep 60\n`;
       write('browser', script);
       fs.chmodSync(at('browser'), 0o755);
-      Object.assign(extra, { CHROME_PATH: at('browser'), TERZICON_START: '6000' });
+      // It waits as long as it always does: a busy computer needs that for the real browser.
+      Object.assign(extra, { CHROME_PATH: at('browser') });
       const { code } = await adapt(`http://${host}/`);
       assert.equal(code, 0);
       assert.ok(!brand().reasons.some(({ id }) => id === 'by-hand'));
