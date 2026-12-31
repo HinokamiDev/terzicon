@@ -1,9 +1,11 @@
 // The page of one icon. What the visitor sets here shows at once and is exactly what the button gives.
 import { copyText, labelOf } from './clipboard.js';
+import { codeSamples } from './code-samples.js';
 import { effectsOf } from './effects.js';
 import { exampleBrands } from './example-brands.js';
 import { titleOf } from '../../packages/draw/combine.js';
 import { componentName } from '../../packages/terzicon/src/set/component-name.js';
+import { commandFor } from './frameworks.js';
 import { formats } from './icon-code.js';
 import { texts } from './i18n.js';
 import {
@@ -325,10 +327,17 @@ async function writeCode() {
   return formats[chosen('format')].write({ svg, ink: look.ink, ...drawing() });
 }
 
+const nameSamples = codeSamples(
+  $('#samples'),
+  { name, component, label: plainLabel, states: $('#samples').dataset.states.split(' '), language },
+  (spelled) => commandFor(spelled, language),
+);
+
 let round = 0;
 function showCode() {
   const current = ++round;
   code = null;
+  nameSamples({ ...drawing(), label });
   const format = chosen('format');
   labelOf($('#take-copy')).textContent = text.copyFormat[format];
   $('#format-hint').textContent = text.formatHints[format];

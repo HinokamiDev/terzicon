@@ -1,7 +1,8 @@
 // The code samples of an icon page. A framework gets a tab only when it is in this list, and
 // checks/code.js runs its sample: no sample without a run, no framework here before its package works.
 //
-// `example` gets { name, component, label, states, language }. `nextToText` is optional.
+// `example` gets { name, component, label, states, language }, and `spelled` when the command wants
+// another name: "umbrella+lock" makes "umbrella-lock". `nextToText` is optional.
 
 /** The name that the docs use too, in the language of the page. */
 const packageFor = (language) => (language === 'tr' ? 'terzicon-ornek' : 'terzicon-example');
@@ -72,10 +73,10 @@ export const frameworks = [
     id: 'html',
     label: 'HTML',
     language: 'html',
-    example: ({ name, label, states, language }) => {
+    example: ({ name, spelled = name, label, states, language }) => {
       const icon = (attributes) => `<terzicon-icon name="${name}"${attributes}></terzicon-icon>`;
       return [
-        `<!-- terzicon ${language === 'tr' ? 'al' : 'get'} ${name} ${language === 'tr' ? '--bicim' : '--format'} element -->`,
+        `<!-- terzicon ${language === 'tr' ? 'al' : 'get'} ${spelled} ${language === 'tr' ? '--bicim' : '--format'} element -->`,
         '<script src="terzicon-icon.js" defer></script>',
         '',
         icon(''),
@@ -86,3 +87,7 @@ export const frameworks = [
     },
   },
 ];
+
+/** The command that gives one icon. */
+export const commandFor = (spelled, language) =>
+  `npx terzicon ${language === 'tr' ? 'al' : 'get'} ${spelled}`;

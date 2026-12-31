@@ -148,6 +148,35 @@ await checkSite(async (site, browser) => {
       }
     }
   }
+  // The samples under the icon follow the sign, on the page and in what their button copies.
+  for (const [address, sign, wanted] of [
+    ['/icons/umbrella/', 'lock', ['UmbrellaLock', 'umbrella+lock', 'umbrella-lock']],
+    ['/tr/icons/umbrella/', 'lock', ['UmbrellaLock', 'umbrella+lock', 'umbrella-lock']],
+    ['/tr/icons/umbrella/', '', ['Umbrella', 'umbrella']],
+    ['/icons/logo-react/', '', ['LogoReact', 'logo-react']],
+  ]) {
+    await open(address);
+    if (sign) {
+      await page.evaluate((s) => document.querySelector(`[name=sign][value=${s}]`).click(), sign);
+      await wait(300);
+    }
+    const samples = await page.evaluate(() =>
+      [...document.querySelectorAll('#samples .expressive-code')].map((block) => ({
+        shown: [...block.querySelectorAll('.ec-line')].map((line) =>
+          line.textContent.replaceAll('\n', ''),
+        ),
+        copied: block.querySelector('[data-code]').dataset.code.split('\u007f'),
+      })),
+    );
+    const all = samples.map(({ copied }) => copied.join('\n')).join('\n');
+    count += samples.length;
+    if (!samples.length || samples.some((it) => it.shown.join('\n') !== it.copied.join('\n')))
+      problems.push(`${address} ${sign}: a sample copies something else than it shows`);
+    for (const word of wanted)
+      if (!all.includes(word)) problems.push(`${address} ${sign}: no ${word} in the samples`);
+    if (sign && /<Umbrella |name="umbrella"|(get|al) umbrella( |$)/m.test(all))
+      problems.push(`${address} ${sign}: a sample still gives the plain icon`);
+  }
   const isShown = (selector) => document.querySelector(selector).checkVisibility();
   // A brand with one color: nothing offers a second one until the visitor adds it.
   await open('/?brand=example.com&sector=travel&ink=5D172E&accent=5D172E&corner=1&weight=1.96');
