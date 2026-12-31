@@ -27,6 +27,14 @@ node terzicon-<name>/bin/terzicon.js search "return, test drive, add to cart"
 Ask for everything in one search, separated by commas. Do not read the files one by one.
 If the answer is "none", "not drawn yet" or "closest", do not invent an icon: tell the user which one is missing.
 
+An icon and a sign make a new icon: `camera+off`, `folder+plus`, `card+lock`, `account+minus`. Signs: `off` (crossed out), `plus`, `minus`, `check`, `cross`, `lock`, `search`, `clock`, `alert`, `heart`, `pencil`, `arrow`, `down`, `swap`, `incoming`, `outgoing`, `truck`. Do not draw the sign yourself. Put them into the set and use them like the others:
+
+```
+npx terzicon adapt example.com --name <name> --add "umbrella+off, folder+minus"
+```
+
+`umbrella+off` becomes `<UmbrellaOff />` and `umbrella-off.svg`. If the command says that a sign does not suit an icon, use the one it names.
+
 ## 3. Use it
 
 React:

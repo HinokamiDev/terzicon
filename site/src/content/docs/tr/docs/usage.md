@@ -21,6 +21,26 @@ Her ikonun sonunda `Icon` olan ikinci bir adı da var. `Map` ya da `Image` gibi 
 import { MapIcon } from 'terzicon-ornek';
 ```
 
+## İşaretli ikon
+
+İkonu, artıyı ve işareti yaz: `umbrella+off`, `folder+plus`, `card+lock`. Setine bir kez ekle:
+
+```sh
+npx terzicon uyarla ornek.com --ekle "umbrella+off, folder+plus, card+lock"
+```
+
+```jsx
+import { UmbrellaOff, NewFolder, CardSecurity } from 'terzicon-ornek';
+```
+
+Öteki ikonların bütün hâlleri ve boyları bunlarda da var. Bazıları kendi adıyla zaten çizili, `NewFolder` gibi; komut bunu söyler.
+
+- `off` ikonun üstünü çizer.
+- `plus`, `minus`, `check`, `cross`, `lock`, `search`, `clock`, `alert`, `heart`, `pencil`, `arrow`, `down`, `swap`, `incoming`, `outgoing` ve `truck` köşede durur.
+- `folder+plus+inside` işareti klasörün içine koyar: bir tane daha değil, içine.
+
+Her işaret her ikona uymaz. Üstü çizilen saatin akrebi kaybolur; komut bunu kurmaz, yerine `clock+cross` önerir.
+
 ## Vue ve Svelte
 
 Bileşenler aynı, yalnız yolları farklı. Özellikleri React’tekiyle aynıdır.

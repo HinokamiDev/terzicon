@@ -1,12 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { readCombination } from '../search/combine.js';
 import { findIcon } from '../search/search.js';
 import { readExports } from '../set/read-exports.js';
 import { fileName, svgTag } from '../set/svg-file.js';
 import { UsageError, readState, spellOption, spellState } from './arguments.js';
 import { ONE_FILE } from './one-file.js';
 import { PLATFORMS, readDrawings } from './platforms.js';
-import { createFinder } from './search.js';
+import { createFinder, explainCombination } from './search.js';
 
 const FORMATS = ['svg', 'react', 'unity', ...Object.keys(ONE_FILE), ...Object.keys(PLATFORMS)];
 
@@ -15,12 +16,14 @@ const UNITY_FRAME = '<path fill="#000000" fill-opacity="0" d="M0 0L24 0L24 24L0 
 
 function pickIcons({ set, names, language, say }) {
   const { search, explainMissing } = createFinder(set, language, say);
-  const found = names.map((name) => [name, findIcon(set, name)]);
+  const find = (name) => findIcon(set, name) || readCombination(set, name)?.icon;
+  const found = names.map((name) => [name, find(name)]);
   const missing = found.filter(([, icon]) => !icon).map(([name]) => name);
   if (missing.length) {
     const lines = missing.map(
       (name) =>
         explainMissing(name) ||
+        explainCombination(set, readCombination(set, name), say) ||
         say.noIcon(
           name,
           search(name, 3).icons.map((icon) => icon.name),

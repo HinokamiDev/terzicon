@@ -36,6 +36,7 @@ No brand yet? `npm i terzicon` gives you the plain set with the same components.
 ## What is different
 
 - **Next to text, the icon matches the text.** There is a separate drawing for each font weight, as thick as the letters beside it.
+- **An icon and a sign make a new icon.** `camera+off`, `folder+plus`, `card+lock`: 17 signs, drawn for your brand in every state and size. Where a sign would ruin an icon it says so.
 - **Selected and badge states are drawn, not faked.** One component, `selected` and `badge` props.
 - **24, 20 and 16 pixels are separate drawings.** Small ones have heavier lines and fewer details.
 - **Two colors without coloring.** `--state two-tone` keeps the outline and gives the right small part your accent.

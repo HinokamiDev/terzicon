@@ -36,6 +36,7 @@ Markan yoksa `npm i terzicon` aynı bileşenlerle sade seti verir.
 ## Farkı ne
 
 - **Yazının yanındaki ikon yazıya uyar.** Her yazı kalınlığı için ayrı çizim vardır, yanındaki harfler kadar kalındır.
+- **Bir ikon ve bir işaret yeni bir ikon eder.** `camera+off`, `folder+plus`, `card+lock`: 17 işaret, markana göre, her hâl ve boyda. İşaret ikonu bozuyorsa bunu söyler.
 - **Seçili ve rozetli hâl gerçekten çizilir.** Tek bileşen, `selected` ve `badge` özellikleri.
 - **24, 20 ve 16 piksel ayrı çizimlerdir.** Küçük olanın çizgisi kalın, ayrıntısı azdır.
 - **Konuştuğun gibi ararsın.** `npx terzicon ara "kargom nerede"` sana `track-order` ikonunu verir. Türkçe ve İngilizce çalışır, SF Symbols ve Lucide adlarını da tanır.

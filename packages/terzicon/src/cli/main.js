@@ -42,7 +42,14 @@ export async function main(args, { folder, packageFile, skillFolder }) {
       runSkill({ ...context, skillFolder });
     } else {
       const set = readSet(path.resolve(folder));
-      ({ search: runSearch, get: runGet, list: runList })[command]({ ...context, set });
+      const isNew = canAdapt && command === 'get' && names.some((name) => /[+-]/.test(name));
+      const made = isNew && (await (await import('./combine-set.js')).combineSet(set, names));
+      try {
+        const run = { search: runSearch, get: runGet, list: runList }[command];
+        run({ ...context, set, ...(made ? { set: made.set, names: made.names } : {}) });
+      } finally {
+        if (made) made.done();
+      }
     }
     return 0;
   } catch (error) {

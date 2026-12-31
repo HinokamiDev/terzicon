@@ -2,6 +2,7 @@
 // someone uses them.
 import { sectors } from '../../packages/terzicon/data/sectors.js';
 import { normalize } from '../../packages/terzicon/src/search/language.js';
+import { guessCombination, readCombination } from '../../packages/terzicon/src/search/combine.js';
 import { createSearch } from '../../packages/terzicon/src/search/search.js';
 import { showAnswer } from './answer.js';
 import { sectorName, texts } from './i18n.js';
@@ -74,6 +75,17 @@ function searchBeginnings(icons, search, letters) {
   };
 }
 
+/** "umbrella off" and "umbrella+off": an icon with a sign, when the search has no sure answer. */
+function searchCombination(icons, search, query, result) {
+  if (!query) return null;
+  const set = { icons };
+  const made = readCombination(set, query) || guessCombination(set, search, query, result);
+  if (made?.icon) return made.icon;
+  if (!made?.suits) return null;
+  const { base, sign, title } = made;
+  return { name: base.name, title, label: title, sign };
+}
+
 /** Sections with the most icons of the chosen sector come first. */
 function orderSections(inside) {
   if (!sector || sector === LOGOS) return sections;
@@ -136,7 +148,10 @@ async function update({ keepAddress = true } = {}) {
   const picked = onlyChosen()
     ? { icons: icons.filter(({ name }) => chosenNames().has(name)) }
     : null;
-  const result = picked || (isList ? searchList(search, words.filter(Boolean)) : single());
+  let result = picked || (isList ? searchList(search, words.filter(Boolean)) : single());
+  const made = picked || isList ? null : searchCombination(everyIcon, search, query, result);
+  // That is the answer. The icons it is made of are close enough to stand below it.
+  if (made) result = { icons: result.icons.slice(0, 5), certain: true };
 
   all.hidden = !!result;
   let count;
@@ -150,11 +165,10 @@ async function update({ keepAddress = true } = {}) {
     count = names.size;
     // One question gets one large answer. While somebody chooses, all of them are for ticking.
     const [first] = names;
-    isAnswer = first && !picked && !isList && result.likely && !isChoosing();
-    showAnswer(isAnswer ? everyIcon.find(({ name }) => name === first) : null, {
-      isCertain: result.certain,
-    });
-    if (isAnswer) names.delete(first);
+    const answer = made || (result.likely && everyIcon.find(({ name }) => name === first));
+    isAnswer = !!answer && !picked && !isList && !isChoosing();
+    showAnswer(isAnswer ? answer : null, { isCertain: result.certain || !!made });
+    if (isAnswer) names.delete(answer.sign && !answer.base ? '' : answer.name);
     found.hidden = !names.size;
     $('#others').hidden = !isAnswer || !names.size;
     found.replaceChildren(

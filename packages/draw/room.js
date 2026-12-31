@@ -47,6 +47,12 @@ export function createRoom(shapes, centerX, centerY, flip) {
   return { distance, cover };
 }
 
+/** The room of a slash from corner to corner: `reach` on both sides of its middle. */
+export function createSlashRoom(end, side, reach) {
+  const capsule = ['capsule', -end, -end * side, end, end * side, reach];
+  return { ...createRoom([capsule], 12, 12), across: reach };
+}
+
 // ---- Paths as pieces that can be cut anywhere ----
 
 const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
@@ -198,13 +204,29 @@ function contains(outlines, x, y) {
 export const touches = (data, room, depth = 0) =>
   parse(data).some((contour) => sample(contour).some(({ x, y }) => room.distance(x, y) < -depth));
 
-/** Small parts, such as a dot or a tire, are there or not; half of one says nothing. */
-export function isLost(data, room) {
+/**
+ * What becomes of a small part, such as a dot or a tire. Half of one says nothing, so it is there or not.
+ * On a slash there is a third way: a round one in the middle, such as the pupil of an eye, stays whole and
+ * the slash runs over it, and a larger one is cut.
+ *
+ * @returns {'kept' | 'lost' | 'under'}  under: whole, below the slash
+ */
+export function fateOf(data, room) {
   const points = parse(data).flatMap(sample);
-  const size = (axis) =>
-    Math.max(...points.map((point) => point[axis])) -
-    Math.min(...points.map((point) => point[axis]));
-  return Math.max(size('x'), size('y')) < 7 && touches(data, room, 0.3);
+  const range = (axis) => {
+    const all = points.map((point) => point[axis]);
+    return [Math.min(...all), Math.max(...all)];
+  };
+  const [[left, right], [top, bottom]] = [range('x'), range('y')];
+  const [width, height] = [right - left, bottom - top];
+  const size = Math.max(width, height);
+  if (!touches(data, room, 0.3)) return 'kept';
+  if (!room.across) return size >= 7 ? 'kept' : 'lost';
+  const isRound = /a/i.test(data) && Math.abs(width - height) < 0.2;
+  const middle = room.distance((left + right) / 2, (top + bottom) / 2);
+  if (isRound && middle < -room.across + 0.6) return size > 3.4 ? 'under' : 'lost';
+  const longest = Math.max(...points.map(({ x, y }) => room.distance(x, y)));
+  return longest > 2.6 ? 'kept' : 'lost';
 }
 
 /**
@@ -398,7 +420,7 @@ export function endBefore(data, room, { weight, contrast = 1, inner, round: roun
       });
       const [begin, end] = stops;
       // A stub as short as it is wide says nothing.
-      if (lengthOf(first, final) < weight * 1.5) continue;
+      if (lengthOf(first, final) < weight * (room.across ? 1.9 : 1.5)) continue;
       out += write(pieces, begin.place, end.place);
       for (const { place, trimmed } of stops) {
         if (trimmed) ends.push(measure(place));

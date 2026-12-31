@@ -1,9 +1,16 @@
 ---
 // Everything a visitor sets for one icon: what it shows, its size, its look, and the code to take.
-import { findIcon, hasTwoTones } from '../data/icons.js';
+import { findCombined, findIcon, hasTwoTones } from '../data/icons.js';
 import { formats } from '../icon-code.js';
 import { address, texts } from '../i18n.js';
-import { FIRST_SECTOR, TEXT_WEIGHTS, presetBrand } from '../look.js';
+import {
+  FIRST_SECTOR,
+  SIGN_ORDER,
+  TEXT_WEIGHTS,
+  hasFaceFor,
+  presetBrand,
+  signsOf,
+} from '../look.js';
 import AiButton from './AiButton.astro';
 import Icon from './Icon.astro';
 
@@ -15,6 +22,10 @@ const brand = presetBrand(FIRST_SECTOR);
 const { logo } = icon;
 /** Other drawings of the same thing. The brand has a favorite, but anybody may take another one. */
 const drawings = (icon.variants || []).map((key) => findIcon(`${name}-${key}`));
+/** Signs that suit at least one of the drawings. The browser shows those of the chosen one. */
+const shapes = drawings.length ? drawings.map((other) => other.name) : [name];
+const signs = SIGN_ORDER.filter((sign) => shapes.some((shape) => signsOf(shape).includes(sign)));
+const hasFace = shapes.some((shape) => hasFaceFor(shape, 'plus'));
 const canSplit = hasTwoTones(name);
 const kinds = ['default', ...(logo ? ['own'] : []), ...(canSplit ? ['two-tone'] : []), ...states, 'text'];
 /** The second color, for icons that have a place for it. */
@@ -82,6 +93,40 @@ const colors = [
               </span>
             </label>
           ))}
+        </fieldset>
+      )
+    }
+    {
+      signs.length > 0 && (
+        <fieldset class="signs" id="signs" hidden>
+          <legend>{text.addSign}</legend>
+          <div>
+            {['', ...signs].map((sign) => (
+              <label title={sign ? text.signs[sign] : text.noSign}>
+                <input
+                  type="radio"
+                  name="sign"
+                  value={sign}
+                  checked={!sign}
+                  data-label={findCombined(name, sign)?.label[language]}
+                  aria-label={sign ? text.signs[sign] : text.noSign}
+                />
+                <span class="sign" data-sign={sign} />
+              </label>
+            ))}
+          </div>
+          {hasFace && (
+            <div class="choice" id="sign-place" hidden>
+              <div>
+                {['corner', 'inside'].map((place) => (
+                  <label>
+                    <input type="radio" name="sign-place" value={place} checked={place === 'corner'} />
+                    <span>{text.signPlaces[place]}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          )}
         </fieldset>
       )
     }

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { applyOverrides, BASE_BRAND, completeBrand } from '../../../draw/brand.js';
 import { loadIcons } from '../../../draw/load.js';
+import { insteadOf, suits } from '../../../draw/combine.js';
 import notDrawn from '../../data/not-drawn.json' with { type: 'json' };
 import { findSector, sectors as allSectors } from '../../data/sectors.js';
 import { MeasureError, openBrowser } from '../measure/browser.js';
@@ -11,7 +12,7 @@ import { explainQuestion, explainReason } from '../measure/explain.js';
 import { measure } from '../measure/measure.js';
 import { chooseSettings } from '../measure/settings.js';
 import { buildSet } from '../set/build-set.js';
-import { collectAliases, createCatalog } from '../set/catalog.js';
+import { collectAliases, createCatalog, describeAll } from '../set/catalog.js';
 import { peers, setExports } from '../set/exports.js';
 import { UsageError, spellOption } from './arguments.js';
 import { nameFromHost, plainName, publicAddress, readRecord, writeRecord } from './brand-record.js';
@@ -172,6 +173,43 @@ function reasonsFor({ reasons, override }) {
   return [...chosen, ...reasons.filter(({ id }) => !gone.includes(id))];
 }
 
+/**
+ * Combinations such as "camera+off" that this set gets on top of its sectors. brand.json keeps them, so
+ * a later run brings them again.
+ */
+function readCombinations(text, earlier, library, say) {
+  const asked = (text || '')
+    .split(',')
+    .map((name) =>
+      name
+        .trim()
+        .toLowerCase()
+        .replace(/\s*\+\s*/g, '+'),
+    )
+    .filter(Boolean);
+  const problems = [];
+  const added = asked.flatMap((name) => {
+    let icon;
+    try {
+      icon = library.get(name);
+    } catch {
+      problems.push(say.noCombination(name));
+      return [];
+    }
+    if (!icon.combined) return [icon.name]; // drawn already, perhaps for another sector
+    const { base, variant, sign, inside } = icon.mark;
+    const drawing = variant ? `${base}-${variant}` : library.resolve(base, {}).name;
+    if (!suits(drawing, sign, inside)) {
+      const other = insteadOf(drawing, sign);
+      problems.push(say.doesNotSuit(name, other && `${drawing}+${other}`));
+      return [];
+    }
+    return [icon.name];
+  });
+  if (problems.length) throw new UsageError(problems.join('\n'), 1);
+  return [...new Set([...(earlier?.added || []), ...added])];
+}
+
 export async function runAdapt({ names, options, language, say, print, warn, packageFile }) {
   const sectorNames = Object.entries(allSectors)
     .map(([key, sector]) => (language === 'tr' ? `${sector.alias} (${sector.tr})` : key))
@@ -188,6 +226,8 @@ export async function runAdapt({ names, options, language, say, print, warn, pac
   }
   const sectors = readSectors(options.sector, earlier, sectorNames, say);
   const theme = readTheme(options, earlier, language, say);
+  const library = await loadIcons();
+  const added = readCombinations(options.add, earlier, library, say);
   // A record without a measurement is no reason to skip the next one.
   const wasMeasured = earlier && !earlier.reasons?.some(({ id }) => id === 'by-hand');
   const override = { ...earlier?.override, ...overrides };
@@ -204,15 +244,17 @@ export async function runAdapt({ names, options, language, say, print, warn, pac
     measured: settings.measured,
     theme,
     sectors,
+    ...(added.length ? { added } : {}),
     override,
     brand: settings.brand,
     reasons: settings.reasons,
     questions: settings.questions,
   };
 
-  const library = await loadIcons();
-  const icons = createCatalog(library);
-  const total = icons.filter(({ variantOf }) => !variantOf).length;
+  const catalog = createCatalog(library);
+  const total = catalog.filter(({ variantOf }) => !variantOf).length;
+  const combined = added.filter((icon) => library.get(icon).combined);
+  const icons = [...catalog, ...describeAll(library, combined)];
   const brand = completeBrand(applyOverrides(record.brand, record.override));
   fs.mkdirSync(folder, { recursive: true });
   // First of all, so that a run that stops halfway can be repeated.
@@ -224,6 +266,7 @@ export async function runAdapt({ names, options, language, say, print, warn, pac
     brand,
     name,
     sectors,
+    wanted: added,
     folder,
   });
   const reasons = reasonsFor(record).map((reason) => explainReason(reason, language));
@@ -252,7 +295,8 @@ export async function runAdapt({ names, options, language, say, print, warn, pac
     print(JSON.stringify({ folder: shown, count, total, ...record }, null, 1));
     return;
   }
-  print(say.ready(count, total, shown));
+  print(say.ready(count - combined.length, total, shown));
+  if (added.length) print(say.added(added));
   for (const reason of reasons) print(reason);
   for (const question of questions) print(say.ask(question));
   print(say.usage(path.join(shown, 'README.md')));

@@ -9,5 +9,8 @@ export function readSet(folder) {
   const search = readJson(folder, 'search.json');
   const none = { en: [], tr: [] };
   for (const icon of set.icons) icon.phrases = search.phrases[icon.name] || none;
-  return { folder, ...set, ...search };
+  // A set of a brand knows its site, for the command that adds icons to it.
+  const record = path.join(folder, 'brand.json');
+  const { site } = fs.existsSync(record) ? readJson(folder, 'brand.json') : {};
+  return { folder, site, ...set, ...search };
 }

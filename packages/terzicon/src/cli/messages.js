@@ -11,6 +11,9 @@ ${
     ? `  adapt <site> --sector <sector,...>   builds an icon set that matches your website
       --ink "#1A1A1A"  --accent "#0A6F95"  --corner 0-3.6  --weight 1.2-2.9
                        your own choice wins over the measurement
+      --add "camera+off, folder+plus"
+                       icons made of two: an icon and a sign
+                       (plus minus check cross lock search clock alert heart pencil off ...)
       --name <name>    name of the set        --out <folder>
       --theme dark     measures the dark theme of the site
       --refresh        measures the site again
@@ -47,6 +50,13 @@ ${
     alsoDrawn: (names) => `. Also drawn as: ${list(names)}`,
     otherSector: (name, title, sectors) =>
       `${name} (${title}) is not in the sector of this set; add ${sectors.join(' or ')} to get it.`,
+
+    canCombine: (name, command) => `${name} can be made: ${command}`,
+    noCombination: (name) =>
+      `Nothing to make "${name}" from. Write an icon and a sign: camera+off, folder+plus, card+lock`,
+    doesNotSuit: (name, other) =>
+      `${name}: with this sign the icon cannot be recognized any more.${other ? ` This works: ${other}` : ''}`,
+    added: (names) => `Added: ${list(names)}`,
 
     nothingToGet: 'Which icon? Example: terzicon get cart',
     noIcon: (name, closest) =>
@@ -122,6 +132,9 @@ ${
     ? `  uyarla <adres> --sektor <sektör,...>   sitene uyan ikon setini kurar
       --murekkep "#1A1A1A"  --vurgu "#0A6F95"  --kose 0-3.6  --kalinlik 1.2-2.9
                        senin seçimin ölçümün üstüne yazılır
+      --ekle "camera+off, folder+plus"
+                       iki parçadan ikon: bir ikon ve bir işaret
+                       (plus minus check cross lock search clock alert heart pencil off ...)
       --ad <ad>        setin adı              --yer <klasör>
       --tema koyu      sitenin koyu temasını ölçer
       --yeniden        siteyi baştan ölçer
@@ -157,6 +170,13 @@ ${
     alsoDrawn: (names) => `. Başka çizimi: ${list(names)}`,
     otherSector: (name, title, sectors) =>
       `${name} (${title}) bu setin sektöründe değil; ${sectors.join(' ya da ')} seçilirse gelir.`,
+
+    canCombine: (name, command) => `${name} kurulabilir: ${command}`,
+    noCombination: (name) =>
+      `"${name}" kurulamadı. İkon ve işaret yaz: camera+off, folder+plus, card+lock`,
+    doesNotSuit: (name, other) =>
+      `${name}: bu işaretle ikon tanınmaz hâle geliyor.${other ? ` Bu olur: ${other}` : ''}`,
+    added: (names) => `Eklenen: ${list(names)}`,
 
     nothingToGet: 'Hangi ikon? Örnek: terzicon al cart',
     noIcon: (name, closest) =>

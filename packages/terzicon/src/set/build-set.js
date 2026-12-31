@@ -9,10 +9,14 @@ import { DISPLAY, SECOND, SIZES, drawSet } from './draw-set.js';
 import { iconify } from './iconify.js';
 import { cssPaths, fileName, svgTag, symbolTag } from './svg-file.js';
 
-/** Icons for these sectors. A variant always comes along with its main icon. */
-export function selectIcons(icons, chosen) {
+/**
+ * Icons for these sectors, and those that somebody asked for by name. A variant always comes along with
+ * its main icon.
+ */
+export function selectIcons(icons, chosen, wanted = []) {
   if (!chosen) return icons;
-  return icons.filter((icon) => belongsTo(icon.sectors, chosen));
+  const asked = new Set(wanted);
+  return icons.filter((icon) => belongsTo(icon.sectors, chosen) || asked.has(icon.name));
 }
 
 /** Short code of a color in the drawings: ink, accent, secondary or tint. */
@@ -120,13 +124,14 @@ const publicEntry = ({ phrases: _phrases, ...icon }) => icon;
  * @param {object} options.brand       from completeBrand
  * @param {string} [options.name]      brand name; without it this is the brandless base set
  * @param {string[]} [options.sectors] without it all icons go in
+ * @param {string[]} [options.wanted]  names that go in whatever their sector is
  * @param {string} options.folder
  * @param {object[]} options.notDrawn
  * @param {object} options.aliases
  */
-export async function buildSet({ icons, brand, name, sectors, folder, notDrawn, aliases }) {
+export async function buildSet({ icons, brand, name, sectors, wanted, folder, notDrawn, aliases }) {
   const isBase = !name;
-  const chosen = selectIcons(icons, sectors);
+  const chosen = selectIcons(icons, sectors, wanted);
   const inside = new Set(chosen.map((icon) => icon.name));
   const drawings = await drawSet(
     brand,

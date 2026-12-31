@@ -21,6 +21,26 @@ Every icon also comes with an `Icon` ending. Use it where a name is already take
 import { MapIcon } from 'terzicon-example';
 ```
 
+## An icon with a sign
+
+Write an icon, a plus and a sign: `umbrella+off`, `folder+plus`, `card+lock`. Add them to your set once:
+
+```sh
+npx terzicon adapt example.com --add "umbrella+off, folder+plus, card+lock"
+```
+
+```jsx
+import { UmbrellaOff, NewFolder, CardSecurity } from 'terzicon-example';
+```
+
+They have every state and size of the other icons. Some are drawn already under a name of their own, as `NewFolder` is; the command tells you.
+
+- `off` crosses the icon out.
+- `plus`, `minus`, `check`, `cross`, `lock`, `search`, `clock`, `alert`, `heart`, `pencil`, `arrow`, `down`, `swap`, `incoming`, `outgoing` and `truck` stand in a corner.
+- `folder+plus+inside` puts the sign on the folder: into it, and not one more of it.
+
+Not every sign suits every icon. A crossed-out clock loses its hands, so the command refuses it and offers `clock+cross`.
+
 ## Vue and Svelte
 
 The same components, from another path. The props are the same as in React.

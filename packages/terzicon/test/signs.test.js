@@ -36,7 +36,7 @@ function damageOf(name, brand, state, place) {
     ? profileForText(brand, place.textWeight, maxWeight)
     : profileForSize(brand, place.size, { maxWeight, limit });
 
-  const top = library.shapesOf(name, brand).corner === 'top';
+  const top = library.shapesOf(name, brand).place === 'top';
   const isSign = ({ area, left, top: up, right, bottom }) =>
     area > 1.5 && left >= 10.5 && right <= 23 && (top ? bottom <= 12 : up >= 12);
   const pieces = piecesOf(drawing);

@@ -10,6 +10,9 @@ export const about = {
   },
 };
 
+/** The combination that this drawing stands for. */
+export const stands = 'bluetooth off';
+
 export function draw(p) {
   const half = p.weight / 2;
   // How far from the slash a line has to end, measured along x or y.

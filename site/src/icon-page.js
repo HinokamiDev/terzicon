@@ -2,18 +2,23 @@
 import { copyText, labelOf } from './clipboard.js';
 import { effectsOf } from './effects.js';
 import { exampleBrands } from './example-brands.js';
+import { titleOf } from '../../packages/draw/combine.js';
+import { componentName } from '../../packages/terzicon/src/set/component-name.js';
 import { formats } from './icon-code.js';
 import { texts } from './i18n.js';
 import {
   FIRST_SECTOR,
   OWN_LOOK,
   adjust,
+  combination,
   drawExactly,
   drawingFor,
+  hasFaceFor,
   paperFor,
   paperOf,
   presetBrand,
   settingsOf,
+  signsOf,
   statesOf,
   svgToCopy,
   textSize,
@@ -26,7 +31,7 @@ import { download, loadFlattener } from './svg-files.js';
 const $ = (selector) => document.querySelector(selector);
 const language = document.documentElement.lang;
 const text = texts[language];
-const { name, component, label, ownColor } = $('#workshop').dataset;
+const { name, component, label: plainLabel, ownColor } = $('#workshop').dataset;
 /** What can be set for this icon: a logo has no corners, and some icons no place for a second color. */
 const KEYS = ['corner', 'weight', 'ink', 'accent'].filter((key) => $(`#set-${key}`));
 const FORMAT_KEY = 'terzicon-format';
@@ -73,7 +78,9 @@ const toSuggested = Object.fromEntries(
 let ground = saved.overrides; // where this icon starts: at the set, or at what was suggested
 let here = {}; // changes for this icon only
 let brand = saved.brand;
-let drawn = drawingFor(brand, name); // "cart" is a bag or has wheels, depending on the brand
+let plain = drawingFor(brand, name); // "cart" is a bag or has wheels, depending on the brand
+let drawn = plain; // with the sign that was added
+let label = plainLabel;
 let code = '';
 /** What each setting does for the picture on the stage. */
 let effects = { corner: null, weight: null, ink: true, accent: true };
@@ -213,7 +220,10 @@ function showSamples() {
     const look = dressed(kind);
     sample.style.background = paperOn(kind);
     sample.style.color = wordColor(brand);
-    if (kind === 'text') sample.style.fontWeight = textWeight;
+    if (kind === 'text') {
+      sample.style.fontWeight = textWeight;
+      sample.querySelector('.word').textContent = label;
+    }
     const options =
       kind === 'text'
         ? { textWeight, width: 23 }
@@ -253,11 +263,59 @@ function showIcon() {
   $('#size-note').textContent = size === 48 && !ownColor ? text.sizeNote : '';
 }
 
-/** The name in the package: "cart" for the drawing that the brand prefers, "cart-wheels" for another. */
+/** "cart" for the drawing that the brand prefers, "cart-wheels" for another. */
+const packageName = () => (plain === drawingFor(brand, name) ? name : plain);
+
+/** The name in the package, and how to ask for it: "cart-lock" is spelled "cart+lock". */
 function drawing() {
-  const choice = $('[name=drawing]:checked');
-  const isUsual = !choice || drawn === drawingFor(brand, name);
-  return isUsual ? { name, component } : { name: drawn, component: choice.dataset.component };
+  const own = packageName();
+  const { sign, isInside } = chosenSign();
+  if (!sign) {
+    const choice = $('[name=drawing]:checked');
+    return own === name
+      ? { name, component, spelled: name }
+      : { name: own, component: choice.dataset.component, spelled: own };
+  }
+  const { spelled } = combination(own, sign, isInside);
+  const file = spelled.replaceAll('+', '-');
+  return { name: file, component: componentName(file), spelled };
+}
+
+/** The sign that is chosen, if there is one and it suits the drawing. */
+function chosenSign() {
+  const sign = $('[name=sign]:checked')?.value;
+  if (!sign || !signsOf(plain).includes(sign)) return {};
+  const isInside = hasFaceFor(plain, sign) && $('[name=sign-place]:checked')?.value === 'inside';
+  return { sign, isInside };
+}
+
+/** Every sign on this very icon. Those that would ruin it are not there. */
+function showSigns() {
+  const list = $('#signs');
+  if (!list) return;
+  const suiting = signsOf(plain);
+  list.hidden = !suiting.length;
+  for (const sample of list.querySelectorAll('.sign')) {
+    const { sign } = sample.dataset;
+    sample.parentElement.hidden = !!sign && !suiting.includes(sign);
+    if (sample.parentElement.hidden) continue;
+    sample.style.background = paperOf(brand);
+    const shown = sign ? combination(plain, sign).drawing : plain;
+    sample.innerHTML = drawExactly(brand, shown, { width: 30 });
+  }
+  const { sign } = chosenSign();
+  if (!sign) list.querySelector('[value=""]').checked = true;
+  const place = $('#sign-place');
+  if (place) place.hidden = !sign || !hasFaceFor(plain, sign);
+}
+
+/** The drawing on the stage: the icon, or the icon with its sign. */
+function combine() {
+  const { sign, isInside } = chosenSign();
+  drawn = sign ? combination(plain, sign, isInside).drawing : plain;
+  // Some are drawn already and have a name of their own: "Delivered".
+  const own = sign && !isInside && $('[name=sign]:checked').dataset.label;
+  label = sign ? own || titleOf(plainLabel, sign, isInside, language) : plainLabel;
 }
 
 async function writeCode() {
@@ -278,7 +336,10 @@ function showCode() {
   const { copy } = $('.workshop [data-prompt]').dataset;
   if (copy) {
     const { prompt } = $('.workshop [data-prompt]').dataset;
-    $('.workshop [data-prompt]').dataset.copy = prompt.replace(`"${name}"`, `"${drawing().name}"`);
+    $('.workshop [data-prompt]').dataset.copy = prompt.replace(
+      `"${name}"`,
+      `"${drawing().spelled}"`,
+    );
   }
   writeCode()
     .then((written) => {
@@ -295,6 +356,7 @@ let turn = 0;
 /** @param {{ isMoving?: boolean }} [options]  while a slider moves, its end must not run away */
 function show({ isMoving = false } = {}) {
   brand = adjust(saved.base, { ...ground, ...here });
+  combine();
   showKinds();
   showPanel();
   const current = ++turn;
@@ -309,6 +371,7 @@ function show({ isMoving = false } = {}) {
   }
   cancelAnimationFrame(frame);
   frame = requestAnimationFrame(() => {
+    showSigns();
     showIcon();
     showCode();
   });
@@ -356,11 +419,12 @@ for (const key of KEYS) {
   });
   input.addEventListener('change', () => show());
 }
-for (const group of ['kind', 'size', 'text-weight', 'format', 'drawing']) {
+for (const group of ['kind', 'size', 'text-weight', 'format', 'drawing', 'sign', 'sign-place']) {
   for (const input of document.querySelectorAll(`[name=${group}]`)) {
     input.addEventListener('change', () => {
       if (group === 'format') remember(localStorage, FORMAT_KEY, input.value);
-      if (group === 'drawing') drawn = input.value;
+      if (group === 'drawing') plain = input.value;
+      if (group === 'sign') announce(input.getAttribute('aria-label'));
       show();
     });
   }
@@ -432,9 +496,12 @@ $('#take-file').addEventListener('click', async () => {
 
 const remembered = read(localStorage, FORMAT_KEY);
 if (Object.hasOwn(formats, remembered)) $(`[name=format][value=${remembered}]`).checked = true;
-const usual = $(`[name=drawing][value="${drawn}"]`);
+const usual = $(`[name=drawing][value="${plain}"]`);
 if (usual) usual.checked = true;
-const asked = new URLSearchParams(location.search).get('state'); // chosen in the search already
+const { searchParams } = new URL(location.href);
+const askedSign = $(`[name=sign][value="${CSS.escape(searchParams.get('sign') || '')}"]`);
+if (askedSign) askedSign.checked = true;
+const asked = searchParams.get('state'); // chosen in the search already
 const askedKind = asked && document.getElementsByName('kind');
 for (const input of askedKind || []) if (input.value === asked) input.checked = true;
 showSource();

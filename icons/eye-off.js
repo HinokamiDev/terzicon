@@ -11,6 +11,9 @@ export const about = {
   aliases: { sfSymbols: ['eye.slash'] },
 };
 
+/** The combination that this drawing stands for. */
+export const stands = 'eye off';
+
 export function draw(p) {
   const g = drawEye(p);
   return {

@@ -8,7 +8,7 @@ const ICONS = fileURLToPath(new URL('../icons/', import.meta.url));
 const LIBRARY = fileURLToPath(new URL('../packages/draw/library.js', import.meta.url));
 const LOGOS = fileURLToPath(new URL('../logos/logos.json', import.meta.url));
 const LOGO_CODE = fileURLToPath(new URL('../packages/draw/logos.js', import.meta.url));
-const PARTS = ['draw', 'mark', 'options', 'variants'];
+const PARTS = ['draw', 'mark', 'stands', 'options', 'variants'];
 
 export function drawingsPlugin() {
   return {

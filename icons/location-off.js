@@ -10,6 +10,9 @@ export const about = {
   },
 };
 
+/** The combination that this drawing stands for. */
+export const stands = 'location off';
+
 export function draw(p) {
   const half = p.weight / 2;
   const d = round((half + 1.3) * 0.71);

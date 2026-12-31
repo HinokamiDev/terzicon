@@ -10,6 +10,9 @@ export const about = {
   },
 };
 
+/** The combination that this drawing stands for. */
+export const stands = 'pin off';
+
 export function draw(p) {
   const half = p.weight / 2;
   const air = half + 1.3;

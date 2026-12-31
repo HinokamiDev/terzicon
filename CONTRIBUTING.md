@@ -76,6 +76,8 @@ Each field is a list of SVG path strings. Helpers from `#draw` build them:
 export const mark = { base: 'cart', sign: 'check' };
 ```
 
+Anybody can put a sign on an icon without a file, `camera+lock`; [`combine.js`](packages/draw/combine.js) makes it on the spot. A file is for a combination with a name of its own. After a new icon or a change run `npm run measure-fits`: it finds the better corner and leaves out the signs that ruin the icon. What only an eye can see goes into `tools/fits-by-eye.json`.
+
 Lines of the base end cleanly before the sign. If too little of the base is left to recognize it, `draw(p, behindSign)` can return a smaller or simpler drawing when `behindSign` is true; [`icons/energy.js`](icons/energy.js) does.
 
 Signs: `plus`, `cross`, `check`, `arrow`, `incoming`, `outgoing`, `down`, `swap`, `truck`, `search`, `clock`, `alert`, `lock`, `heart`, `pencil`.

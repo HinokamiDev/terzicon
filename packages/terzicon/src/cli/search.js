@@ -1,3 +1,4 @@
+import { guessCombination, readCombination } from '../search/combine.js';
 import { createSearch } from '../search/search.js';
 import { UsageError } from './arguments.js';
 
@@ -14,11 +15,29 @@ function createElsewhere({ elsewhere }) {
   };
 }
 
+/** The command that puts a combination into this set. The set itself cannot draw. */
+function commandFor(set, name) {
+  if (!set.site) return `npx terzicon get ${name}`;
+  const { host, pathname } = new URL(set.site);
+  return `npx terzicon adapt ${host}${pathname === '/' ? '' : pathname} --name ${set.brand} --add ${name}`;
+}
+
+/** Why "umbrella+off" is not here and how to get it, or null when it is no combination. */
+export function explainCombination(set, found, say) {
+  if (!found || found.icon) return null;
+  return found.suits
+    ? say.canCombine(found.name, commandFor(set, found.name))
+    : say.doesNotSuit(found.name, found.instead && `${found.base.name}+${found.instead}`);
+}
+
 export function createFinder(set, language, say) {
   const search = createSearch(set);
   const lookElsewhere = createElsewhere(set);
   return {
     search,
+    /** An icon with a sign, spelled out or in words. It is asked only when the search is not sure. */
+    combine: (query, result) =>
+      readCombination(set, query) || guessCombination(set, search, query, result),
     /** "steering-wheel is not in the sector of this set…", or null */
     explainMissing(query) {
       const icon = lookElsewhere(query);
@@ -53,16 +72,38 @@ export function runSearch({ set, names, options, language, say, print }) {
     .map((query) => query.trim())
     .filter(Boolean);
   if (!queries.length) throw new UsageError(say.nothingToSearch);
-  const { search, explainMissing } = createFinder(set, language, say);
+  const { search, explainMissing, combine } = createFinder(set, language, say);
+  /** The result of the search, and a combination that nobody has made for this set yet. */
+  const ask = (query) => {
+    const result = search(query);
+    const isSpelled = query.includes('+');
+    const found = combine(query, result);
+    if (!found) return { result };
+    if (found.icon)
+      return { result: { ...result, icons: [found.icon], certain: true, single: true } };
+    return { result, found, isSpelled, offer: explainCombination(set, found, say) };
+  };
 
   if (options.json) {
     const answers = queries.map((query) => {
-      const { icons, certain, notDrawn } = search(query);
+      const { result, found, isSpelled } = ask(query);
+      const { certain, notDrawn } = result;
+      const icons = isSpelled ? [] : result.icons;
+      const isPossible = found?.suits;
       return {
         query,
         certain,
         icons: icons.map(({ name, component, title }) => ({ name, component, title })),
         ...(notDrawn ? { notDrawn } : {}),
+        ...(isPossible
+          ? {
+              combine: {
+                name: found.name,
+                title: found.title,
+                command: commandFor(set, found.name),
+              },
+            }
+          : {}),
       };
     });
     print(JSON.stringify(answers, null, 1));
@@ -71,17 +112,22 @@ export function runSearch({ set, names, options, language, say, print }) {
 
   if (queries.length > 1) {
     for (const query of queries) {
-      const result = search(query);
-      const missing = result.certain ? null : explainMissing(query);
-      print(answerBriefly(query, result, missing, say));
+      const { result, isSpelled, offer } = ask(query);
+      const missing = result.certain || offer ? null : explainMissing(query);
+      const answer = isSpelled ? query : answerBriefly(query, result, missing, say);
+      print(offer ? `${answer}. ${offer}` : answer);
     }
     return;
   }
 
   const [query] = queries;
-  const result = search(query);
+  const { result, isSpelled, offer } = ask(query);
+  if (isSpelled) {
+    print(offer);
+    return;
+  }
   const { certain, ambiguous, notDrawn } = result;
-  const missing = certain ? null : explainMissing(query);
+  const missing = certain || offer ? null : explainMissing(query);
   if (missing) throw new UsageError(missing, 1);
   if (!result.icons.length) {
     throw new UsageError(notDrawn ? say.notDrawn(notDrawn[language], false) : say.none, 1);
@@ -94,4 +140,5 @@ export function runSearch({ set, names, options, language, say, print }) {
   );
   for (const icon of shown.slice(0, certain ? MANY - 1 : MANY))
     print(describe(icon, language, say));
+  if (offer) print(offer);
 }

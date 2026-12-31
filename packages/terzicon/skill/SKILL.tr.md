@@ -27,6 +27,14 @@ node terzicon-<ad>/bin/terzicon.js ara "iade, test sürüşü, sepete ekle"
 Hepsini tek aramada virgülle sor. Dosyaları tek tek okuma, `liste` çıktısını yalnız gerekirse al.
 "yok", "henüz çizilmedi" ya da "yakını" cevabında ikonu uydurma: kullanıcıya hangisinin eksik olduğunu söyle.
 
+Bir ikon ve bir işaret yeni bir ikon eder: `camera+off`, `folder+plus`, `card+lock`, `account+minus`. İşaretler: `off` (üstü çizili), `plus`, `minus`, `check`, `cross`, `lock`, `search`, `clock`, `alert`, `heart`, `pencil`, `arrow`, `down`, `swap`, `incoming`, `outgoing`, `truck`. İşareti kendin çizme. Sete ekle, ötekiler gibi kullan:
+
+```
+npx terzicon uyarla ornek.com --ad <ad> --ekle "umbrella+off, folder+minus"
+```
+
+`umbrella+off`, `<UmbrellaOff />` ve `umbrella-off.svg` olur. Komut bir işaretin o ikona uymadığını söylerse önerdiğini kullan.
+
 ## 3. Koy
 
 React:

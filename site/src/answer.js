@@ -3,6 +3,7 @@ import { copyText, labelOf } from './clipboard.js';
 import { address, texts } from './i18n.js';
 import {
   FIRST_SECTOR,
+  combination,
   drawExactly,
   paperOf,
   presetBrand,
@@ -22,6 +23,9 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)');
 
 let shown = null; // the icon in the panel
 let state = 'default';
+/** An icon with a sign, such as "umbrella+off", is on the page of the icon. */
+const drawingOf = ({ name, sign, base }) =>
+  sign && !base ? combination(name, sign).drawing : name;
 const brandNow = () => readBrand()?.brand || presetBrand(FIRST_SECTOR);
 
 /** The states that look different in this brand. */
@@ -35,9 +39,12 @@ function kindsOf(brand, name) {
 
 function draw() {
   const brand = brandNow();
-  $('#answer-picture').innerHTML = drawExactly(brand, shown.name, { state, width: 168 });
+  $('#answer-picture').innerHTML = drawExactly(brand, drawingOf(shown), { state, width: 168 });
+  const chosen = new URLSearchParams();
+  if (shown.sign && !shown.base) chosen.set('sign', shown.sign);
+  if (state !== 'default') chosen.set('state', state);
   const page = address(`/icons/${shown.name}/`, language);
-  const link = state === 'default' ? page : `${page}?state=${state}`;
+  const link = chosen.size ? `${page}?${chosen}` : page;
   for (const id of ['stage', 'open']) $(`#answer-${id}`).href = link;
   for (const button of panel.querySelectorAll('[data-state]')) {
     button.setAttribute('aria-pressed', String(button.dataset.state === state));
@@ -45,7 +52,7 @@ function draw() {
 }
 
 function drawKinds(brand) {
-  const kinds = kindsOf(brand, shown.name);
+  const kinds = kindsOf(brand, drawingOf(shown));
   const list = $('#answer-kinds');
   list.hidden = kinds.length < 2;
   list.replaceChildren(
@@ -54,7 +61,7 @@ function drawKinds(brand) {
       button.type = 'button';
       button.dataset.state = kind;
       const sample = document.createElement('i');
-      sample.innerHTML = drawExactly(brand, shown.name, { state: kind, width: 28 });
+      sample.innerHTML = drawExactly(brand, drawingOf(shown), { state: kind, width: 28 });
       sample.style.background = paperOf(brand);
       const name = document.createElement('span');
       name.textContent = text.states[kind];
@@ -67,7 +74,7 @@ function drawKinds(brand) {
 /** @param {object | null} icon  an entry of icons.json; null puts the panel away */
 export function showAnswer(icon, { isCertain } = {}) {
   panel.hidden = !icon;
-  const isNew = icon?.name !== shown?.name;
+  const isNew = icon?.name !== shown?.name || icon?.sign !== shown?.sign;
   shown = icon;
   if (!icon) return;
   const brand = brandNow();
@@ -103,7 +110,7 @@ const widest = [text.copyFormat.svg, text.copied, text.notCopied].sort(
 labelOf($('#answer-copy')).dataset.widest = widest[0];
 $('#answer-copy').addEventListener('click', async ({ currentTarget: button }) => {
   const place = labelOf(button);
-  const { name } = shown;
+  const name = drawingOf(shown);
   const chosen = state;
   const svg = loadFlattener().then(({ flatten }) =>
     svgToCopy(brandNow(), name, flatten, { state: chosen }),

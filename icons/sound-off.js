@@ -9,6 +9,9 @@ export const about = {
   aliases: { sfSymbols: ['speaker.slash'], lucide: ['volume-off'] },
 };
 
+/** The combination that this drawing stands for. */
+export const stands = 'sound off';
+
 export function draw(p) {
   return {
     body: [speakerCone(p)],

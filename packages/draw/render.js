@@ -17,7 +17,7 @@
 import { circle, round } from './geometry.js';
 import { profileForSize, profileForText } from './brand.js';
 import { LIMITS } from './limits.js';
-import { closeGaps, createRoom, endBefore, isLost, touches } from './room.js';
+import { closeGaps, createRoom, createSlashRoom, endBefore, fateOf, touches } from './room.js';
 import { roomShapes, signs } from './signs.js';
 import { splitShape } from './two-tone.js';
 
@@ -178,7 +178,8 @@ function createPen(p, ink, room) {
     return `${background}<path d="${data}" fill="${color}"${mask(hollow + cut)}/>`;
   }
 
-  return { cap, join, mask, fill, gaps, stroke, innerLine, masks: () => masks };
+  const isCrossed = !!room?.across;
+  return { cap, join, mask, fill, gaps, stroke, innerLine, isCrossed, masks: () => masks };
 }
 
 const FINE = 0.65;
@@ -209,9 +210,11 @@ function drawDefault(shape, p, pen, detailWeight, ink, options) {
   const body = (shape.body || []).map((data) => pen.innerLine(data, gap, p.tint)).join('');
   const holes = (shape.holes || [])
     .map((data) =>
-      p.text
-        ? `<path d="${data}" fill="${ink}"/>`
-        : `<path d="${data}" fill="none" stroke="${ink}" stroke-width="${detailWeight}" stroke-linejoin="${pen.join}"/>`,
+      pen.isCrossed
+        ? pen.stroke([data], detailWeight)
+        : p.text
+          ? `<path d="${data}" fill="${ink}"/>`
+          : `<path d="${data}" fill="none" stroke="${ink}" stroke-width="${detailWeight}" stroke-linejoin="${pen.join}"/>`,
     )
     .join('');
   const details = shape.details?.length
@@ -257,9 +260,15 @@ function drawOneTone(shape, body, p, pen, detailWeight, color) {
   );
 }
 
-const SIGN_X = 17.6;
-const SIGN_Y = { top: 6.4, bottom: 17.6 };
 const SIGN_REACH = 4.3;
+const CENTERS = { bottom: [17.6, 17.6], top: [17.6, 6.4], across: [12, 12], 'across-up': [12, 12] };
+/** Where a sign goes and how far it reaches. The face of an icon can be smaller than a corner. */
+const spotOf = ({ place, face }) =>
+  face
+    ? { center: face.slice(0, 2), reach: face[2] }
+    : { center: CENTERS[place], reach: SIGN_REACH };
+/** From edge to edge, so that nothing is left behind the ends of the slash. */
+const SLASH = 8.6;
 
 function signLine(p, size) {
   const smallest = p.text ? 0 : size <= 16 ? 1.9 : size <= 20 ? 1.6 : 0;
@@ -267,14 +276,30 @@ function signLine(p, size) {
   return { weight, gap: Math.max(1.6, Math.min(p.weight * 0.85, 1.9)) };
 }
 
-const roomFor = ({ sign, corner }, { weight, gap }) =>
-  createRoom(roomShapes(sign, SIGN_REACH, gap, weight), SIGN_X, SIGN_Y[corner], corner === 'top');
+function roomFor(mark, { weight, gap }) {
+  if (mark.face) return null; // the face of the icon is empty already
+  const { center, reach } = spotOf(mark);
+  if (mark.place.startsWith('across')) {
+    const side = mark.place === 'across' ? 1 : -1;
+    return createSlashRoom(SLASH + 3, side, weight / 2 + gap);
+  }
+  return createRoom(roomShapes(mark.sign, reach, gap, weight), ...center, mark.place === 'top');
+}
 
-function drawSign({ sign, corner }, { weight }, p, pen, ink) {
-  const inset = (flat) => round(SIGN_REACH - (p.roundCaps ? weight / 2 : weight * flat));
-  const shape = signs[sign](p, { square: inset(0), slanted: inset(0.36), tip: inset(0.71) });
+function drawSlash({ place }, p, pen, ink) {
+  const end = round(SLASH - (p.roundCaps ? p.weight * 0.3 : 0));
+  const side = place === 'across' ? 1 : -1;
+  const ends = `M${round(12 - end)} ${round(12 - end * side)}L${round(12 + end)} ${round(12 + end * side)}`;
+  return `<path d="${ends}" fill="none" stroke="${ink}" stroke-width="${p.weight}" stroke-linecap="${pen.cap}"/>`;
+}
+
+function drawSign(mark, { weight }, p, pen, ink) {
+  if (mark.place.startsWith('across')) return drawSlash(mark, p, pen, ink);
+  const { center, reach } = spotOf(mark);
+  const inset = (flat) => round(reach - (p.roundCaps ? weight / 2 : weight * flat));
+  const shape = signs[mark.sign](p, { square: inset(0), slanted: inset(0.36), tip: inset(0.71) });
   const { cap, join } = pen;
-  const place = ` transform="translate(${SIGN_X} ${SIGN_Y[corner]})"`;
+  const place = ` transform="translate(${center.join(' ')})"`;
 
   const lineWeight = round(shape.solid ? Math.min(weight, 1.7) : weight);
   const lines = (shape.lines || []).map(
@@ -291,6 +316,19 @@ function drawSign({ sign, corner }, { weight }, p, pen, ink) {
     ? pen.mask(`<g${place}>${cutLines.join('')}${cutDots.join('')}</g>`)
     : '';
   return `<g${cut}><g${place}>${lines.join('')}${solid.join('')}</g></g>`;
+}
+
+/**
+ * The heaviest line for an icon, measured by tools/measure-limits.js. A combination has the limit of its
+ * base, and never one so heavy that the sign beside it looks thin.
+ */
+function limitOf(library, name, brand) {
+  const { name: drawn, combined, mark } = library.resolve(name, brand);
+  if (!combined) return LIMITS[drawn];
+  const base = mark.variant
+    ? `${mark.base}-${mark.variant}`
+    : library.resolve(mark.base, brand).name;
+  return Math.min(LIMITS[base] ?? Infinity, 2.45);
 }
 
 const NOTIFICATION = 'cx="18.7" cy="5.3"';
@@ -319,7 +357,7 @@ export function render(
     ? profileForText(brand, textWeight, options.maxWeight)
     : profileForSize(brand, size, {
         maxWeight: options.maxWeight,
-        limit: exactWeight ? undefined : LIMITS[library.resolve(name, brand).name],
+        limit: exactWeight ? undefined : limitOf(library, name, brand),
       });
   const { shape: base, ...mark } = library.shapesOf(name, p);
 
@@ -329,9 +367,16 @@ export function render(
   const shape = selected && base.selected ? { ...base, ...base.selected } : { ...base };
   const line = mark.sign && signLine(p, size);
   const room = mark.sign && roomFor(mark, line);
+  const whole = []; // small parts that stay below a slash
   if (room) {
     for (const part of ['solid', 'dots', 'solidSelected']) {
-      shape[part] = shape[part]?.filter((data) => !isLost(data, room));
+      const fates = new Map(shape[part]?.map((data) => [data, fateOf(data, room)]));
+      shape[part] = shape[part]?.filter((data) => fates.get(data) === 'kept');
+      const under = [...fates.keys()].filter((data) => fates.get(data) === 'under');
+      // In a filled body a dot is a hole, and the slash runs through it.
+      if (part === 'dots' && selected && shape.body?.length)
+        shape.holes = [...(shape.holes || []), ...under];
+      else whole.push(...under);
     }
   }
   const pen = createPen(p, ink, room);
@@ -359,7 +404,11 @@ export function render(
   for (const [x, y, radius, thickness] of shape.rings || []) {
     content += `<circle cx="${x}" cy="${y}" r="${round(radius - thickness / 2)}" fill="none" stroke="${ink}" stroke-width="${round(thickness)}"/>`;
   }
-  if (mark.sign) content += drawSign(mark, line, p, pen, split?.sign ? accent : ink);
+  if (whole.length) content += `<path d="${whole.join('')}" fill="${ink}"/>`;
+  if (mark.face && selected && shape.body?.length) {
+    // On a filled face the sign is a hole.
+    content = `<g${pen.mask(drawSign(mark, line, p, pen, '#000'))}>${content}</g>`;
+  } else if (mark.sign) content += drawSign(mark, line, p, pen, split?.sign ? accent : ink);
   if (state === 'badge' || state === 'selected-badge') {
     const room = (p.text && options.notificationGap) || 5;
     const gap = pen.mask(`<circle ${NOTIFICATION} r="${room}" fill="#000"/>`);

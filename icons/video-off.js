@@ -10,6 +10,9 @@ export const about = {
   },
 };
 
+/** The combination that this drawing stands for. */
+export const stands = 'video off';
+
 export function draw(p) {
   const d = round((p.weight / 2 + 1.3) * 0.71);
   return {

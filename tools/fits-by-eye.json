@@ -1,0 +1,1594 @@
+{
+  "360-view-text": {
+    "slash": null
+  },
+  "3d-view": {
+    "slash": null
+  },
+  "accessibility": {
+    "slash": null
+  },
+  "account-circle": {
+    "slash": null
+  },
+  "account-key": {
+    "corner": null
+  },
+  "ad": {
+    "slash": null
+  },
+  "additional-driver": {
+    "slash": null
+  },
+  "ai": {
+    "slash": null
+  },
+  "align-bottom": {
+    "corner": null,
+    "slash": null
+  },
+  "align-center": {
+    "corner": null
+  },
+  "align-justify": {
+    "corner": null,
+    "slash": null
+  },
+  "align-left": {
+    "corner": null,
+    "slash": null
+  },
+  "align-middle": {
+    "corner": null,
+    "slash": null
+  },
+  "align-right": {
+    "corner": null
+  },
+  "align-top": {
+    "corner": null,
+    "slash": null
+  },
+  "all-wheel-drive": {
+    "slash": null
+  },
+  "angle": {
+    "corner": null
+  },
+  "antenna": {
+    "corner": null
+  },
+  "api": {
+    "slash": null
+  },
+  "arrow-down": {
+    "corner": null
+  },
+  "arrow-left": {
+    "corner": null
+  },
+  "arrow-up": {
+    "corner": null
+  },
+  "artboard": {
+    "slash": null
+  },
+  "auction": {
+    "slash": null
+  },
+  "audiobook": {
+    "corner": null,
+    "slash": null
+  },
+  "auto-fix": {
+    "slash": null
+  },
+  "avocado": {
+    "corner": null
+  },
+  "axe": {
+    "slash": null
+  },
+  "axis": {
+    "corner": null,
+    "slash": null
+  },
+  "baby-bib": {
+    "slash": null
+  },
+  "baby-clothes": {
+    "slash": null
+  },
+  "back-to-top": {
+    "corner": null,
+    "slash": null
+  },
+  "backup": {
+    "slash": null
+  },
+  "banana": {
+    "slash": null
+  },
+  "bandage": {
+    "slash": null
+  },
+  "bank-check": {
+    "slash": null
+  },
+  "baseball": {
+    "slash": null
+  },
+  "baseline": {
+    "corner": null
+  },
+  "battery-charging": {
+    "slash": null
+  },
+  "beach": {
+    "corner": null
+  },
+  "beanie": {
+    "corner": null,
+    "slash": null
+  },
+  "belt": {
+    "slash": null
+  },
+  "binary": {
+    "slash": null
+  },
+  "binoculars": {
+    "slash": null
+  },
+  "biohazard": {
+    "corner": null,
+    "slash": null
+  },
+  "block": {
+    "slash": null
+  },
+  "blocks": {
+    "corner": null,
+    "slash": null
+  },
+  "blood-pressure": {
+    "slash": null
+  },
+  "bluetooth": {
+    "corner": null
+  },
+  "bluetooth-connected": {
+    "corner": null
+  },
+  "bold": {
+    "corner": null,
+    "slash": null
+  },
+  "boot": {
+    "corner": null,
+    "slash": null
+  },
+  "bottle": {
+    "slash": null
+  },
+  "breadcrumb": {
+    "corner": null,
+    "slash": null
+  },
+  "bridge": {
+    "corner": null
+  },
+  "brush": {
+    "slash": null
+  },
+  "budget": {
+    "slash": null
+  },
+  "bus-stop": {
+    "corner": null,
+    "slash": null
+  },
+  "butterfly": {
+    "corner": null
+  },
+  "cabinet": {
+    "slash": null
+  },
+  "cable-car": {
+    "corner": null,
+    "slash": null
+  },
+  "camper": {
+    "slash": null
+  },
+  "campfire": {
+    "slash": null
+  },
+  "candle": {
+    "corner": null,
+    "slash": null
+  },
+  "candy": {
+    "slash": null
+  },
+  "car-crash": {
+    "slash": null
+  },
+  "car-inspection": {
+    "slash": null
+  },
+  "car-key": {
+    "slash": null,
+    "corner": null
+  },
+  "cargo-space": {
+    "corner": null,
+    "slash": null
+  },
+  "carousel": {
+    "slash": null
+  },
+  "cart-bag": {
+    "slash": null
+  },
+  "cash-register": {
+    "slash": null
+  },
+  "cash-withdrawal": {
+    "corner": null,
+    "slash": null
+  },
+  "cat": {
+    "slash": null
+  },
+  "celebration": {
+    "slash": null
+  },
+  "chair": {
+    "corner": null
+  },
+  "charging-cable": {
+    "slash": null
+  },
+  "charging-station-plug": {
+    "corner": null,
+    "slash": null
+  },
+  "charging-station-post": {
+    "slash": null
+  },
+  "chatbot": {
+    "slash": null
+  },
+  "check": {
+    "corner": null,
+    "slash": null
+  },
+  "checkup": {
+    "corner": null,
+    "slash": null
+  },
+  "chess": {
+    "slash": null,
+    "corner": null
+  },
+  "chess-bishop": {
+    "slash": null
+  },
+  "chess-king": {
+    "corner": null,
+    "slash": null
+  },
+  "chess-knight": {
+    "slash": null
+  },
+  "chess-queen": {
+    "slash": null
+  },
+  "chevron-down": {
+    "corner": null
+  },
+  "chevron-left": {
+    "corner": null
+  },
+  "chevron-up": {
+    "corner": null
+  },
+  "child-seat": {
+    "slash": null
+  },
+  "chocolate": {
+    "slash": null
+  },
+  "church": {
+    "slash": null
+  },
+  "cleaning": {
+    "slash": null
+  },
+  "clock": {
+    "slash": null
+  },
+  "close": {
+    "corner": null
+  },
+  "cloud-download": {
+    "slash": null
+  },
+  "cloud-sync": {
+    "corner": null
+  },
+  "cloud-upload": {
+    "slash": null
+  },
+  "cocktail": {
+    "corner": null
+  },
+  "coconut": {
+    "corner": null
+  },
+  "code-file": {
+    "slash": null
+  },
+  "coffee": {
+    "slash": null
+  },
+  "coffee-machine": {
+    "corner": null,
+    "slash": null
+  },
+  "collapse": {
+    "corner": null,
+    "slash": null
+  },
+  "color-swatches": {
+    "slash": null
+  },
+  "commit": {
+    "corner": null
+  },
+  "community-care": {
+    "slash": null
+  },
+  "compare": {
+    "slash": null
+  },
+  "component": {
+    "corner": null,
+    "slash": null
+  },
+  "concave-lens": {
+    "slash": null
+  },
+  "convertible": {
+    "corner": null,
+    "slash": null
+  },
+  "convex-lens": {
+    "slash": null
+  },
+  "copy-filled": {
+    "slash": null
+  },
+  "copyleft": {
+    "slash": null
+  },
+  "copyright": {
+    "slash": null
+  },
+  "corner-radius": {
+    "corner": null,
+    "slash": null
+  },
+  "corner-sofa-left": {
+    "slash": null
+  },
+  "corner-sofa-right": {
+    "corner": null,
+    "slash": null
+  },
+  "cow": {
+    "slash": null
+  },
+  "cream-tube": {
+    "slash": null
+  },
+  "croissant": {
+    "slash": null
+  },
+  "crop": {
+    "corner": null,
+    "slash": null
+  },
+  "cross": {
+    "slash": null
+  },
+  "cryptocurrency": {
+    "slash": null
+  },
+  "currency": {
+    "slash": null
+  },
+  "cursor": {
+    "corner": null,
+    "slash": null
+  },
+  "curtain": {
+    "slash": null
+  },
+  "dashboard": {
+    "slash": null
+  },
+  "data-export": {
+    "slash": null,
+    "corner": null
+  },
+  "data-import": {
+    "slash": null
+  },
+  "debug": {
+    "slash": null
+  },
+  "design-tokens": {
+    "corner": null
+  },
+  "desk-globe": {
+    "slash": null
+  },
+  "devices": {
+    "slash": null
+  },
+  "dining-table": {
+    "slash": null
+  },
+  "dinosaur": {
+    "slash": null
+  },
+  "directions-pin": {
+    "slash": null
+  },
+  "directions-sign": {
+    "slash": null
+  },
+  "discount-flame": {
+    "slash": null
+  },
+  "dislike": {
+    "corner": null,
+    "slash": null
+  },
+  "distribution-boxes": {
+    "slash": null,
+    "corner": null
+  },
+  "dna": {
+    "corner": null
+  },
+  "doctor": {
+    "corner": null
+  },
+  "dollar": {
+    "slash": null
+  },
+  "donation-box": {
+    "corner": null
+  },
+  "dot": {
+    "corner": null,
+    "slash": null
+  },
+  "drag-handle": {
+    "corner": null
+  },
+  "drawing-compass": {
+    "corner": null
+  },
+  "dress": {
+    "slash": null
+  },
+  "driver": {
+    "corner": null
+  },
+  "dropped-device": {
+    "slash": null,
+    "corner": null
+  },
+  "earrings": {
+    "slash": null
+  },
+  "edit-square": {
+    "slash": null
+  },
+  "electric-vehicle": {
+    "slash": null
+  },
+  "elevator": {
+    "slash": null
+  },
+  "engine": {
+    "slash": null
+  },
+  "eraser": {
+    "slash": null
+  },
+  "error": {
+    "slash": null
+  },
+  "euro": {
+    "slash": null
+  },
+  "exchange-rate": {
+    "corner": null,
+    "slash": null
+  },
+  "exit-full-screen": {
+    "corner": null,
+    "slash": null
+  },
+  "expand": {
+    "corner": null,
+    "slash": null
+  },
+  "external-link-arrow": {
+    "corner": null
+  },
+  "eyedropper": {
+    "slash": null
+  },
+  "face-mask": {
+    "slash": null
+  },
+  "family": {
+    "slash": null
+  },
+  "fan": {
+    "corner": null
+  },
+  "fast-forward": {
+    "corner": null,
+    "slash": null
+  },
+  "faucet": {
+    "slash": null
+  },
+  "female": {
+    "corner": null
+  },
+  "fence": {
+    "slash": null
+  },
+  "ferry": {
+    "corner": null
+  },
+  "file-changes": {
+    "slash": null
+  },
+  "file-shortcut": {
+    "slash": null
+  },
+  "file-type": {
+    "slash": null
+  },
+  "filter-off-funnel": {
+    "corner": null
+  },
+  "filter-off-sliders": {
+    "corner": null,
+    "slash": null
+  },
+  "fire-extinguisher": {
+    "slash": null
+  },
+  "first-page": {
+    "corner": null,
+    "slash": null
+  },
+  "flip": {
+    "corner": null,
+    "slash": null
+  },
+  "flip-flops": {
+    "slash": null
+  },
+  "flip-vertical": {
+    "corner": null,
+    "slash": null
+  },
+  "folder-shortcut": {
+    "corner": null,
+    "slash": null
+  },
+  "font": {
+    "slash": null
+  },
+  "foot-size": {
+    "slash": null
+  },
+  "footprints": {
+    "corner": null
+  },
+  "forklift": {
+    "slash": null
+  },
+  "form": {
+    "slash": null
+  },
+  "forward-message": {
+    "corner": null,
+    "slash": null
+  },
+  "foundation": {
+    "slash": null
+  },
+  "fountain": {
+    "slash": null
+  },
+  "fox": {
+    "slash": null
+  },
+  "fragile": {
+    "corner": null
+  },
+  "free-shipping": {
+    "slash": null
+  },
+  "frying-pan": {
+    "corner": null
+  },
+  "full-screen": {
+    "slash": null
+  },
+  "funnel-chart": {
+    "slash": null
+  },
+  "gear-shift": {
+    "slash": null
+  },
+  "ghost": {
+    "slash": null
+  },
+  "git-branch": {
+    "corner": null
+  },
+  "glasses": {
+    "corner": null,
+    "slash": null
+  },
+  "glove": {
+    "slash": null
+  },
+  "gold-bars": {
+    "slash": null,
+    "corner": null
+  },
+  "group-objects": {
+    "slash": null
+  },
+  "hair-dryer": {
+    "corner": null,
+    "slash": null
+  },
+  "hammer": {
+    "slash": null
+  },
+  "handshake": {
+    "slash": null
+  },
+  "hat": {
+    "slash": null,
+    "corner": null
+  },
+  "hazelnut": {
+    "slash": null
+  },
+  "heading": {
+    "corner": null
+  },
+  "headlight": {
+    "slash": null
+  },
+  "height": {
+    "corner": null,
+    "slash": null
+  },
+  "helicopter": {
+    "slash": null
+  },
+  "high-heel": {
+    "slash": null
+  },
+  "history": {
+    "slash": null
+  },
+  "honey": {
+    "slash": null
+  },
+  "hook": {
+    "corner": null,
+    "slash": null
+  },
+  "horse": {
+    "corner": null,
+    "slash": null
+  },
+  "hospital": {
+    "slash": null
+  },
+  "hot-dog": {
+    "slash": null
+  },
+  "hybrid": {
+    "corner": null
+  },
+  "ice-skate": {
+    "slash": null
+  },
+  "info": {
+    "slash": null
+  },
+  "instrument-cluster": {
+    "slash": null
+  },
+  "insurance": {
+    "slash": null
+  },
+  "investment": {
+    "slash": null
+  },
+  "iron": {
+    "slash": null
+  },
+  "italic": {
+    "slash": null
+  },
+  "jersey": {
+    "corner": null
+  },
+  "jewelry": {
+    "slash": null
+  },
+  "joystick": {
+    "slash": null,
+    "corner": null
+  },
+  "kick-scooter": {
+    "corner": null
+  },
+  "lab-test": {
+    "slash": null
+  },
+  "ladder": {
+    "slash": null
+  },
+  "lamp": {
+    "corner": null
+  },
+  "lasso": {
+    "slash": null
+  },
+  "last-page": {
+    "corner": null,
+    "slash": null
+  },
+  "leave-with-neighbor": {
+    "corner": null
+  },
+  "legal": {
+    "slash": null
+  },
+  "lemon": {
+    "corner": null,
+    "slash": null
+  },
+  "lesson": {
+    "slash": null
+  },
+  "letter-spacing": {
+    "slash": null
+  },
+  "line": {
+    "corner": null,
+    "slash": null
+  },
+  "line-chart": {
+    "corner": null,
+    "slash": null
+  },
+  "line-height": {
+    "corner": null
+  },
+  "link-broken": {
+    "slash": null
+  },
+  "lips": {
+    "slash": null
+  },
+  "lipstick": {
+    "corner": null
+  },
+  "loading": {
+    "corner": null
+  },
+  "loan": {
+    "slash": null
+  },
+  "log-out": {
+    "corner": null,
+    "slash": null
+  },
+  "low-battery": {
+    "slash": null
+  },
+  "low-volume": {
+    "corner": null,
+    "slash": null
+  },
+  "magic-wand": {
+    "slash": null
+  },
+  "magnet": {
+    "corner": null
+  },
+  "makeup-brush": {
+    "slash": null
+  },
+  "mascara": {
+    "slash": null
+  },
+  "maternity": {
+    "slash": null
+  },
+  "medal": {
+    "corner": null
+  },
+  "medicine": {
+    "slash": null
+  },
+  "meeting": {
+    "slash": null
+  },
+  "megaphone": {
+    "slash": null
+  },
+  "mention": {
+    "corner": null,
+    "slash": null
+  },
+  "menu-stepped": {
+    "corner": null,
+    "slash": null
+  },
+  "menu-three-lines": {
+    "corner": null
+  },
+  "menu-two-lines": {
+    "corner": null
+  },
+  "merge": {
+    "corner": null
+  },
+  "microscope": {
+    "slash": null
+  },
+  "mileage": {
+    "slash": null
+  },
+  "minus": {
+    "corner": null
+  },
+  "mirror": {
+    "corner": null
+  },
+  "moisture": {
+    "slash": null
+  },
+  "money-transfer": {
+    "corner": null,
+    "slash": null
+  },
+  "moon": {
+    "slash": null
+  },
+  "mop": {
+    "corner": null
+  },
+  "mosque": {
+    "slash": null
+  },
+  "move": {
+    "slash": null
+  },
+  "muscle": {
+    "corner": null,
+    "slash": null
+  },
+  "music-file": {
+    "slash": null
+  },
+  "my-location-arrow": {
+    "corner": null
+  },
+  "name-badge": {
+    "slash": null
+  },
+  "necklace": {
+    "corner": null
+  },
+  "nested-item": {
+    "corner": null,
+    "slash": null
+  },
+  "network": {
+    "slash": null
+  },
+  "next-track": {
+    "slash": null
+  },
+  "no-entry": {
+    "corner": null,
+    "slash": null
+  },
+  "noodles": {
+    "slash": null
+  },
+  "offline": {
+    "corner": null,
+    "slash": null
+  },
+  "old-person": {
+    "corner": null
+  },
+  "opacity": {
+    "slash": null
+  },
+  "option-key": {
+    "corner": null,
+    "slash": null
+  },
+  "orbit": {
+    "slash": null,
+    "corner": null
+  },
+  "out-of-stock": {
+    "corner": null,
+    "slash": null
+  },
+  "pacifier": {
+    "corner": null
+  },
+  "package-manager": {
+    "slash": null
+  },
+  "pagination": {
+    "corner": null,
+    "slash": null
+  },
+  "pants": {
+    "slash": null
+  },
+  "paragraph": {
+    "corner": null
+  },
+  "parking": {
+    "slash": null
+  },
+  "parking-meter": {
+    "corner": null
+  },
+  "passkey": {
+    "slash": null
+  },
+  "password": {
+    "slash": null
+  },
+  "pasta": {
+    "slash": null
+  },
+  "pause-bars": {
+    "slash": null
+  },
+  "pause-circle": {
+    "slash": null
+  },
+  "paw": {
+    "corner": null,
+    "slash": null
+  },
+  "pdf-file": {
+    "corner": null,
+    "slash": null
+  },
+  "performance": {
+    "slash": null
+  },
+  "pharmacy": {
+    "slash": null
+  },
+  "phone": {
+    "slash": null
+  },
+  "pillow": {
+    "slash": null
+  },
+  "pin": {
+    "corner": null
+  },
+  "pinch": {
+    "corner": null,
+    "slash": null
+  },
+  "pineapple": {
+    "slash": null
+  },
+  "pitcher": {
+    "slash": null
+  },
+  "pizza": {
+    "slash": null
+  },
+  "plane": {
+    "slash": null
+  },
+  "plate": {
+    "slash": null,
+    "corner": null
+  },
+  "play-circle": {
+    "slash": null
+  },
+  "playground-slide": {
+    "slash": null
+  },
+  "playing-card": {
+    "slash": null
+  },
+  "plug": {
+    "corner": null
+  },
+  "plug-in-hybrid": {
+    "slash": null
+  },
+  "plunger": {
+    "corner": null,
+    "slash": null
+  },
+  "podium": {
+    "slash": null
+  },
+  "police-car": {
+    "slash": null
+  },
+  "pound-sterling": {
+    "slash": null
+  },
+  "power-outlet": {
+    "slash": null
+  },
+  "praying-hands": {
+    "corner": null
+  },
+  "pre-order": {
+    "corner": null,
+    "slash": null
+  },
+  "previous-track": {
+    "corner": null,
+    "slash": null
+  },
+  "price-drop": {
+    "corner": null,
+    "slash": null
+  },
+  "prototype": {
+    "corner": null,
+    "slash": null
+  },
+  "pulse": {
+    "corner": null,
+    "slash": null
+  },
+  "puzzle": {
+    "slash": null
+  },
+  "question": {
+    "slash": null
+  },
+  "quote": {
+    "slash": null
+  },
+  "rabbit": {
+    "slash": null
+  },
+  "racing-car": {
+    "corner": null,
+    "slash": null
+  },
+  "radiator": {
+    "slash": null
+  },
+  "radio-button": {
+    "corner": null
+  },
+  "razor": {
+    "corner": null,
+    "slash": null
+  },
+  "redo": {
+    "corner": null
+  },
+  "regular-expression": {
+    "corner": null
+  },
+  "repeat": {
+    "corner": null,
+    "slash": null
+  },
+  "replace": {
+    "corner": null,
+    "slash": null
+  },
+  "reply": {
+    "corner": null,
+    "slash": null
+  },
+  "reward-points": {
+    "slash": null
+  },
+  "rewind": {
+    "corner": null,
+    "slash": null
+  },
+  "ring": {
+    "slash": null
+  },
+  "road": {
+    "slash": null
+  },
+  "rocket": {
+    "slash": null
+  },
+  "root-folder": {
+    "slash": null
+  },
+  "rose": {
+    "corner": null
+  },
+  "rotate-left": {
+    "corner": null
+  },
+  "rotate-right": {
+    "corner": null,
+    "slash": null
+  },
+  "rubber-stamp": {
+    "corner": null,
+    "slash": null
+  },
+  "rug": {
+    "slash": null
+  },
+  "ruler": {
+    "slash": null
+  },
+  "rupee": {
+    "slash": null
+  },
+  "safe": {
+    "slash": null
+  },
+  "sailboat": {
+    "slash": null
+  },
+  "salt": {
+    "slash": null
+  },
+  "sandwich": {
+    "corner": null,
+    "slash": null
+  },
+  "scarf": {
+    "corner": null
+  },
+  "school": {
+    "slash": null
+  },
+  "screwdriver": {
+    "slash": null
+  },
+  "search": {
+    "corner": null
+  },
+  "seat-belt": {
+    "corner": null,
+    "slash": null
+  },
+  "seat-selection": {
+    "slash": null
+  },
+  "section-sign": {
+    "corner": null,
+    "slash": null
+  },
+  "secure-payment": {
+    "slash": null
+  },
+  "select": {
+    "corner": null,
+    "slash": null
+  },
+  "separator": {
+    "corner": null,
+    "slash": null
+  },
+  "serum": {
+    "slash": null
+  },
+  "service-lift": {
+    "slash": null
+  },
+  "service-wrench": {
+    "slash": null
+  },
+  "shapes": {
+    "slash": null
+  },
+  "share-dots": {
+    "corner": null
+  },
+  "share-up": {
+    "slash": null
+  },
+  "shared-folder": {
+    "slash": null
+  },
+  "shock-absorber": {
+    "corner": null
+  },
+  "shoe": {
+    "slash": null
+  },
+  "shorts": {
+    "slash": null
+  },
+  "shovel": {
+    "slash": null
+  },
+  "shuffle": {
+    "corner": null
+  },
+  "side-panel": {
+    "corner": null,
+    "slash": null
+  },
+  "sign-language": {
+    "slash": null
+  },
+  "signature": {
+    "slash": null
+  },
+  "siren": {
+    "corner": null
+  },
+  "size-guide": {
+    "slash": null
+  },
+  "ski": {
+    "slash": null
+  },
+  "skirt": {
+    "slash": null
+  },
+  "skull": {
+    "slash": null,
+    "corner": null
+  },
+  "slice": {
+    "slash": null
+  },
+  "snow-tire": {
+    "slash": null
+  },
+  "snowman": {
+    "slash": null
+  },
+  "sock": {
+    "slash": null
+  },
+  "soft-drink": {
+    "slash": null
+  },
+  "sort": {
+    "corner": null,
+    "slash": null
+  },
+  "sort-ascending": {
+    "corner": null
+  },
+  "sort-descending": {
+    "corner": null,
+    "slash": null
+  },
+  "sound-circle": {
+    "slash": null
+  },
+  "sound-off-circle": {
+    "corner": null,
+    "slash": null
+  },
+  "sound-off-speaker": {
+    "corner": null,
+    "slash": null
+  },
+  "spacing": {
+    "corner": null,
+    "slash": null
+  },
+  "speaker": {
+    "slash": null
+  },
+  "split": {
+    "corner": null
+  },
+  "split-view": {
+    "slash": null
+  },
+  "spoon": {
+    "corner": null
+  },
+  "sports": {
+    "slash": null
+  },
+  "stairs": {
+    "slash": null
+  },
+  "step-counter": {
+    "slash": null
+  },
+  "sticker": {
+    "corner": null
+  },
+  "stock-chart": {
+    "slash": null,
+    "corner": null
+  },
+  "strikethrough": {
+    "corner": null
+  },
+  "subscript": {
+    "corner": null,
+    "slash": null
+  },
+  "subscription": {
+    "corner": null
+  },
+  "subway": {
+    "slash": null
+  },
+  "success": {
+    "corner": null,
+    "slash": null
+  },
+  "sunset": {
+    "slash": null
+  },
+  "superscript": {
+    "corner": null,
+    "slash": null
+  },
+  "surfing": {
+    "corner": null
+  },
+  "swap-arrows": {
+    "corner": null,
+    "slash": null
+  },
+  "swimming": {
+    "corner": null
+  },
+  "swimsuit": {
+    "corner": null,
+    "slash": null
+  },
+  "swipe": {
+    "corner": null
+  },
+  "sword": {
+    "slash": null
+  },
+  "sync": {
+    "corner": null
+  },
+  "takeout": {
+    "slash": null
+  },
+  "tax": {
+    "slash": null
+  },
+  "tea-turkish-glass": {
+    "slash": null
+  },
+  "teapot": {
+    "slash": null
+  },
+  "telescope": {
+    "slash": null
+  },
+  "tennis": {
+    "slash": null
+  },
+  "tent": {
+    "slash": null
+  },
+  "terminal": {
+    "slash": null
+  },
+  "text": {
+    "corner": null,
+    "slash": null
+  },
+  "theater": {
+    "slash": null
+  },
+  "thread": {
+    "slash": null
+  },
+  "tie": {
+    "slash": null,
+    "corner": null
+  },
+  "tile-view-four": {
+    "slash": null
+  },
+  "tile-view-one": {
+    "corner": null,
+    "slash": null
+  },
+  "tile-view-three": {
+    "slash": null
+  },
+  "tile-view-two": {
+    "slash": null
+  },
+  "timeline": {
+    "corner": null,
+    "slash": null
+  },
+  "toggle": {
+    "slash": null
+  },
+  "toll-booth": {
+    "slash": null
+  },
+  "toll-tag": {
+    "slash": null
+  },
+  "toothbrush": {
+    "slash": null
+  },
+  "tornado": {
+    "corner": null
+  },
+  "toy": {
+    "slash": null
+  },
+  "tractor": {
+    "slash": null
+  },
+  "tram": {
+    "slash": null
+  },
+  "trending-down": {
+    "corner": null,
+    "slash": null
+  },
+  "trending-up": {
+    "corner": null,
+    "slash": null
+  },
+  "trowel": {
+    "slash": null
+  },
+  "trumpet": {
+    "slash": null
+  },
+  "turkish-lira": {
+    "slash": null
+  },
+  "turning-circle": {
+    "corner": null,
+    "slash": null
+  },
+  "turtle": {
+    "slash": null
+  },
+  "underline": {
+    "corner": null,
+    "slash": null
+  },
+  "undo": {
+    "corner": null,
+    "slash": null
+  },
+  "unlisted-driver": {
+    "slash": null
+  },
+  "upload": {
+    "slash": null
+  },
+  "used-car": {
+    "slash": null
+  },
+  "vaccine": {
+    "slash": null
+  },
+  "vacuum-cleaner": {
+    "slash": null
+  },
+  "vase": {
+    "slash": null,
+    "corner": null
+  },
+  "vector": {
+    "slash": null
+  },
+  "verified": {
+    "corner": null
+  },
+  "video": {
+    "corner": null,
+    "slash": null
+  },
+  "video-file": {
+    "slash": null
+  },
+  "violin": {
+    "slash": null
+  },
+  "voice-assistant": {
+    "corner": null
+  },
+  "volcano": {
+    "slash": null
+  },
+  "vote": {
+    "slash": null
+  },
+  "warranty-shield": {
+    "slash": null
+  },
+  "watermelon": {
+    "slash": null
+  },
+  "wave": {
+    "corner": null
+  },
+  "weight": {
+    "corner": null
+  },
+  "wheelchair": {
+    "slash": null
+  },
+  "wine-glass": {
+    "slash": null
+  },
+  "workflow": {
+    "slash": null,
+    "corner": null
+  },
+  "yen": {
+    "slash": null
+  },
+  "zero-emissions-circle": {
+    "slash": null
+  },
+  "zero-emissions-crossed": {
+    "corner": null,
+    "slash": null
+  },
+  "zoom-in-magnifier": {
+    "slash": null
+  },
+  "zoom-out": {
+    "slash": null
+  }
+}

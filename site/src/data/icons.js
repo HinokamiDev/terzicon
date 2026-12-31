@@ -18,6 +18,11 @@ export const logoCount = icons.filter(({ logo }) => logo).length;
 export const iconCount = icons.length - logoCount;
 const byName = new Map(catalog.icons.map((icon) => [icon.name, icon]));
 export const findIcon = (name) => byName.get(name);
+/** The icon that is drawn already for an icon and a sign: "Delivered" for package and check. */
+export const findCombined = (base, sign) =>
+  catalog.icons.find(
+    (icon) => (icon.base === base && icon.sign === sign) || icon.stands === `${base} ${sign}`,
+  );
 
 export const iconsByTopic = topics.map((topic) => ({
   topic,

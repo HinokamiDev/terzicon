@@ -1,13 +1,9 @@
 // Everything there is to know about the icons, apart from their drawings. icons.json comes from here.
 import { sectors } from '../../data/sectors.js';
 import { topics } from '../../data/topics.js';
+import { componentName } from './component-name.js';
 
-/** "add-to-cart" → "AddToCart". A name cannot start with a digit: "3d-view" → "View3d". */
-export function componentName(name) {
-  const parts = name.split('-');
-  if (/^\d/.test(parts[0])) parts.push(parts.shift());
-  return parts.map((part) => part[0].toUpperCase() + part.slice(1)).join('');
-}
+export { componentName };
 
 const both = (value = {}) => ({ en: value.en || [], tr: value.tr || [] });
 
@@ -23,7 +19,7 @@ export function inOrder(names, curated) {
 
 function describe(library, name) {
   const icon = library.get(name);
-  const { about, variants, parent, mark, options } = icon;
+  const { about, variants, parent, mark, stands, combined, options } = icon;
   return {
     name,
     component: componentName(name),
@@ -38,6 +34,11 @@ function describe(library, name) {
     ...(variants ? { variants: Object.keys(variants) } : {}),
     ...(parent ? { variantOf: parent } : {}),
     ...(mark && !parent ? { base: mark.base, sign: mark.sign } : {}),
+    ...(stands ? { stands } : {}),
+    // Made for this set, because somebody asked for it: combine.js.
+    ...(combined ? { combined: true } : {}),
+    ...(combined && mark.variant ? { baseVariant: mark.variant } : {}),
+    ...(combined && mark.inside ? { inside: true } : {}),
     ...(options.mirrorInRtl ? { mirrorInRtl: true } : {}),
     ...(options.logo ? { logo: { color: options.color, ...about.logo } } : {}),
   };
@@ -60,6 +61,9 @@ export function createCatalog(library) {
     ),
   ]);
 }
+
+/** Entries for combinations such as "folder+minus", which are not in the catalog. */
+export const describeAll = (library, names) => names.map((name) => describe(library, name));
 
 /** Names in other sets, collected from the icon files: { "chevron.right": "chevron-right" } */
 export function collectAliases(library) {

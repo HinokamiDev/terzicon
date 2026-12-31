@@ -10,6 +10,9 @@ export const about = {
   },
 };
 
+/** The combination that this drawing stands for. */
+export const stands = 'filter off';
+
 export function draw(p) {
   const half = p.weight / 2;
   const b = p.roundCaps ? 22 - half : 22;

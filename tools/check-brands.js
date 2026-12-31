@@ -5,6 +5,7 @@ import os from 'node:os';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import sharp from 'sharp';
 import { BASE_BRAND, HEAVIEST, completeBrand } from '../packages/draw/brand.js';
+import { FACE_SIGNS, SIGNS, suits } from '../packages/draw/combine.js';
 import { loadIcons } from '../packages/draw/load.js';
 import { render } from '../packages/draw/render.js';
 import { loadFlattener } from '../packages/terzicon/src/flatten/load-skia.js';
@@ -31,10 +32,22 @@ async function compare(seconds, seed) {
       .extractChannel(3)
       .raw()
       .toBuffer();
+  /** An icon with a sign that suits it, such as "umbrella+off". */
+  const combined = () => {
+    for (;;) {
+      const name = oneOf(library.names);
+      const { mark, stands, variants, options } = library.get(name);
+      if (mark || stands || variants || options.logo) continue;
+      const signs = SIGNS.filter((sign) => suits(name, sign)).map((sign) => `${name}+${sign}`);
+      const inside = FACE_SIGNS.filter((sign) => suits(name, sign, true));
+      const all = [...signs, ...inside.map((sign) => `${name}+${sign}+inside`)];
+      if (all.length) return oneOf(all);
+    }
+  };
   const result = { drawn: 0, broken: [] };
   const end = Date.now() + seconds * 1000;
   while (Date.now() < end) {
-    const name = oneOf(library.names);
+    const name = random() < 0.35 ? combined() : oneOf(library.names);
     const radius = random() < 0.25 ? 0 : +(random() * 3.6).toFixed(2);
     const brand = {
       ...base,

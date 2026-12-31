@@ -5,7 +5,7 @@ import { checkSite, wait } from './with-site.js';
 
 const ICONS = [
   ...['ticket', 'cart', 'search', 'moon', 'account', 'star', 'store', 'notification', 'grid'],
-  ...['rocket', 'dot', 'barcode', 'logo-react'],
+  ...['rocket', 'dot', 'barcode', 'logo-react', 'folder', 'umbrella'],
 ];
 const LOOKS = {
   'first visit': '',
@@ -121,6 +121,34 @@ function prepare() {
   window.tryIcon = async (least) => {
     const problems = [];
     await settle();
+    // Every sign is another picture, on the icon and inside it, also when the icon is filled.
+    const signs = [...document.querySelectorAll('#signs label:not([hidden]) [name=sign]')];
+    const looks = [];
+    const see = async (what) => {
+      const picture = await paint('#large');
+      const twin = looks.find((other) => difference(other.picture, picture) < least);
+      if (twin) problems.push(`sign: ${what} looks like ${twin.what}`);
+      looks.push({ what, picture });
+    };
+    for (const kind of signs.length ? ['default', 'selected'] : []) {
+      const place = document.querySelector(`[name=kind][value=${kind}]`);
+      if (!place) continue;
+      await press(place);
+      for (const sign of signs) {
+        await press(sign);
+        if (!place.checked) break;
+        await see(`${kind} ${sign.value || 'none'}`);
+        const inside = document.querySelector('#sign-place:not([hidden]) [value=inside]');
+        if (!inside) continue;
+        await press(inside);
+        await see(`${kind} ${sign.value} inside`);
+        await press(document.querySelector('#sign-place [value=corner]'));
+      }
+    }
+    if (signs.length) {
+      await press(signs[0]);
+      await press(document.querySelector('[name=kind][value=default]'));
+    }
     const kinds = () =>
       [...document.querySelectorAll('[name=kind]')].filter((it) =>
         it.closest('label').checkVisibility(),

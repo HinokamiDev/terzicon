@@ -146,6 +146,41 @@ test('get puts chosen icons in one file for pages without a framework', () => {
   assert.match(run('get', 'cart', '--text', '400,500').error, /between 100 and 900/);
 });
 
+test('an icon and a sign make a new icon', () => {
+  const { code, out } = run('get', 'umbrella+off', 'folder+plus+inside', 'cart', '--out', 'made');
+  assert.equal(code, 0);
+  assert.match(out, /umbrella-off\.svg\n.*folder-plus-inside\.svg\n.*cart\.svg/);
+  assert.match(read('made/umbrella-off.svg'), /^<svg[^>]*>(<path [^>]*\/>)+<\/svg>/);
+  // What is drawn already comes as it is.
+  assert.match(run('get', 'package+check', '--out', 'made').out, /delivered\.svg/);
+  assert.match(run('get', 'folder-minus', '--format', 'react', '--out', 'made').out, /FolderMinus/);
+});
+
+test('a sign that ruins an icon is refused, with one that works', () => {
+  const { code, error } = run('get', 'clock+off');
+  assert.equal(code, 1);
+  assert.match(error, /clock\+off: .* This works: clock\+cross/);
+  assert.match(run('get', 'giraffe+off').error, /No icon "giraffe\+off"/);
+  // One wrong name among several: the message is about that one only.
+  const mixed = run('get', 'rain+off', 'folder+minus', 'reminder+off');
+  assert.equal(mixed.code, 1);
+  assert.match(mixed.error, /^No icon "reminder\+off"/);
+  assert.doesNotMatch(mixed.error, /rain|folder\+minus/);
+});
+
+test('search offers a combination after its own answers', () => {
+  assert.match(run('ara', 'şemsiye kapalı').out, /\numbrella\+off kurulabilir: npx terzicon get/);
+  assert.match(run('search', 'umbrella+off').out, /^umbrella\+off can be made/);
+  assert.doesNotMatch(run('ara', 'kamera kapalı').out, /kurulabilir/); // drawn: camera-off
+  // An overcast sky is "kapalı" too, but this is the name of an icon and a sign.
+  assert.match(run('ara', 'bulut kapalı').out, /cloud\+off kurulabilir/);
+  assert.doesNotMatch(run('ara', 'dil değiştir').out, /kurulabilir/);
+  assert.match(run('search', 'camera+off').out, /^camera-off /);
+  const [{ combine, icons }] = JSON.parse(run('search', 'umbrella+off', '--json').out);
+  assert.equal(combine.name, 'umbrella+off');
+  assert.deepEqual(icons, []);
+});
+
 test('--json is for programs', () => {
   const [answer] = JSON.parse(run('search', 'home', '--json').out);
   assert.equal(answer.icons[0].component, 'Home');

@@ -11,6 +11,9 @@ export const about = {
 
 export const mark = { base: 'notification', sign: 'cross' };
 
+/** The combination that this drawing stands for. */
+export const stands = 'notification off';
+
 /** What people type when they look for this icon. Search uses it, the icon page does not show it. */
 // prettier-ignore
 export const phrases = {

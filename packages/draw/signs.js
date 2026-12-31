@@ -20,6 +20,8 @@ const pointed = (points, p) => line(points, noRadius(p));
 export const signs = {
   plus: (p, { square }) => ({ lines: [`M0 ${-square}V${square}M${-square} 0H${square}`] }),
 
+  minus: (p, { square }) => ({ lines: [`M${-square} 0H${square}`] }),
+
   cross(p, { square }) {
     const reach = square * 0.78;
     return {
@@ -186,6 +188,8 @@ export function roomShapes(sign, reach, gap, weight) {
       return [box(3.7, 4.2, 3.7 + gap)];
     case 'truck':
       return [box(6.6, 4, 1 + gap)];
+    case 'minus':
+      return [box(reach, weight / 2, weight / 2 + gap)];
     case 'incoming':
     case 'outgoing':
       return [box(reach, reach, gap + 0.6)];

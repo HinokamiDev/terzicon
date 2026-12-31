@@ -29,12 +29,13 @@ const OPTIONS = {
   overwrite: 'uzerine',
   json: 'json',
   lang: 'dil',
+  add: 'ekle',
 };
 
 const SWITCHES = new Set(['refresh', 'overwrite', 'json']);
 const EVERYWHERE = ['json', 'lang'];
 export const ALLOWED = {
-  adapt: ['sector', 'name', 'out', 'refresh', 'ink', 'accent', 'corner', 'weight', 'theme'],
+  adapt: ['sector', 'add', 'name', 'out', 'refresh', 'ink', 'accent', 'corner', 'weight', 'theme'],
   search: [],
   get: ['size', 'state', 'format', 'text', 'color', 'accent', 'out', 'overwrite'],
   list: [],

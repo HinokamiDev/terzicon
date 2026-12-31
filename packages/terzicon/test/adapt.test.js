@@ -72,6 +72,28 @@ const options = { skip, concurrency: IS_WINDOWS ? 3 : true };
 
 test('adapt', options, async (t) => {
   await Promise.all([
+    t.test('adds combinations and keeps them in later runs', async (t) => {
+      const { adapt, run, read, brand, exists } = workspace(t);
+      const site = `http://${host}/`;
+      const { code, out } = await adapt(site, '--add', 'umbrella+off, store+lock, package+check');
+      assert.equal(code, 0);
+      assert.match(out, /Added: umbrella-off, store-lock, delivered/);
+      assert.deepEqual(brand().added, ['umbrella-off', 'store-lock', 'delivered']);
+      assert.match(read('set/react/index.js'), /export const UmbrellaOff = /);
+      assert.ok(exists('set/svg/store-lock-selected-16.svg'));
+      const icons = JSON.parse(read('set/icons.json')).icons;
+      const { label, sign } = icons.find(({ name }) => name === 'store-lock');
+      assert.deepEqual([label.en, label.tr, sign], ['Store, locked', 'Mağaza, kilitli', 'lock']);
+
+      const again = await run('adapt', site, '--out', 'set', '--add', 'card+off');
+      assert.equal(again.code, 0);
+      assert.deepEqual(brand().added.slice(-2), ['delivered', 'card-off']);
+      assert.ok(exists('set/svg/umbrella-off-24.svg') || exists('set/svg/umbrella-off.svg'));
+
+      const wrong = await run('adapt', site, '--out', 'set', '--add', 'clock+off, giraffe+off');
+      assert.equal(wrong.code, 1);
+      assert.match(wrong.error, /clock\+cross[\s\S]*giraffe\+off/);
+    }),
     t.test('leaves the folder of another project alone', async (t) => {
       const { adapt, read, write } = workspace(t);
       write('set/brand.json', '{"company":"ACME"}');

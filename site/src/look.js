@@ -7,6 +7,7 @@ import {
   completeBrand,
   textMetrics,
 } from '../../packages/draw/brand.js';
+import { FACE_SIGNS, INSIDE, fitOf, suits } from '../../packages/draw/combine.js';
 import { render } from '../../packages/draw/render.js';
 import { belongsTo, sectors } from '../../packages/terzicon/data/sectors.js';
 import { contrast } from '../../packages/terzicon/src/measure/color.js';
@@ -185,6 +186,36 @@ export const drawExactly = (brand, name, { state, size = 24, textWeight, width =
 
 /** The drawing that a brand uses for a name: "cart" is "cart-bag" for one and "cart-wheels" for another. */
 export const drawingFor = (brand, name) => library.resolve(name, brand).name;
+
+/** Signs in the order of the icon page: what people ask for most comes first. */
+export const SIGN_ORDER = [
+  ...['off', 'plus', 'minus', 'check', 'cross', 'lock', 'search', 'clock', 'alert', 'heart'],
+  ...['pencil', 'arrow', 'down', 'swap', 'incoming', 'outgoing', 'truck'],
+];
+
+/** Whether a drawing can take signs at all. Logos cannot, and neither can an icon that has one. */
+export function takesSigns(name) {
+  const { mark, stands, options } = library.get(name);
+  return !mark && !stands && !options.logo;
+}
+export function signsOf(name) {
+  if (!takesSigns(name)) return [];
+  // A bell that is off and one that is canceled are the same drawing. It is there once.
+  const drawings = new Set();
+  return SIGN_ORDER.filter((sign) => {
+    if (!suits(name, sign)) return false;
+    const { drawing } = combination(name, sign);
+    return !drawings.has(drawing) && drawings.add(drawing);
+  });
+}
+export const hasFaceFor = (name, sign) => !!fitOf(name).face && FACE_SIGNS.includes(sign);
+
+/** An icon with a sign: the name of its drawing, and how to ask for it. */
+export function combination(name, sign, isInside) {
+  const spelled = `${name}+${sign}${isInside ? `+${INSIDE}` : ''}`;
+  const { name: drawing, combined } = library.get(spelled);
+  return { spelled: combined ? spelled : drawing, drawing };
+}
 
 /** On the wall, icons of the chosen sector stand out in the accent color. */
 export const drawOnWall = (brand, name, isOwn) =>
