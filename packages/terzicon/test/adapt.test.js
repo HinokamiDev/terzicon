@@ -128,6 +128,18 @@ test('adapt', options, async (t) => {
       assert.match(error, /The browser did not start/);
     }),
 
+    t.test('tries a slow browser a second time', { skip: IS_WINDOWS }, async (t) => {
+      const { adapt, extra, write, path: at, brand } = workspace(t);
+      // The first start hangs, the second one is the real browser.
+      const script = `#!/bin/sh\nif [ -e "${at('tried')}" ]; then exec "${findBrowser()}" "$@"; fi\n: > "${at('tried')}"\nsleep 60\n`;
+      write('browser', script);
+      fs.chmodSync(at('browser'), 0o755);
+      Object.assign(extra, { CHROME_PATH: at('browser'), TERZICON_START: '6000' });
+      const { code } = await adapt(`http://${host}/`);
+      assert.equal(code, 0);
+      assert.ok(!brand().reasons.some(({ id }) => id === 'by-hand'));
+    }),
+
     t.test('stops at a brand.json it cannot read', async (t) => {
       const { adapt, read, write } = workspace(t);
       write('set/brand.json', '{ broken');

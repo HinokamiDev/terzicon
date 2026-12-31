@@ -1,14 +1,18 @@
 // How every icon takes a sign: node tools/measure-fits.js
-// With --check it only says which entries of the list are out of date.
+// All of them take about five minutes. With --check it takes another sample every time and only says
+// whether the list still holds.
 // Writes packages/draw/fits.js. The sign goes where the icon loses least, and nowhere when what is left
 // falls apart. Numbers cannot tell whether a picture is still understood, so every icon was looked at
 // as well: what that showed is in tools/fits-by-eye.json, which wins.
 import fs from 'node:fs';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
 import prettier from 'prettier';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { BASE_BRAND, completeBrand } from '../packages/draw/brand.js';
+import { FITS } from '../packages/draw/fits.js';
+import { OFF, SIGNS } from '../packages/draw/combine.js';
 import { loadIcons } from '../packages/draw/load.js';
 import { render } from '../packages/draw/render.js';
 import { brands } from './brands.js';
@@ -42,7 +46,9 @@ function isUnderSign(cell, { place }, { weight }) {
   return Math.abs(away) / Math.SQRT2 < weight / 2 + 0.4;
 }
 
+const SAMPLE = 80;
 const CRUMB = 1.3; // square units; the dot of an i has 5
+const CORNER_SIGNS = SIGNS.filter((sign) => sign !== OFF);
 const LEAST_KEPT = { corner: 0.6, slash: 0.45 };
 const MOST_CRUMBS = { corner: 0, slash: 1 };
 /** The usual place wins unless another one is better by this much: signs should stand in one place. */
@@ -176,6 +182,19 @@ async function measure(names) {
       ['down', { sign: 'off', place: 'across' }],
       ['up', { sign: 'off', place: 'across-up' }],
     ]);
+    const piecesOfDrawing = (from, brand, hasSign) =>
+      piecesOf(
+        fillGrid([
+          flatten(render(from, name, brand), { hasSign })
+            .map(([, data]) => data)
+            .join(''),
+        ]),
+      );
+    const known = new Map();
+    const piecesIn = (brand) => {
+      if (!known.has(brand)) known.set(brand, piecesOfDrawing(library, brand, false));
+      return known.get(brand);
+    };
     // The four brands of the tests use every setting there is. No crumb may be left in any of them.
     const isWhole = (sign, place) =>
       Object.values(brands).every((brand) => {
@@ -187,15 +206,7 @@ async function measure(names) {
             place,
           }),
         };
-        const pieces = (from, hasSign) =>
-          piecesOf(
-            fillGrid([
-              flatten(render(from, name, brand), { hasSign })
-                .map(([, data]) => data)
-                .join(''),
-            ]),
-          );
-        const before = pieces(library, false);
+        const before = piecesIn(brand);
         const wasThere = (piece) =>
           before.some(
             (old) =>
@@ -204,11 +215,20 @@ async function measure(names) {
               Math.abs(old.top - piece.top) < 0.3,
           );
         const least = Math.min(brand.weight, 2.4) ** 2 * (brand.contrast || 1) * 0.7;
-        return !pieces(trial, true).some(
+        return !piecesOfDrawing(trial, brand, true).some(
           (piece) => piece.area > 0.02 && piece.area < least && !wasThere(piece),
         );
       });
-    if (!settled.has(name) && !isWhole('check', corner.key)) corner.crumbs = Infinity;
+    // Signs differ in shape: a truck is wider than a check mark, and an arrow cuts elsewhere.
+    const fails = (sign) =>
+      !isWhole(sign, corner.key) ||
+      lossOf(name, wholes, { sign, place: corner.key }, 'corner').kept < LEAST_KEPT.corner;
+    const isPossible =
+      settled.has(name) ||
+      (corner.kept >= LEAST_KEPT.corner && corner.crumbs <= MOST_CRUMBS.corner);
+    const ruined = isPossible ? CORNER_SIGNS.filter(fails) : [];
+    // An icon that takes only a few of them takes none: nobody could learn which.
+    if (ruined.length > CORNER_SIGNS.length / 2 && !settled.has(name)) corner.crumbs = Infinity;
     if (!isWhole('off', slash.key === 'up' ? 'across-up' : 'across')) slash.crumbs = Infinity;
     const shapes = STYLES.map((style) => library.shapesOf(name, style).shape);
     const face =
@@ -230,12 +250,12 @@ async function measure(names) {
             }),
           )
         : null;
-    return [name, { corner, slash, face }];
+    return [name, { corner, slash, face, not: ruined }];
   });
 }
 
 /** Only what differs from the usual. */
-function entryOf({ corner, slash, face }, seen = {}) {
+function entryOf({ corner, slash, face, not }, seen = {}) {
   const pick = (group, { key, kept, crumbs }) =>
     kept >= LEAST_KEPT[group] && crumbs <= MOST_CRUMBS[group] ? key : null;
   const fit = {
@@ -247,15 +267,18 @@ function entryOf({ corner, slash, face }, seen = {}) {
   if (fit.corner === 'bottom') delete fit.corner;
   if (fit.slash === 'down') delete fit.slash;
   if (!fit.face) delete fit.face;
+  if (fit.corner !== null && not.length) fit.not = not;
   return fit;
 }
 
 if (isMainThread) {
   const library = await loadIcons();
-  const names = library.names.filter((name) => {
+  const checkOnly = process.argv.includes('--check');
+  const all = library.names.filter((name) => {
     const { mark, stands, options, variants } = library.get(name);
     return !mark && !stands && !options.logo && !variants;
   });
+  const names = checkOnly ? all.sort(() => Math.random() - 0.5).slice(0, SAMPLE) : all;
   const count = Math.max(1, os.availableParallelism() - 2);
   const parts = await Promise.all(
     Array.from({ length: count }, (_, part) => {
@@ -270,31 +293,33 @@ if (isMainThread) {
   const results = Object.fromEntries(parts.flat());
   if (process.env.RAW) fs.writeFileSync(process.env.RAW, JSON.stringify(results));
   const seen = fs.existsSync(BY_EYE) ? JSON.parse(fs.readFileSync(BY_EYE, 'utf8')) : {};
-  const unknown = Object.keys(seen).filter((name) => !results[name]);
+  const unknown = Object.keys(seen).filter((name) => !all.includes(name));
   if (unknown.length) throw new Error(`fits-by-eye.json knows icons that are gone: ${unknown}`);
+  if (checkOnly) {
+    const same = (name) => isDeepStrictEqual(entryOf(results[name], seen[name]), FITS[name] || {});
+    const changed = names.filter((name) => !same(name));
+    if (changed.length) {
+      console.log(`These take signs differently now: ${changed.join(', ')}`);
+      console.log('Measure them again: node tools/measure-fits.js');
+    } else console.log(`${names.length} icons take their signs as the list says`);
+    process.exit(changed.length ? 1 : 0);
+  }
   const lines = names
     .sort()
     .map((name) => [name, entryOf(results[name], seen[name])])
     .filter(([, fit]) => Object.keys(fit).length)
     .map(([name, fit]) => {
       const inner = Object.entries(fit).map(([key, value]) => {
-        const text = Array.isArray(value) ? `[${value.join(', ')}]` : value && `'${value}'`;
+        const text = Array.isArray(value)
+          ? `[${value.map((it) => (typeof it === 'string' ? `'${it}'` : it)).join(', ')}]`
+          : value && `'${value}'`;
         return `${key}: ${text}`;
       });
       return `  ${/^[a-z]+$/.test(name) ? name : `'${name}'`}: { ${inner.join(', ')} },`;
     });
   const written = await format(
-    `// How each icon takes a sign, where it differs from the usual. Written by tools/measure-fits.js.\n\n/** @type {Record<string, { corner?: string | null, slash?: string | null, face?: number[] }>} */\nexport const FITS = {\n${lines.join('\n')}\n};\n`,
+    `// How each icon takes a sign, where it differs from the usual. Written by tools/measure-fits.js.\n\n/** @type {Record<string, { corner?: string | null, slash?: string | null, face?: number[], not?: string[] }>} */\nexport const FITS = {\n${lines.join('\n')}\n};\n`,
   );
-  if (process.argv.includes('--check')) {
-    if (fs.readFileSync(FILE, 'utf8') === written)
-      console.log('Every icon knows how it takes a sign');
-    else {
-      console.log('An icon has changed. See how it takes a sign: node tools/measure-fits.js');
-      process.exitCode = 1;
-    }
-    process.exit();
-  }
   fs.writeFileSync(FILE, written);
   const without = (key) => names.filter((name) => entryOf(results[name], seen[name])[key] === null);
   console.log(

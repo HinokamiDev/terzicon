@@ -12,6 +12,7 @@ export class MeasureError extends Error {
   constructor(code, detail = '') {
     super(`${code} ${detail}`.trim());
     this.code = code;
+    this.detail = detail;
   }
 }
 
@@ -211,7 +212,17 @@ function createPage({ send, listeners }, sessionId, targetId, mainFrame) {
   };
 }
 
+/** On a slow computer the first start can take longer than anybody waits. The second one is quick. */
 export async function openBrowser() {
+  try {
+    return await startBrowser();
+  } catch (error) {
+    if (error.code !== 'browser-start' || error.detail) throw error;
+    return startBrowser();
+  }
+}
+
+async function startBrowser() {
   if (typeof WebSocket === 'undefined') throw new MeasureError('old-node');
   const file = findBrowser();
   if (!file) throw new MeasureError('no-browser');

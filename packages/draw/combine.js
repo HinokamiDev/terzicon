@@ -72,14 +72,14 @@ export function parseCombination(name) {
   return { base: dash[1], sign: dash[2], inside: isInside };
 }
 
-/** How an icon takes signs: { corner, slash, face }. What is null does not work for it. */
+/** How an icon takes signs. What is null does not work for it, and `not` lists single signs. */
 export const fitOf = (name) => ({ corner: 'bottom', slash: 'down', face: null, ...FITS[name] });
 
 /** Whether an icon still says what it is with this sign. */
 export function suits(name, sign, inside = false) {
-  const { corner, slash, face } = fitOf(name);
+  const { corner, slash, face, not } = fitOf(name);
   if (inside) return !!face && FACE_SIGNS.includes(sign);
-  return !!(sign === OFF ? slash : corner);
+  return !!(sign === OFF ? slash : corner && !not?.includes(sign));
 }
 
 /** Another way to say much the same, for an icon that a sign does not suit. */

@@ -10,6 +10,7 @@ Names of icons and components never change. Everything else follows [semantic ve
   - The website has "Add a sign" on the page of every icon that can take one
 - Where a sign would ruin an icon the command says so and names one that works. All 1,012 drawings were measured in several brands
 - A new sign: minus
+- `adapt` tries a slow browser a second time before it gives up
 - What is drawn already is found by its parts: `package+check` is `delivered`
 
 ## 0.1.2, 27 December 2026
