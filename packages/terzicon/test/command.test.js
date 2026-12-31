@@ -24,25 +24,25 @@ const read = (file) => fs.readFileSync(path.join(folder, file), 'utf8');
 const TURKISH = /[çğıöşüÇĞİÖŞÜ]/;
 
 test('search answers briefly', () => {
-  const { code, out } = run('search', 'return a product, test drive, submarine');
+  const { code, out } = run('search', 'return a product, test drive, scorpion');
   assert.equal(code, 0);
   assert.equal(
     out,
-    'return a product: return\ntest drive: test-drive\nsubmarine: not drawn yet (closest ship)',
+    'return a product: return\ntest drive: test-drive\nscorpion: not drawn yet (closest spider)',
   );
   assert.ok(run('search', 'cart').out.length < 300);
 });
 
 test('both languages work, and each stays in its own', () => {
   assert.match(run('ara', 'kargom nerede').out, /^track-order {2}Sipariş takibi/);
-  assert.match(run('ara', 'zürafa').out, /henüz çizilmedi/);
-  assert.match(run('search', 'giraffe', '--lang', 'tr').out, /henüz çizilmedi/);
+  assert.match(run('ara', 'tavus kuşu').out, /henüz çizilmedi/);
+  assert.match(run('search', 'peacock', '--lang', 'tr').out, /henüz çizilmedi/);
   for (const args of [
     ['help'],
-    ['search', 'giraffe'],
+    ['search', 'peacock'],
     ['search'],
     ['get'],
-    ['get', 'giraffe'],
+    ['get', 'peacock'],
     ['get', 'menu', '--state', 'selected'],
     ['get', 'cart', '--size', '7'],
     ['get', 'cart', '--nope'],
@@ -160,7 +160,7 @@ test('a sign that ruins an icon is refused, with one that works', () => {
   const { code, error } = run('get', 'clock+off');
   assert.equal(code, 1);
   assert.match(error, /clock\+off: .* This works: clock\+cross/);
-  assert.match(run('get', 'giraffe+off').error, /No icon "giraffe\+off"/);
+  assert.match(run('get', 'peacock+off').error, /No icon "peacock\+off"/);
   // One wrong name among several: the message is about that one only.
   const mixed = run('get', 'rain+off', 'folder+minus', 'reminder+off');
   assert.equal(mixed.code, 1);

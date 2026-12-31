@@ -57,3 +57,30 @@ test('icons with a sign survive the operations that Skia tends to break', async 
   }
   assert.equal(stats.broken, 0);
 });
+
+test('a line whose two ends just touch stays a ring', () => {
+  const ring =
+    'M11.952 6.445A1.3 1.3 0 0 1 11.717 6.767L6.767 11.717A1.3 1.3 0 0 1 4.929 11.717L2.242 9.03A1.3 1.3 0 0 1 2.242 7.192L7.192 2.242A1.3 1.3 0 0 1 9.03 2.242L11.717 4.929A1.3 1.3 0 0 1 11.952 5.251';
+  const area = (width) =>
+    areaOfOnly(wrap(`<path d="${ring}" fill="none" stroke="#000" stroke-width="${width}"/>`));
+  near(area(2.6), (area(2.55) + area(2.65)) / 2, 0.3);
+});
+
+test('a line that ends just around a corner has no notch', async () => {
+  const library = await loadIcons();
+  const brand = completeBrand({ ...BASE_BRAND, radius: 0, weight: 1.72, roundCaps: false });
+  const svg = render(library, 'stairs+incoming', brand, { size: 48, textWeight: 700 });
+  // The upper steps have eight corners. A notch would add two.
+  const [upper] = flatten(svg)[0][1].split('Z');
+  assert.equal(upper.match(/L/g).length, 8);
+});
+
+test('the room for a sign is cut out of a slanted area too', async () => {
+  const library = await loadIcons();
+  for (const weight of [1.3, 1.6, 2.16, 2.8]) {
+    const brand = completeBrand({ ...BASE_BRAND, radius: 0, weight, roundCaps: true });
+    const options = { state: 'selected', size: 20, textWeight: 300 };
+    flatten(render(library, 'screwdriver+search', brand, options), { hasSign: true });
+  }
+  assert.equal(stats.broken, 0);
+});

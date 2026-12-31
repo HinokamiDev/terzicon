@@ -90,9 +90,9 @@ test('adapt', options, async (t) => {
       assert.deepEqual(brand().added.slice(-2), ['delivered', 'card-off']);
       assert.ok(exists('set/svg/umbrella-off-24.svg') || exists('set/svg/umbrella-off.svg'));
 
-      const wrong = await run('adapt', site, '--out', 'set', '--add', 'clock+off, giraffe+off');
+      const wrong = await run('adapt', site, '--out', 'set', '--add', 'clock+off, peacock+off');
       assert.equal(wrong.code, 1);
-      assert.match(wrong.error, /clock\+cross[\s\S]*giraffe\+off/);
+      assert.match(wrong.error, /clock\+cross[\s\S]*peacock\+off/);
     }),
     t.test('leaves the folder of another project alone', async (t) => {
       const { adapt, read, write } = workspace(t);

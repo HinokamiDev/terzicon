@@ -705,7 +705,10 @@
   },
   {
     "icon": "delete",
-    "questions": ["garbage"]
+    "questions": ["garbage"],
+    "accept": {
+      "1": ["delete", "trash-full"]
+    }
   },
   {
     "icon": "delete",
@@ -1125,7 +1128,7 @@
     "icon": "edit",
     "questions": ["kalem"],
     "accept": {
-      "1": ["edit", "pen-tool"]
+      "1": ["edit", "pen-tool", "pen"]
     }
   },
   {
@@ -1811,7 +1814,7 @@
     "icon": "baby",
     "questions": ["çocuk"],
     "accept": {
-      "1": ["baby", "young-person", "toy"]
+      "1": ["baby", "young-person", "toy", "child"]
     }
   },
   {

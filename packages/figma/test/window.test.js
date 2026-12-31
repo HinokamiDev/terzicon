@@ -83,7 +83,7 @@ test('it opens with the plain set and finds icons in everyday words', async () =
     const { plugin } = globalThis;
     const names = plugin.names().length;
     const answers = {};
-    for (const query of ['where is my order', 'kargom nerede', 'chevron.right', 'giraffe']) {
+    for (const query of ['where is my order', 'kargom nerede', 'chevron.right', 'peacock']) {
       plugin.change('#search', query);
       answers[query] = [plugin.names()[0], plugin.text('#results')];
     }
@@ -97,7 +97,7 @@ test('it opens with the plain set and finds icons in everyday words', async () =
   assert.equal(found.answers['where is my order'][0], 'track-order');
   assert.equal(found.answers['kargom nerede'][0], 'track-order');
   assert.equal(found.answers['chevron.right'][0], 'chevron-right');
-  assert.match(found.answers.giraffe[1], /not drawn yet/i);
+  assert.match(found.answers.peacock[1], /not drawn yet/i);
   await page.close();
 });
 

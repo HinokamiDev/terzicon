@@ -41,7 +41,7 @@ No brand yet? `npm i terzicon` gives you the plain set with the same components.
 - **24, 20 and 16 pixels are separate drawings.** Small ones have heavier lines and fewer details.
 - **Two colors without coloring.** `--state two-tone` keeps the outline and gives the right small part your accent.
 - **You can search the way you talk.** `npx terzicon search "where is my order"` finds `track-order`, in English and Turkish. Names from SF Symbols and Lucide work too.
-- **It says when it does not have something.** `Giraffe: not drawn yet`, and then the closest ones by name, instead of a wrong animal without a word.
+- **It says when it does not have something.** `Peacock: not drawn yet`, and then the closest ones by name, instead of a wrong bird without a word.
 - **Logos too.** React, Instagram, Visa and about 150 more, in their official shape and in your color. They belong to their owners: [where they are from](logos/logos.json).
 - **AI tools can use it.** Start with `skill/SKILL.md` in the npm package: build the set of the brand first, then search it. `npx terzicon skill` writes the same file for Claude Code; `search`, `list`, `get` and `adapt` have `--json`.
 

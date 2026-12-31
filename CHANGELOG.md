@@ -2,6 +2,13 @@
 
 Names of icons and components never change. Everything else follows [semantic versioning](https://semver.org).
 
+## 0.3.0, 1 January 2027
+
+- 158 new icons, about 1,180 in all: animals from lion to dolphin, simit, baklava, cezve, the evil eye bead, waving hand, broken heart, monitor, webcam, donut chart, submarine, saxophone and more
+- A line that is cut just around a square corner has no small notch any more. It showed in brands with sharp corners on a few icons with a sign, such as `stairs+incoming`
+- The room for a sign is cut out of `screwdriver+search` in brands with sharp corners too
+- An outline whose two ends just touch is no longer filled, such as the hammer of `auction+swap` at one exact line weight
+
 ## 0.2.0, 31 December 2026
 
 - Icons made of two: `camera+off`, `folder+plus`, `card+lock`. There are 17 signs. They stand in a corner, a few icons take them on their face (`folder+plus+inside`), and `+off` crosses the icon out. A combination has every state, size and font weight of a drawn icon

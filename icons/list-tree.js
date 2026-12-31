@@ -47,7 +47,7 @@ export const phrases = {
     'drill down', 'json tree', 'topic outline', 'steps with substeps',
   ],
   tr: [
-    'ağaç yapısı', 'klasör ağacı', 'dosya ağacı', 'alt alta dallanan liste', 'üst ve alt öğe',
+    'ağaç yapısı', 'dosya ağacı', 'alt alta dallanan liste', 'üst ve alt öğe',
     'çok kademeli liste', 'alt maddeler', 'site haritası', 'kategori ağacı', 'dizin yapısı',
     'dallanma', 'alt kategoriler', 'içindekiler yapısı', 'kırılımlı liste', 'girintili liste',
     'hepsini genişlet', 'iç içe maddeler', 'soy ağacı gibi liste', 'alt klasörleri göster',

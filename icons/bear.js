@@ -40,7 +40,7 @@ export const phrases = {
   en: [
     'bear', 'bear face', 'grizzly', 'brown bear', 'black bear', 'polar bear', 'wildlife',
     'hibernation', 'winter sleep', 'forest animal', 'honey lover', 'bear head', 'growl',
-    'wild bear', 'bear market', 'beware of bears', 'bear cub', 'cuddly toy', 'panda', 'bear tracks',
+    'wild bear', 'bear market', 'beware of bears', 'bear cub', 'cuddly toy', 'bear tracks',
     'three bears story', 'national park warning', 'sleeps all winter', 'raids the campsite',
     'round ears furry', 'bear hug', 'kodiak', 'cave animal',
   ],

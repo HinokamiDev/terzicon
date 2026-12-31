@@ -416,6 +416,17 @@ export function endBefore(data, room, { weight, contrast = 1, inner, round: roun
             place = spot(pieces[inward], inward, step > 0 ? 1 : 0);
           }
         }
+        // Just around a square corner a flat end leaves a notch in the line before it: the line ends at
+        // the corner then. A pointed corner keeps its tip.
+        const next = place.index - step;
+        if (!roundEnds && pieces.length > 1 && (closed || pieces[next])) {
+          const inward = (next + pieces.length) % pieces.length;
+          const turn = spot(pieces[place.index], place.index, step > 0 ? 0 : 1);
+          const before = spot(pieces[inward], inward, step > 0 ? 1 : 0);
+          const along = turn.normal[0] * before.normal[0] + turn.normal[1] * before.normal[1];
+          const left = Math.hypot(place.x - turn.x, place.y - turn.y);
+          if (Math.abs(along) < 0.3 && left < measure(before).width / 2) place = before;
+        }
         return { place, trimmed: true };
       });
       const [begin, end] = stops;

@@ -31,6 +31,7 @@ function parseSvg(svg) {
 // Skia breaks some shapes when two edges almost touch. When a result does not cover what it should, the
 // shape is turned or moved by about a hundredth of a unit and the operation runs again.
 const TURNS = [0, 1e-4, -1e-4, 2.3e-4, -2.3e-4, 5e-4, -5e-4, 9e-4, -9e-4];
+const BOTH_TURNED = [0.013, -0.013, 0.11, -0.11, 0.37, -0.37];
 const NUDGES = [
   [0, 0],
   [0.31, 0.17],
@@ -41,6 +42,8 @@ const NUDGES = [
   [-0.11, 0.79],
 ];
 const FILL_TOLERANCE = 0.1 * SCALE * SCALE; // curves are counted as short straight lines
+/** More than curves can explain: part of the shape is missing or filled. */
+const CLEARLY_WRONG = 0.5 * SCALE * SCALE;
 
 /** With a sign on it, a base icon can leave crumbs behind. Pieces below this area are dropped. */
 const CRUMB = 0.55 * SCALE * SCALE;
@@ -169,6 +172,13 @@ export function createFlattener(skia) {
     return attempt.path;
   }
 
+  function rotated(path, angle) {
+    const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+    const result = copy(path);
+    result.transform(cos, -sin, 0, sin, cos, 0, 0, 0, 1);
+    return result;
+  }
+
   function combine(a, b, operation) {
     if (!a) return operation === UNION ? b : empty();
     if (!a.area || !b.area) {
@@ -195,6 +205,16 @@ export function createFlattener(skia) {
       if (!best || error < best.error) best = { error, path };
       if (error < FILL_TOLERANCE) return path;
     }
+    // Moving one of them does not always help. Both turned together, and the result turned back, does.
+    for (const angle of best?.error < CLEARLY_WRONG ? [] : BOTH_TURNED) {
+      stats.retried++;
+      const result = skia.MakeFromOp(rotated(a, angle), rotated(b, angle), operation);
+      if (!result) continue;
+      const path = normalize(rotated(keep(result), -angle));
+      const error = Math.abs(path.area - (wanted ?? shared));
+      if (!best || error < best.error) best = { error, path };
+      if (error < FILL_TOLERANCE) return path;
+    }
     if (!best) throw new Error('Skia could not combine two shapes');
     stats.broken++;
     return best.path;
@@ -213,22 +233,36 @@ export function createFlattener(skia) {
     return simplify(result);
   }
 
-  /** Outline of a line. Where Skia fails on all of it, every piece is done alone and joined. */
-  function strokeShape(outline, attributes) {
+  function expand(outline, attributes, share) {
     const line = copy(outline);
     const drawn = line.stroke({
-      width: +attributes['stroke-width'] * SCALE,
+      width: +attributes['stroke-width'] * SCALE * share,
       cap: skia.StrokeCap[CAPS[attributes['stroke-linecap'] || 'butt']],
       join: skia.StrokeJoin[JOINS[attributes['stroke-linejoin'] || 'miter']],
       miter_limit: +(attributes['stroke-miterlimit'] || 4),
     });
     if (!drawn) throw new Error('Skia could not expand a stroke');
+    return line;
+  }
+
+  /**
+   * Outline of a line. Where Skia fails on all of it, every piece is done alone and joined. A line whose
+   * two ends just touch comes out as a filled ring: a hair thinner or thicker it is right.
+   */
+  function strokeShape(outline, attributes) {
+    const line = expand(outline, attributes, 1);
     const pieces = [];
     for (const command of outline.toCmds()) {
       if (command[0] === verbs.MOVE) pieces.push([]);
       pieces.at(-1).push(command);
     }
-    if (pieces.length < 2) return simplify(line);
+    if (pieces.length < 2) {
+      for (const share of [1, 0.996, 1.004]) {
+        const attempt = trySimplify(expand(outline, attributes, share));
+        if (attempt?.error < CLEARLY_WRONG) return attempt.path;
+      }
+      return simplify(line);
+    }
     const attempt = trySimplify(line);
     if (isRight(attempt)) return attempt.path;
     return pieces

@@ -1265,6 +1265,7 @@ html:has(#q):not(:has(.find :focus)) {
   }
   /* The copy button stands on the end of the line. */
   .expressive-code pre > code {
+    box-sizing: border-box;
     padding-inline-end: 3.5rem;
   }
 }

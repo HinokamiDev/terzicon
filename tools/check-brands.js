@@ -12,6 +12,12 @@ import { loadFlattener } from '../packages/terzicon/src/flatten/load-skia.js';
 
 const ZOOM = 4;
 const ALLOWED = 0.35; // square units that differ clearly
+/**
+ * The program that draws the original here fills the corner of a line that ends just behind it, and
+ * browsers do not. So a few small differences are no fault. A large one is.
+ */
+const CLEARLY_BROKEN = 3;
+const MOST_SMALL_ONES = 1 / 4000;
 const INK = '#111111';
 const ACCENT = '#222222';
 
@@ -44,7 +50,7 @@ async function compare(seconds, seed) {
       if (all.length) return oneOf(all);
     }
   };
-  const result = { drawn: 0, broken: [] };
+  const result = { drawn: 0, broken: [], small: [] };
   const end = Date.now() + seconds * 1000;
   while (Date.now() < end) {
     const name = random() < 0.35 ? combined() : oneOf(library.names);
@@ -79,7 +85,8 @@ async function compare(seconds, seed) {
         if (gap > 100) different += gap / 255;
       });
       const area = different / ZOOM ** 2;
-      if (area > ALLOWED) result.broken.push(`${area.toFixed(2)} ${label}`);
+      if (area > CLEARLY_BROKEN) result.broken.push(`${area.toFixed(2)} ${label}`);
+      else if (area > ALLOWED) result.small.push(`${area.toFixed(2)} ${label}`);
     } catch (error) {
       result.broken.push(`${error.message} ${label}`);
     }
@@ -104,10 +111,15 @@ if (isMainThread) {
     ),
   );
   const broken = results.flatMap((one) => one.broken);
+  const small = results.flatMap((one) => one.small);
   const drawn = results.reduce((sum, one) => sum + one.drawn, 0);
+  const tooMany = small.length > Math.max(3, drawn * MOST_SMALL_ONES);
   if (broken.length) console.log(broken.slice(0, 20).join('\n'));
-  console.log(`${drawn} drawings in random brands, ${broken.length} broken (seed ${seed})`);
-  process.exitCode = broken.length ? 1 : 0;
+  if (tooMany) console.log(small.slice(0, 20).join('\n'));
+  console.log(
+    `${drawn} drawings in random brands, ${broken.length} broken, ${small.length} differ a little (seed ${seed})`,
+  );
+  process.exitCode = broken.length || tooMany ? 1 : 0;
 } else {
   parentPort.postMessage(await compare(...workerData));
 }

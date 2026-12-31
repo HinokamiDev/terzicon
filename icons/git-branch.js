@@ -22,7 +22,7 @@ export function draw() {
 // prettier-ignore
 export const phrases = {
   en: [
-    'new branch', 'fork', 'pull request', 'repository', 'repo', 'source code', 'source control',
+    'new branch', 'pull request', 'repository', 'repo', 'source code', 'source control',
     'code version', 'split path', 'fork in the road', 'dots connected by lines', 'diverge',
     'parallel version', 'feature branch', 'commit history', 'merge changes',
     'try without breaking code', 'open source', 'create branch',

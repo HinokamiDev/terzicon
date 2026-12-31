@@ -5,7 +5,7 @@ export const about = {
   topic: 'Status and actions',
   sectors: ['core'],
   words: {
-    en: ['half circle', 'high contrast', 'switch theme'],
+    en: ['high contrast', 'switch theme'],
     tr: ['yarısı dolu daire', 'yüksek kontrast', 'tema değiştir', 'açık koyu'],
   },
   aliases: { sfSymbols: ['circle.lefthalf.filled'] },

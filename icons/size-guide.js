@@ -7,7 +7,7 @@ export const about = {
   sectors: ['fashion', 'baby'],
   words: {
     en: ['size', 'size chart', 'ruler', 'measure', 'dimensions'],
-    tr: ['ölçü', 'cetvel', 'beden tablosu', 'boyut', 'beden seçin', 'beden kılavuzu'],
+    tr: ['ölçü', 'beden tablosu', 'boyut', 'beden seçin', 'beden kılavuzu'],
   },
 };
 

@@ -40,7 +40,7 @@ Markan yoksa `npm i terzicon` aynı bileşenlerle sade seti verir.
 - **Seçili ve rozetli hâl gerçekten çizilir.** Tek bileşen, `selected` ve `badge` özellikleri.
 - **24, 20 ve 16 piksel ayrı çizimlerdir.** Küçük olanın çizgisi kalın, ayrıntısı azdır.
 - **Konuştuğun gibi ararsın.** `npx terzicon ara "kargom nerede"` sana `track-order` ikonunu verir. Türkçe ve İngilizce çalışır, SF Symbols ve Lucide adlarını da tanır.
-- **Olmayanı söyler.** Zürafa ararsan önce "henüz çizilmedi" der, sonra en yakınlarını adıyla sayar. Yanlış hayvanı sessizce önüne koymaz.
+- **Olmayanı söyler.** Tavus kuşu ararsan önce "henüz çizilmedi" der, sonra en yakınlarını adıyla sayar. Yanlış kuşu sessizce önüne koymaz.
 - **Boyamadan iki renk.** `--hal iki-renk` ana çizgiyi bırakır, doğru küçük parçaya markanın vurgu rengini verir.
 - **Logolar da var.** React, Instagram, Visa ve 150 kadarı daha, resmî şekliyle ve senin renginde. Hepsi sahiplerinindir: [nereden alındıkları](logos/logos.json).
 - **Yapay zekâ araçları kullanabilir.** npm paketindeki `skill/SKILL.tr.md` dosyasından başlasın: önce markanın seti kurulur, sonra o sette aranır. `npx terzicon beceri` aynı dosyayı Claude Code için yazar, `ara`, `liste`, `al` ve `uyarla` komutlarında `--json` vardır.

@@ -41,7 +41,7 @@ test('what is drawn already is not made again', () => {
 });
 
 test('logos, signs on signs and unknown icons cannot be combined', () => {
-  for (const name of ['logo-visa+off', 'delivered+lock', 'camera-off+plus', 'giraffe+off']) {
+  for (const name of ['logo-visa+off', 'delivered+lock', 'camera-off+plus', 'peacock+off']) {
     assert.throws(() => library.get(name), /No icon called/, name);
   }
 });

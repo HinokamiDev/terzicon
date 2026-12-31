@@ -5,10 +5,10 @@ export const about = {
   topic: 'Home and electronics',
   sectors: ['electronics'],
   words: {
-    en: ['screen', 'television', 'monitor', 'display'],
-    tr: ['ekran', 'monitör', 'görüntü sistemleri'],
+    en: ['screen', 'television', 'display'],
+    tr: ['ekran', 'görüntü sistemleri'],
   },
-  aliases: { sfSymbols: ['tv', 'display'], lucide: ['monitor', 'device-desktop'] },
+  aliases: { sfSymbols: ['tv', 'display'], lucide: ['device-desktop'] },
 };
 
 export function draw(p) {
@@ -24,14 +24,14 @@ export function draw(p) {
 // prettier-ignore
 export const phrases = {
   en: [ 'screen', 'the screen',
-    'television', 'screen', 'monitor', 'smart tv', 'watch tv', 'flat screen', 'broadcast',
+    'television', 'screen', 'smart tv', 'watch tv', 'flat screen', 'broadcast',
     'channels', 'big screen', 'telly', 'living room screen', 'how many inches',
     'wall mounted screen', 'watch the match', 'series and movies', 'the box',
     'remote controlled screen', 'live tv', 'what is on tonight', 'home cinema',
     'satellite channels', 'television set',
   ],
   tr: [
-    'televizyon', 'tv', 'ekran', 'tv izle', 'akıllı televizyon', 'monitör', 'dizi izle', 'display',
+    'televizyon', 'tv', 'ekran', 'tv izle', 'akıllı televizyon', 'dizi izle', 'display',
     'yayın', 'görüntü sistemleri', 'büyük ekran', 'kanal', 'televizyon modelleri', 'ayaklı ekran',
     'film izle', 'akşam maç izlediğimiz', 'salonun baş köşesi', 'televizyon alacağım', 'kaç inç',
     'uydu', 'kumandayla açılan', 'naklen yayın', 'canlı maç', 'dizi film', 'led ekran',

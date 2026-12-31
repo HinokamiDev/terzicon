@@ -19,7 +19,7 @@ export function draw() {
 // prettier-ignore
 export const phrases = {
   en: [
-    'circle chart', 'circular graph', 'donut chart', 'slices', 'slice of the pie', 'market share',
+    'circle chart', 'circular graph', 'slices', 'slice of the pie', 'market share',
     'budget breakdown', 'spending breakdown', 'portfolio split', 'distribution', 'proportion',
     'parts of a whole', 'survey results', 'where does my money go', 'segments', 'asset allocation',
     'percent split', 'how much goes where', 'divided circle', 'expense categories',

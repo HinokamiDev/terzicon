@@ -33,11 +33,11 @@ test('the thing itself comes before what only mentions it', () => {
 });
 
 test('what is not drawn has neighbors that make sense', () => {
-  const { notDrawn, icons } = search('kurt figürü');
-  assert.equal(notDrawn.en, 'Wolf');
+  const { notDrawn, icons } = search('tavus kuşu figürü');
+  assert.equal(notDrawn.en, 'Peacock');
   assert.deepEqual(
     icons.map(({ name }) => name),
-    ['dog', 'fox'],
+    ['bird', 'feather'],
   );
 });
 
@@ -87,10 +87,10 @@ test('names from SF Symbols and Lucide are understood', () => {
 });
 
 test('it does not claim to know what it does not have', () => {
-  for (const query of ['giraffe', 'zürafa', 'trombon', 'sunroof', 'submarine', 'denizaltı']) {
+  for (const query of ['peacock', 'tavus kuşu', 'akrep', 'sunroof', 'parachute', 'paraşüt']) {
     assert.equal(search(query).certain, false, query);
   }
-  assert.equal(search('giraffe').notDrawn?.en, 'Giraffe');
+  assert.equal(search('peacock').notDrawn?.en, 'Peacock');
 });
 
 test('a query with two meanings is not certain', () => {
@@ -115,7 +115,7 @@ test('findIcon takes names, titles and clear words, and refuses unclear ones', (
   assert.equal(findIcon(catalog, 'Sepet').name, 'cart');
   assert.equal(findIcon(catalog, 'cart-wheels').name, 'cart-wheels');
   assert.equal(findIcon(catalog, 'chevron.right').name, 'chevron-right');
-  assert.equal(findIcon(catalog, 'giraffe'), null);
+  assert.equal(findIcon(catalog, 'peacock'), null);
 });
 
 test('what did not happen is not shown as done', () => {

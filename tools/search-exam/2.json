@@ -847,7 +847,7 @@
     "accept": {
       "1": ["flower", "plant"],
       "2": ["flower", "rose"],
-      "3": ["flower", "rose"]
+      "3": ["flower", "rose", "bouquet"]
     }
   },
   {

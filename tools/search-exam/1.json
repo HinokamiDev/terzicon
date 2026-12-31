@@ -1284,7 +1284,7 @@
     ]
   },
   {
-    "notDrawn": "Desert",
+    "icon": "desert",
     "questions": ["kumlu çöl, kurak yer", "çöl", "kuru kum tepeleri manzarası", "dry sandy land"]
   },
   {
@@ -1484,7 +1484,7 @@
     ]
   },
   {
-    "notDrawn": "Monitor",
+    "icon": "monitor",
     "questions": [
       "bilgisayar ekranı, monitör",
       "ekran",
@@ -1569,7 +1569,7 @@
     }
   },
   {
-    "notDrawn": "Pretzel",
+    "icon": "pretzel",
     "questions": [
       "tuzlu çubuk kurabiye, bretzel",
       "bretzel",
@@ -1655,7 +1655,7 @@
     }
   },
   {
-    "notDrawn": "Flamingo",
+    "icon": "flamingo",
     "questions": [
       "pembe uzun bacaklı kuş",
       "flamingo kus",
@@ -1664,7 +1664,7 @@
     ]
   },
   {
-    "notDrawn": "Cigarette",
+    "icon": "cigarette",
     "questions": ["sigara", "sigara", "tütün ürünü, sigara dükkanı", "smoking stick tobacco"]
   },
   {
@@ -1677,7 +1677,7 @@
     ]
   },
   {
-    "notDrawn": "Wolf",
+    "icon": "wolf",
     "questions": ["kurt, vahşi köpek", "kurt", "kurt figürü", "wild dog howling"]
   },
   {
@@ -1691,7 +1691,10 @@
   },
   {
     "icon": "apple",
-    "questions": ["yeşil elma", "yesil elma", "yeşil elma meyvesi ürün", "sour green fruit"]
+    "questions": ["yeşil elma", "yesil elma", "yeşil elma meyvesi ürün", "sour green fruit"],
+    "accept": {
+      "4": ["apple", "kiwi"]
+    }
   },
   {
     "icon": "tree",
@@ -1747,7 +1750,7 @@
     ]
   },
   {
-    "notDrawn": "Ribbon",
+    "icon": "ribbon",
     "questions": [
       "kurdele, süslü şerit",
       "kurdele",

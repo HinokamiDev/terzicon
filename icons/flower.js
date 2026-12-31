@@ -38,7 +38,7 @@ export const phrases = {
     'sevgilime çiçek yollamak istiyorum', 'anneler günü', 'sevgililer günü hediyesi',
     'özür dilemek için', 'gönül almak', 'saksı', 'saksı çiçeği', 'gül', 'lale',
     'yapraklı renkli koklanan', 'polen alerjisi', 'bahçedeki çiçekler', 'demet', 'çelenk',
-    'çiçek yolla', 'çiçek', 'çiçekçi', 'papatya', 'bahar', 'ilkbahar', 'çiçek gönder', 'buket',
+    'çiçek yolla', 'çiçek', 'çiçekçi', 'papatya', 'bahar', 'ilkbahar', 'çiçek gönder', 
     'taç yaprak', 'bahçe', 'çiçek açmış', 'doğal', 'çiçek siparişi', 'süs çiçeği', 'bitki',
     'çiçek kokulu',
   ],

@@ -5,7 +5,7 @@ export const about = {
   hint: { en: 'A file comes to the device.', tr: 'Dosya cihaza iniyor.' },
   topic: 'Status and actions',
   sectors: ['core'],
-  words: { en: ['archive'], tr: ['indir', 'indirme', 'uygulamayı indir', 'arşivle'] },
+  words: { en: [], tr: ['indir', 'indirme', 'uygulamayı indir', 'arşivle'] },
   aliases: { sfSymbols: ['square.and.arrow.down', 'arrow.down.to.line'] },
 };
 

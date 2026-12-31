@@ -3425,7 +3425,7 @@
     "accept": {
       "1": ["expand", "full-screen"],
       "3": ["expand", "chevron-down"],
-      "4": ["expand", "full-screen"]
+      "4": ["expand", "full-screen", "resize"]
     }
   },
   {

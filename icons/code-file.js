@@ -52,7 +52,7 @@ export const options = { maxWeight: 1.9 };
 // prettier-ignore
 export const phrases = {
   en: [
-    'file with code', 'page with angle brackets', 'script', 'javascript file', 'css file',
+    'file with code', 'page with angle brackets', 'javascript file', 'css file',
     'python file', 'json file', 'xml file', 'open the source', 'view source file', 'developer file',
     'snippet', 'gist', 'config file', 'programming file', 'brackets on a page', 'download the code',
     'attached code', 'file my developer sent', 'paper with less than sign',
@@ -60,7 +60,7 @@ export const phrases = {
     'developer docs', 'theme file', 'plugin file', 'code document', 'view page source',
   ],
   tr: [
-    'kod içeren dosya', 'açılı ayraçlı sayfa', 'betik', 'javascript dosyası', 'css dosyası',
+    'kod içeren dosya', 'açılı ayraçlı sayfa', 'javascript dosyası', 'css dosyası',
     'python dosyası', 'json dosyası', 'xml dosyası', 'kaynağı görüntüle', 'kod parçası',
     'kod belgesi', 'ayar dosyası', 'programcının dosyası', 'kod örneği',
     'yazılımcıya gönderilecek dosya', 'kodu indir', 'ekteki kod', 'yazılımcının yolladığı dosya',
